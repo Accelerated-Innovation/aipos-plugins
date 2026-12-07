@@ -1,7 +1,8 @@
 # Stable Rule and Scenario Identifiers
 
 > **Shared reference.** Read by `aipos-feature-create`, `aipos-feature-refine`,
-> `aipos-feature-slice`, `aipos-feature-readiness` and `aipos-map-render`.
+> `aipos-feature-slice`, `aipos-feature-readiness`, `aipos-workflow-create` and
+> `aipos-map-render`.
 > From a skill folder: `../../references/spec-identifiers.md`.
 > Companion to [`gherkin-authoring-standard.md`](gherkin-authoring-standard.md)
 > and [`workflow-source.md`](workflow-source.md).
@@ -127,6 +128,47 @@ a package that never participates in a cross-feature reference never sees any of
 An unqualified slug in a cross-feature position is **refused, not guessed**. Resolving it to
 whichever feature happened to be ingested first would make the reference mean something nobody
 wrote.
+
+## Feature keys
+
+The `<feature-key>` segment is the feature's `key` in `features.json`, and nothing else. It is
+**not** the package folder name, even when the two look alike. This is the one rule every skill
+that writes, references or resolves a package follows.
+
+**A package with no tracker key is keyed `FEATURE-<folder>`.** A package whose folder is
+`features/route-high-value-claims/` and that carries no tracker key is
+`FEATURE-route-high-value-claims`. A package that carries a tracker key keeps it.
+
+`repo_ingest.py` derives the key in this order; the first that matches wins:
+
+| # | Looks at | Matches | Key |
+|---|---|---|---|
+| 1 | The `Feature:` line (only with `--key-from feature`) | a tracker key, e.g. `AI-124` | `AI-124` |
+| 2 | The folder name | a tracker key, e.g. `AI-124-claims` | `AI-124` |
+| 3 | The folder name | letters, digits, then `_` or `-`, e.g. `ai204_content` | `AI-204` |
+| 4 | The first 400 characters of `feature_source.md` | a tracker key, e.g. the **Key** row | that key |
+| 5 | — | nothing above | `FEATURE-<folder>` |
+
+What follows from the order:
+
+- **Write the tracker key in the Key row**, which is near the top of `feature_source.md`, so
+  row 4 finds it. Keep other tracker keys (related features, the epic) out of the text above
+  and just below the Key row: the first tracker key in those 400 characters wins, whatever it
+  was written for.
+- **With no tracker, the Key row reads `FEATURE-<folder>`.** The ingester reaches the same key
+  through row 5; the row is there so a person reading the package sees the key a reference
+  must use.
+- **Never put `FEATURE-` in the folder name.** The ingester adds the prefix, so a folder named
+  `FEATURE-claims` is keyed `FEATURE-FEATURE-claims`.
+- **Never start a keyless folder with letters then digits then `_` or `-`.** Row 3 reads
+  `v2-capture` as `V-2` and `step3_review` as `STEP-3`. Use `capture-v2`, `review-step3`.
+- **Copy keys from `features.json`; never build one from a folder name.** Produce the corpus
+  with `repo_ingest.py` before writing references, and take each `key` as written. A reference
+  that uses a folder name as its key dangles, and the resolver's error names the key to use.
+
+The prefix is fixed. `repo_ingest.py --epic` used to replace `FEATURE` with an epic key, so the
+same package answered to a different key depending on how it was ingested. It is now ignored,
+with a warning, and is kept only so existing commands do not fail.
 
 ## What a tool does with each identity event
 

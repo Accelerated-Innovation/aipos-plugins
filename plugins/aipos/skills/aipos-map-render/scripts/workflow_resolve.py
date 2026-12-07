@@ -176,6 +176,17 @@ def resolve_ref(ref, index, *, where, source_key=None):
 
     feat = index.get(feature_key)
     if feat is None:
+        expected = _key_for_folder(feature_key, index)
+        if expected is not None:
+            suggestion = f"{source}/{expected}#{kind}:{slug}"
+            return None, [_diag(
+                "error", "dangling-ref",
+                f"{ref!r} names feature {feature_key!r}, which is a package folder, not a "
+                f"feature key. That package's key is {expected!r} — did you mean "
+                f"{suggestion!r}? Copy keys from features.json; see spec-identifiers.md, "
+                f"\"Feature keys\".",
+                ref=ref, element=feature_key, suggestion=suggestion, **where,
+            )]
         return None, [_diag(
             "error", "dangling-ref",
             f"{ref!r} names feature {feature_key!r}, which is not in the corpus.",
@@ -233,6 +244,20 @@ def resolve_ref(ref, index, *, where, source_key=None):
         "line": node.get("line"), "tags": node.get("tags") or [],
         "resolved": True, "external": False,
     }, diagnostics
+
+
+def _key_for_folder(name, index):
+    """The key of the one feature whose package folder is called `name`, else None.
+
+    Only a hint for the error message: the reference still dangles. Writing a folder
+    name where the key belongs is the commonest way to produce a dangling reference
+    (the folder is what an author sees), so the error should name the key to use.
+    Never guesses between two candidates.
+    """
+    matches = [rec["key"] for rec in index.values()
+               if rec.get("sourcePath")
+               and re.split(r"[\\/]", rec["sourcePath"].rstrip("\\/"))[-1] == name]
+    return matches[0] if len(matches) == 1 else None
 
 
 def _first_error(feat):

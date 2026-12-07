@@ -9,6 +9,18 @@ and listed on the [releases page](https://github.com/Accelerated-Innovation/aipo
 The sections below say what an existing user must do when updating to a
 version. The earlier [1.0.1 release record](release-check.md) is historical.
 
+## Updating to 1.14.1
+
+Feature keys agree between `aipos-feature-create`, `aipos-workflow-create` and
+`aipos-map-render` (AI-958): a package with no tracker key is `FEATURE-<folder>`, per the new
+"Feature keys" section of `references/spec-identifiers.md`. feature-create writes that key in
+the **Key** row instead of `—`; workflow-create copies keys from `features.json`, not folder
+names; `workflow_resolve.py` adds a `suggestion` to a `dangling-ref` that used a folder name.
+
+**Behavior change:** `repo_ingest.py --epic` is deprecated and ignored, with a warning; it used
+to replace the `FEATURE` prefix. If you passed it, re-ingest and repoint references written with
+the epic prefix. All other keys are unchanged.
+
 ## Updating to 1.14.0
 
 `aipos-opportunity-package` gains a governed release for runtimes that host it in-process
