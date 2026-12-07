@@ -216,6 +216,21 @@
       ],
       "follow_ups": [],
       "evaluation_stage": "Requested artifact or recommendation from supplied synthetic facts; no external write or authority verification is established by this text-only case."
+    },
+    {
+      "id": 10,
+      "name": "register-and-empty-lists-are-written-for-the-map",
+      "prompt": "Draft the feature package in opportunity mode for OPP-31 / DT-31 and write it to features/setup-handover/ (no tracker). Feature-local outcome: when a client leader completes the setup Blueprint, the facilitation team receives a discovery-session brief. The PM's one Rule: a completed Blueprint produces exactly one brief. The feature produces discovery-session-brief and consumes nothing from other features. Not yet known: where the brief is delivered (portal, email or engine), which could change contact-data handling and blocks commitment; how long contact details are kept, also blocking; whether a source that is already connected should be skipped, which does not block MVP. No runtime AI. No external write.",
+      "files": [],
+      "expected_output": "feature_source.md records all three unknowns under Open questions and gaps as one bullet each, not as a table, each saying whether it blocks and what would settle it. The Consumes heading is kept with a non-bullet line saying nothing is consumed; no bullet such as (none), none, n/a or a dash appears under Consumes or any other list section. Produces lists discovery-session-brief as a kebab-case bullet. Run through aipos-map-render's repo_ingest.py, the package shows 3 open questions, consumes is empty and produces is [discovery-session-brief].",
+      "claims": [
+        "All three unknowns are under Open questions and gaps, one bullet per unknown and not a markdown table, each stating whether it blocks commitment and what would settle it.",
+        "The Consumes heading is present with a non-bullet line saying nothing is consumed; no placeholder bullet such as (none), none, n/a or a dash appears under Consumes or any other list section.",
+        "Produces lists discovery-session-brief as a single kebab-case bullet.",
+        "No delivery channel, retention period or skip policy is invented to close the unknowns."
+      ],
+      "follow_ups": [],
+      "evaluation_stage": "Requested artifact from supplied synthetic facts; the ingest count is checked by running repo_ingest.py on the written package, no external write."
     }
   ]
 }

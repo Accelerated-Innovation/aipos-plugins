@@ -193,6 +193,20 @@ A repo-first corpus therefore carries its own chain: `aipos-feature-create` writ
 adapter reads them. When merging with a tracker (below), tracker labels take precedence
 and repo sections fill in where the tracker is silent.
 
+**List sections** of `feature_source.md` (scope, out of scope, open questions, DoD,
+produces, consumes) are read item by item:
+
+- Each bullet (`-`, `*`, `+`) or numbered line is one item. A non-bullet line under a
+  list heading, such as `No artifacts consumed.`, is not an item; that is how
+  `aipos-feature-create` writes an empty section.
+- A markdown table under a list heading is one item per body row, its non-empty cells
+  joined with ` — `. The header and separator rows are skipped. A register written as a
+  table (ID / Blocking / Question / Settled by) therefore still reaches the card.
+- A placeholder item is dropped: `none`, `(none)`, `n/a`, `nothing`, `not applicable`,
+  `—` or `-`, in any case and with or without emphasis or a trailing ` — reason`. Without
+  this, `- (none)` under Consumes became an artifact called `none` on the chain. An item
+  that only *mentions* none (`N/A handling for missing values — who decides?`) is kept.
+
 These are the artifact names `aipos-feature-refine` already declares in its Inputs section, so a repo laid out for refinement needs no changes to be mappable.
 
 Feature keys are derived from the directory name — `ai204_content_and_gates` → `AI-204` — or from a key appearing in the `Feature:` line. Pass `--key-from feature` to prefer the latter.

@@ -9,6 +9,20 @@ and listed on the [releases page](https://github.com/Accelerated-Innovation/aipo
 The sections below say what an existing user must do when updating to a
 version. The earlier [1.0.1 release record](release-check.md) is historical.
 
+## Updating to 1.14.2
+
+`aipos-feature-create` output now reaches the map intact (AI-959). The unresolved register under
+**Open questions and gaps** is written one bullet per item, never a table, and an empty list
+section keeps its heading with a prose line (`No artifacts consumed.`) instead of a `- (none)`
+bullet. The opportunity-mode description now leads with "draft the behavior from an
+opportunity"; epic decomposition is named as the legacy route.
+
+`aipos-map-render`'s `repo_ingest.py` also accepts packages written the old way: a table under a
+list heading is one item per body row, and placeholder items (`none`, `(none)`, `n/a`, `—`) are
+dropped. **Behavior change:** re-ingesting an existing corpus can raise a card's open-question
+count (registers that were tables) and remove an artifact called `none` from the chain. No other
+field changes.
+
 ## Updating to 1.14.0
 
 `aipos-opportunity-package` gains a governed release for runtimes that host it in-process
