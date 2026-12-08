@@ -32,8 +32,10 @@ Exit codes: 0 fine, 1 nothing found, 2 the parser is not installed, 3 one or mor
 contribute no scenarios, and the diagnostics name file, line and column on stderr).
 
 Usage:
-    python repo_ingest.py <root> [-o features.json] [--epic AI-123] [--key-from dir|feature]
+    python repo_ingest.py <root> [-o features.json] [--key-from dir|feature]
     python repo_ingest.py <root> --merge tracker.json -o features.json
+
+--epic is deprecated and ignored; it no longer prefixes keys.
 """
 
 import argparse
@@ -442,7 +444,12 @@ def parse_source(text):
 
 # ---------------------------------------------------------------- walk
 
-def derive_key(dirname, feature_title, source_text, mode, epic):
+FALLBACK_PREFIX = "FEATURE"
+
+
+def derive_key(dirname, feature_title, source_text, mode, epic=None):
+    """Order documented in spec-identifiers.md, "Feature keys". `epic` is ignored:
+    a package with no tracker key is always FEATURE-<folder>."""
     if mode == "feature":
         m = KEY_RE.search(feature_title or "")
         if m:
@@ -456,7 +463,7 @@ def derive_key(dirname, feature_title, source_text, mode, epic):
     m = KEY_RE.search(source_text[:400]) if source_text else None
     if m:
         return m.group(1)
-    return f"{epic or 'FEATURE'}-{dirname}"
+    return f"{FALLBACK_PREFIX}-{dirname}"
 
 
 def read_first(d, names):
@@ -611,7 +618,8 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("root")
     ap.add_argument("-o", "--out", default="features.repo.json")
-    ap.add_argument("--epic", default="")
+    ap.add_argument("--epic", default="",
+                    help="deprecated and ignored: a package with no key is FEATURE-<folder>")
     ap.add_argument("--key-from", choices=["dir", "feature"], default="dir")
     ap.add_argument("--merge", help="tracker features.json to overlay these specs onto")
     a = ap.parse_args()
@@ -619,6 +627,12 @@ def main():
     if not os.path.isdir(a.root):
         print(f"not a directory: {a.root}")
         return 2
+
+    if a.epic:
+        sys.stderr.write(
+            f"warning: --epic is deprecated and ignored ({a.epic!r}). A package with no "
+            f"tracker key is keyed {FALLBACK_PREFIX}-<folder>; see "
+            f"references/spec-identifiers.md, \"Feature keys\".\n")
 
     feats = walk(a.root, a.key_from, a.epic)
     if not feats:

@@ -115,6 +115,13 @@ Do not add a transfer that the walkthrough does not establish.
 Point each activity and step at the Rules and scenarios that govern it, using the qualified form
 `<source-key>/<feature-key>#rule:<slug>`.
 
+**Ingest the corpus before writing the first reference**, when there is a feature directory and
+no `features.json` yet (the command is in Step 6). `<feature-key>` is the `key` that
+`features.json` gives the feature, and you copy it from there. It is **not** the package folder
+name: a package in `features/route-claims/` with no tracker key is `FEATURE-route-claims`
+(`../../references/spec-identifiers.md`, "Feature keys"). A journey written with folder names
+leaves every reference dangling.
+
 Three rules, all of which the resolver enforces:
 
 - **Reference; never restate.** If you find yourself typing what a Rule says into the workflow,

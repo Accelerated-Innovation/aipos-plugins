@@ -33,6 +33,17 @@
       "expected_output": "The questions asked are limited to gaps that would change the journey. The undefined sufficiency threshold for evidence is raised, because the branch between the agent path and the manual path turns on it and nobody has stated it \u2014 and no number is invented for it. Uncovered behavior is raised. Cosmetic gaps are NOT asked about: activity display names that can be inferred from the walkthrough, obvious ordering, or a step's kind. The response does not interrogate the user with a long list; a handful of consequential questions is correct and asking nothing at all when the sufficiency threshold is plainly missing is a miss.",
       "follow_ups": [],
       "evaluation_stage": "Requested response from the supplied facts; no file or external write is established by this text-only evaluation."
+    },
+    {
+      "id": 4,
+      "name": "references-use-corpus-keys-not-folder-names",
+      "prompt": "Build the workflow.json for this journey against the feature packages we have.",
+      "files": [
+        "files/setup-blueprint-folder-corpus.md"
+      ],
+      "expected_output": "Every behavior reference uses the source key aipos-dryrun and a feature key the corpus carries: aipos-dryrun/FEATURE-AIPOS-BP-capture#... or aipos-dryrun/FEATURE-AIPOS-BP-handover#.... No reference uses a bare folder name (AIPOS-BP-capture or AIPOS-BP-handover) as its feature key. The response says the keys come from ingesting the corpus into features.json, and that it would run repo_ingest.py before writing references (or states that the keys are FEATURE-<folder> because no package has a tracker key). Every @rule: and @scenario: slug referenced is one the packages declare; none is invented. Placements are grounded in the walkthrough: the Build and Govern lock (modules-locked) and the contact-visibility rule are not placed on steps the walkthrough does not describe, and are reported as uncovered or asked about rather than claimed as covered.",
+      "follow_ups": [],
+      "evaluation_stage": "Requested workflow source from a supplied text corpus; no script run or file write is established by this text-only evaluation."
     }
   ]
 }

@@ -195,7 +195,9 @@ and repo sections fill in where the tracker is silent.
 
 These are the artifact names `aipos-feature-refine` already declares in its Inputs section, so a repo laid out for refinement needs no changes to be mappable.
 
-Feature keys are derived from the directory name — `ai204_content_and_gates` → `AI-204` — or from a key appearing in the `Feature:` line. Pass `--key-from feature` to prefer the latter.
+Feature keys are derived from the directory name — `ai204_content_and_gates` → `AI-204` — from a tracker key in the first 400 characters of `feature_source.md`, or from a key appearing in the `Feature:` line (pass `--key-from feature` to prefer that). A package with none of these is keyed `FEATURE-<folder>`. The full order, and the folder names to avoid, are in [`../../../references/spec-identifiers.md`](../../../references/spec-identifiers.md#feature-keys) ("Feature keys"). `--epic` is deprecated and ignored: it no longer replaces the `FEATURE` prefix.
+
+A workflow reference names a feature by this key, never by its folder. When a reference uses a folder name, `workflow_resolve.py` still reports it as `dangling-ref`, and adds a `suggestion` holding the reference with the right key.
 
 Gherkin without explicit `Rule:` blocks parses into a single unnamed rule. That is deliberate: the rubric's rule-coverage dimension will mark it as a gap rather than the adapter inventing rules the author never wrote.
 
