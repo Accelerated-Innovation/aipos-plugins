@@ -1,0 +1,87 @@
+{
+  "version": 1,
+  "workflow_key": "aipos-setup-blueprint",
+  "source_key": "aipos-dryrun",
+  "outcome": "A client's product leader leaves with their AIPOS choices recorded and a discovery session ready to start from them.",
+  "actors": [
+    { "id": "leader", "name": "Client product leader", "kind": "human" },
+    { "id": "portal", "name": "Insights Portal", "kind": "system" },
+    { "id": "facilitator", "name": "Facilitation team", "kind": "human" },
+    { "id": "source-owner", "name": "Signal-source owner", "kind": "human" }
+  ],
+  "activities": [
+    {
+      "id": "choose-components",
+      "name": "Choose components",
+      "actor": "leader",
+      "next": [{ "to": "choose-sources" }],
+      "behavior": [
+        "aipos-dryrun/FEATURE-AIPOS-BP-capture#rule:save-and-resume",
+        "aipos-dryrun/FEATURE-AIPOS-BP-capture#scenario:resume-progress"
+      ],
+      "steps": [
+        { "id": "pick-components", "name": "Pick the components to use", "actor": "leader", "kind": "human" }
+      ]
+    },
+    {
+      "id": "choose-sources",
+      "name": "Choose signal sources and owners",
+      "actor": "leader",
+      "next": [{ "to": "complete-blueprint" }],
+      "behavior": [
+        "aipos-dryrun/FEATURE-AIPOS-BP-capture#rule:owner-per-source",
+        "aipos-dryrun/FEATURE-AIPOS-BP-capture#scenario:owner-recorded",
+        "aipos-dryrun/FEATURE-AIPOS-BP-capture#rule:contact-visibility",
+        "aipos-dryrun/FEATURE-AIPOS-BP-capture#scenario:contacts-hidden-from-others"
+      ],
+      "steps": [
+        { "id": "pick-sources", "name": "Pick signal sources", "actor": "leader", "kind": "human" },
+        { "id": "name-owners", "name": "Name an owner for each source", "actor": "leader", "kind": "human" }
+      ]
+    },
+    {
+      "id": "complete-blueprint",
+      "name": "Complete the Blueprint",
+      "actor": "leader",
+      "next": [
+        { "to": "hand-over", "condition": "at least one component and one owned source" },
+        { "to": "choose-sources", "condition": "a source has no owner, or no source chosen" }
+      ],
+      "behavior": [
+        "aipos-dryrun/FEATURE-AIPOS-BP-capture#rule:blueprint-minimum",
+        "aipos-dryrun/FEATURE-AIPOS-BP-capture#scenario:complete-with-minimum",
+        "aipos-dryrun/FEATURE-AIPOS-BP-capture#scenario:block-without-source",
+        "aipos-dryrun/FEATURE-AIPOS-BP-capture#scenario:missing-owner-blocks",
+        "aipos-dryrun/FEATURE-AIPOS-BP-capture#rule:modules-locked",
+        "aipos-dryrun/FEATURE-AIPOS-BP-capture#scenario:locked-before-complete"
+      ],
+      "steps": [
+        { "id": "confirm", "name": "Confirm the Blueprint", "actor": "leader", "kind": "human" },
+        { "id": "validate", "name": "Check the minimum and owners", "actor": "portal", "kind": "system",
+          "handoff": { "from": "leader", "to": "portal" } }
+      ]
+    },
+    {
+      "id": "hand-over",
+      "name": "Hand over to discovery",
+      "actor": "portal",
+      "next": [],
+      "behavior": [
+        "aipos-dryrun/FEATURE-AIPOS-BP-handover#rule:brief-on-complete",
+        "aipos-dryrun/FEATURE-AIPOS-BP-handover#scenario:brief-lists-choices",
+        "aipos-dryrun/FEATURE-AIPOS-BP-handover#rule:request-per-source",
+        "aipos-dryrun/FEATURE-AIPOS-BP-handover#scenario:one-request-per-source",
+        "aipos-dryrun/FEATURE-AIPOS-BP-handover#scenario:requests-are-drafts",
+        "aipos-dryrun/FEATURE-AIPOS-BP-handover#rule:no-configuration-claim",
+        "aipos-dryrun/FEATURE-AIPOS-BP-handover#scenario:next-steps-shown"
+      ],
+      "steps": [
+        { "id": "send-brief", "name": "Send the brief to the facilitation team", "actor": "portal", "kind": "system",
+          "handoff": { "from": "portal", "to": "facilitator" } },
+        { "id": "draft-requests", "name": "Draft a connector request per source", "actor": "portal", "kind": "system" },
+        { "id": "send-requests", "name": "Review and send requests to source owners", "actor": "facilitator", "kind": "human",
+          "handoff": { "from": "facilitator", "to": "source-owner" } }
+      ]
+    }
+  ]
+}

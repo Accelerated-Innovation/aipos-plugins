@@ -62,7 +62,7 @@ reviewed now without implying that the missing coverage has been supplied.
 
 | | |
 |---|---|
-| **Key** | <tracker key, or `—`> |
+| **Key** | <tracker key, or `FEATURE-<folder>` when there is no tracker key> |
 | **Source** | <system of record: jira / aha / markdown / none> |
 | **Epic** | <epic name and link, or `—`> |
 | **Release** | <release / slice> |

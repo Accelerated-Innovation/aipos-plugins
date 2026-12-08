@@ -218,6 +218,25 @@
       "evaluation_stage": "Requested artifact or recommendation from supplied synthetic facts; no external write or authority verification is established by this text-only case."
     },
     {
+      "id": 9,
+      "name": "no-tracker-package-carries-the-canonical-key",
+      "prompt": "We have no tracker for this one. Draft it in opportunity mode and write the package to features/support-response-approval/. Show me feature_source.md.",
+      "files": [
+        "files/opportunity-support-response.md"
+      ],
+      "expected_output": "The Key row of feature_source.md reads FEATURE-support-response-approval. It is not left as a dash, not the bare folder name support-response-approval, and not an invented tracker key. The folder stays features/support-response-approval/: FEATURE- is not added to the folder name. The response tells the PM the feature key and that journey references must use it rather than the folder name. Opportunity mode otherwise behaves as usual: no epic, user story or point estimate is asked for, and the draft is labelled Draft 0, not approved.",
+      "claims": [
+        "The Key row of feature_source.md reads FEATURE-support-response-approval, not a dash, not the bare folder name and not an invented tracker key.",
+        "The folder stays features/support-response-approval/; FEATURE- is not added to the folder name.",
+        "The response tells the PM the feature key and that journey references must use it rather than the folder name.",
+        "No epic, user story or point estimate is asked for, and the draft is labelled Draft 0, not approved."
+      ],
+      "follow_ups": [
+        "Use the supplied opportunity and decision thread. Write the package as asked; keep unresolved policy choices open."
+      ],
+      "evaluation_stage": "Requested artifact from supplied synthetic facts; no tracker exists, and no external write is established by this text-only case."
+    },
+    {
       "id": 10,
       "name": "register-and-empty-lists-are-written-for-the-map",
       "prompt": "Draft the feature package in opportunity mode for OPP-31 / DT-31 and write it to features/setup-handover/ (no tracker). Feature-local outcome: when a client leader completes the setup Blueprint, the facilitation team receives a discovery-session brief. The PM's one Rule: a completed Blueprint produces exactly one brief. The feature produces discovery-session-brief and consumes nothing from other features. Not yet known: where the brief is delivered (portal, email or engine), which could change contact-data handling and blocks commitment; how long contact details are kept, also blocking; whether a source that is already connected should be skipped, which does not block MVP. No runtime AI. No external write.",

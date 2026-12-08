@@ -48,6 +48,8 @@ features/<key>/
 
 `<key>` is the tracker key when one exists (`AI-124`), otherwise a slug from the feature name (`route-high-value-claims`). When stubs are created before keys exist, use slugs and rename later — or better, create the tracker records first and use their keys, which keeps repo and tracker traceable to each other.
 
+With no tracker key the package's key is `FEATURE-<folder>`, not the folder name; choose the slug by the rules in `../../references/spec-identifiers.md`, "Feature keys".
+
 Rules:
 
 - **Never overwrite silently.** If a file exists, show what is being replaced and confirm. A `feature_source.md` that has been hand-edited since generation is somebody's work.

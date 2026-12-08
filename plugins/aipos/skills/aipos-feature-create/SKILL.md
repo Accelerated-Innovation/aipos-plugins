@@ -143,7 +143,7 @@ somebody made, which is worse than a blank.
 | Reference | Use |
 |---|---|
 | `../../references/gherkin-authoring-standard.md` | **The shared Gherkin authoring standard.** BRIEF, explicit rules, scenario isolation, provenance, automation suitability, deterministic checks vs aggregate evaluations. Read before Step F6 and F7 — it is what the gates judge your Gherkin against. |
-| `../../references/spec-identifiers.md` | The `@rule:` / `@scenario:` identifier convention. Read before writing Gherkin. |
+| `../../references/spec-identifiers.md` | The `@rule:` / `@scenario:` identifier convention, and "Feature keys". Read before writing Gherkin and before naming a package folder. |
 | `references/story-mapping.md` | Backbone construction, horizontal slicing, feature candidate patterns, the overlap and vertical-slice checks. Read before Epic mode. |
 | `references/feature-template.md` | The feature package templates: `feature_source.md` structure, `nfrs.md` table, DoD checklist, privacy section, `eval_criteria.yaml`. Read before Feature mode. |
 | `references/gherkin-tagging.md` | Gherkin structure rules, the tag vocabulary, automatic tag assignment, and the validation checks. Read before writing any Gherkin. |
@@ -355,6 +355,10 @@ item, so it reads as one more open question.
 Write the feature package per `references/feature-template.md`, then hand off to
 `aipos-feature-refine`. Draft 0 is not approved and this skill never implies otherwise.
 
+With no tracker key, the **Key** row reads `FEATURE-<folder>`, not `—` (rule:
+`../../references/spec-identifiers.md`, "Feature keys"). Name the key to the PM when you report
+the package: it is the key a journey's references must use, and the folder name is not.
+
 Which shared Feature-mode steps run:
 
 | Step | Opportunity mode |
@@ -405,7 +409,8 @@ A reader must be able to tell the committed behavior from the packaging around i
 ### Step B4 — Write the package, then stop
 
 Write the feature package per `references/feature-template.md`, then **end**. Baseline mode is
-complete here.
+complete here. As in O7, with no tracker key the **Key** row reads `FEATURE-<folder>`, and you
+name that key to the PM.
 
 **Feature mode does not run after this.** Not F6 and not F7 above all: "enumerate the business
 rules this feature enforces" and "write the acceptance criteria" would re-elicit behavior a
