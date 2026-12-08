@@ -43,6 +43,40 @@ def test_table_header_and_separator_rows_are_not_items(repo_ingest):
     assert meta["openQuestions"] == ["U1 — Who owns it?"]
 
 
+@pytest.mark.parametrize("table", [
+    "ID | Question\n--- | ---\nU1 | Who owns it?\n",
+    "ID | Question\n:-- | --:\nU1 | Who owns it?\n",
+    "ID | Question |\n--- | --- |\nU1 | Who owns it? |\n",
+])
+def test_a_table_without_outer_pipes_still_ingests(repo_ingest, table):
+    meta = repo_ingest.parse_source("## Open questions\n\n" + table)
+    assert meta["openQuestions"] == ["U1 — Who owns it?"]
+
+
+@pytest.mark.parametrize("body", [
+    "Delivery is by portal | email, to be decided.\n",
+    "Portal | email\n---\n",
+    "Portal | email\n\n--- | ---\n",
+])
+def test_prose_with_a_pipe_is_not_a_table(repo_ingest, body):
+    meta = repo_ingest.parse_source("## Open questions\n\n" + body + "\n- A real question?\n")
+    assert meta["openQuestions"] == ["A real question?"]
+
+
+def test_a_bullet_after_a_table_is_a_bullet(repo_ingest):
+    meta = repo_ingest.parse_source(
+        "## Open questions\n\nID | Question\n--- | ---\nU1 | Who owns it?\n"
+        "- Portal | email?\n")
+    assert meta["openQuestions"] == ["U1 — Who owns it?", "Portal | email?"]
+
+
+def test_a_placeholder_cell_does_not_drop_the_row(repo_ingest):
+    meta = repo_ingest.parse_source(
+        "## Open questions\n\n| Blocking | Question |\n|---|---|\n"
+        "| — | Who owns retention? |\n| n/a | (none) |\n| | |\n| Yes | Where does it go? |\n")
+    assert meta["openQuestions"] == ["Who owns retention?", "Yes — Where does it go?"]
+
+
 def test_a_table_under_a_prose_section_is_not_a_list(repo_ingest):
     meta = repo_ingest.parse_source("## Summary\n\n| a | b |\n|---|---|\n| 1 | 2 |\n")
     assert all(meta[k] == [] for k in ("scope", "openQuestions", "produces", "consumes"))

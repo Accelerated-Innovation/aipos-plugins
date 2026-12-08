@@ -393,6 +393,7 @@ def kebab(name):
 PLACEHOLDER_ITEMS = {"none", "n/a", "na", "nothing", "-", "—", "–", "none yet",
                      "not applicable"}
 TABLE_SEPARATOR = re.compile(r"^\|?\s*:?-{2,}:?\s*(\|\s*:?-{2,}:?\s*)*\|?$")
+LIST_MARKER = re.compile(r"^(?:[-*+]|\d+[.)])\s")
 
 
 def is_placeholder(item):
@@ -444,9 +445,17 @@ def parse_source(text):
         if item and not is_placeholder(item):
             out[bucket].append(item)
 
+    def starts_table(header, following):
+        """A table written without outer pipes (`ID | Question`) is told from prose
+        that happens to contain a pipe by the separator row beneath it."""
+        return ("|" in header and "|" in following
+                and not LIST_MARKER.match(header)
+                and bool(TABLE_SEPARATOR.match(following)))
+
     cur, cur_prose = None, None
     table_header = None  # header cells of the table being read under `cur`
-    for raw in text.splitlines():
+    lines = text.splitlines()
+    for i, raw in enumerate(lines):
         m = SECTION.match(raw)
         if m:
             h = m.group(1).lower()
@@ -465,7 +474,13 @@ def parse_source(text):
         if not s:
             table_header = None
             continue
-        if cur and s.startswith("|"):
+        if s.startswith("|"):
+            is_row = True
+        elif table_header is not None:
+            is_row = "|" in s and not LIST_MARKER.match(s)
+        else:
+            is_row = starts_table(s, lines[i + 1].strip() if i + 1 < len(lines) else "")
+        if cur and is_row:
             # A list written as a table (a register with Blocking / Why / Settled by
             # columns is the natural shape) is one item per body row. The header and
             # separator rows are not items.
@@ -475,7 +490,11 @@ def parse_source(text):
             if table_header is None:
                 table_header = cells
                 continue
-            add(cur, " — ".join(c for c in cells if c))
+            # Judged cell by cell: a `—` in the Blocking column must not make the
+            # whole row look like a placeholder and lose the question beside it.
+            item = " — ".join(c for c in cells if c and not is_placeholder(c))
+            if item:
+                out[cur].append(item)
             continue
         table_header = None
         if cur and s.startswith(("- ", "* ", "+ ")):

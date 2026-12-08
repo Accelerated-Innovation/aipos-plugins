@@ -199,9 +199,12 @@ produces, consumes) are read item by item:
 - Each bullet (`-`, `*`, `+`) or numbered line is one item. A non-bullet line under a
   list heading, such as `No artifacts consumed.`, is not an item; that is how
   `aipos-feature-create` writes an empty section.
-- A markdown table under a list heading is one item per body row, its non-empty cells
-  joined with ` — `. The header and separator rows are skipped. A register written as a
-  table (ID / Blocking / Question / Settled by) therefore still reaches the card.
+- A markdown table under a list heading is one item per body row, its cells joined with
+  ` — `. The header and separator rows are skipped. A register written as a table
+  (ID / Blocking / Question / Settled by) therefore still reaches the card. The outer
+  pipes are optional (`ID | Question` over `--- | ---`). An empty or placeholder cell is
+  left out of the item, and a row with nothing else is dropped: `| — | Who owns it? |`
+  is the item `Who owns it?`.
 - A placeholder item is dropped: `none`, `(none)`, `n/a`, `nothing`, `not applicable`,
   `—` or `-`, in any case and with or without emphasis or a trailing ` — reason`. Without
   this, `- (none)` under Consumes became an artifact called `none` on the chain. An item

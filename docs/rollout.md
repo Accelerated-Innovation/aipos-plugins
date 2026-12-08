@@ -19,9 +19,12 @@ opportunity"; epic decomposition is named as the legacy route.
 
 `aipos-map-render`'s `repo_ingest.py` also accepts packages written the old way: a table under a
 list heading is one item per body row, and placeholder items (`none`, `(none)`, `n/a`, `—`) are
-dropped. **Behavior change:** re-ingesting an existing corpus can raise a card's open-question
-count (registers that were tables) and remove an artifact called `none` from the chain. No other
-field changes.
+dropped. **Behavior change:** this applies to all six list sections (scope, out of scope, open
+questions, definition of done, produces, consumes). Re-ingesting an existing corpus can raise a
+card's open-question count (registers that were tables), add items to any list section that was
+written as a table, remove an artifact called `none` from the chain, and empty a list whose only
+item was a placeholder (`- (none)` under Out of scope is now `[]`, not `["(none)"]`). Prose
+fields and keys are unchanged.
 
 ## Updating to 1.14.1
 
