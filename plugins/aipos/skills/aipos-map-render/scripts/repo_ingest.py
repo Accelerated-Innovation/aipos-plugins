@@ -388,6 +388,33 @@ def kebab(name):
     return s
 
 
+# An item that only says the list is empty. Written as a bullet it would otherwise
+# become an open question, or an artifact literally called "none" on the chain.
+PLACEHOLDER_ITEMS = {"none", "n/a", "na", "nothing", "-", "—", "–", "none yet",
+                     "not applicable"}
+TABLE_SEPARATOR = re.compile(r"^\|?\s*:?-{2,}:?\s*(\|\s*:?-{2,}:?\s*)*\|?$")
+LIST_MARKER = re.compile(r"^(?:[-*+]|\d+[.)])\s")
+
+
+def is_placeholder(item):
+    """True when a list item only says the list is empty: `(none)`, `*None.*`,
+    `n/a — nothing upstream`. Judged on the text before any " — reason" clause."""
+    s = re.sub(r"[`*_]", "", item).strip()
+    s = re.split(r"\s+[—–-]\s+", s, maxsplit=1)[0]
+    s = s.strip().strip("()[]").strip().rstrip(".:;").strip().lower()
+    return s in PLACEHOLDER_ITEMS
+
+
+def table_cells(line):
+    """The cell texts of one markdown table row."""
+    s = line.strip()
+    if s.startswith("|"):
+        s = s[1:]
+    if s.endswith("|"):
+        s = s[:-1]
+    return [c.strip() for c in s.split("|")]
+
+
 def parse_source(text):
     """Pull intent, scope, out of scope, open questions, DoD, and the artifact
     flow (produces/consumes) out of a source markdown file by heading name.
@@ -414,12 +441,25 @@ def parse_source(text):
         "privacy": ("privacy", "confidential", "data handling"),
     }
 
+    def add(bucket, item):
+        if item and not is_placeholder(item):
+            out[bucket].append(item)
+
+    def starts_table(header, following):
+        """A table written without outer pipes (`ID | Question`) is told from prose
+        that happens to contain a pipe by the separator row beneath it."""
+        return ("|" in header and "|" in following
+                and not LIST_MARKER.match(header)
+                and bool(TABLE_SEPARATOR.match(following)))
+
     cur, cur_prose = None, None
-    for raw in text.splitlines():
+    table_header = None  # header cells of the table being read under `cur`
+    lines = text.splitlines()
+    for i, raw in enumerate(lines):
         m = SECTION.match(raw)
         if m:
             h = m.group(1).lower()
-            cur = cur_prose = None
+            cur = cur_prose = table_header = None
             for k, names in buckets.items():
                 if any(n in h for n in names):
                     cur = k
@@ -432,11 +472,35 @@ def parse_source(text):
             continue
         s = raw.strip()
         if not s:
+            table_header = None
             continue
+        if s.startswith("|"):
+            is_row = True
+        elif table_header is not None:
+            is_row = "|" in s and not LIST_MARKER.match(s)
+        else:
+            is_row = starts_table(s, lines[i + 1].strip() if i + 1 < len(lines) else "")
+        if cur and is_row:
+            # A list written as a table (a register with Blocking / Why / Settled by
+            # columns is the natural shape) is one item per body row. The header and
+            # separator rows are not items.
+            if TABLE_SEPARATOR.match(s):
+                continue
+            cells = table_cells(s)
+            if table_header is None:
+                table_header = cells
+                continue
+            # Judged cell by cell: a `—` in the Blocking column must not make the
+            # whole row look like a placeholder and lose the question beside it.
+            item = " — ".join(c for c in cells if c and not is_placeholder(c))
+            if item:
+                out[cur].append(item)
+            continue
+        table_header = None
         if cur and s.startswith(("- ", "* ", "+ ")):
-            out[cur].append(s[2:].strip())
+            add(cur, s[2:].strip())
         elif cur and re.match(r"^\d+[.)]\s", s):
-            out[cur].append(re.sub(r"^\d+[.)]\s*", "", s))
+            add(cur, re.sub(r"^\d+[.)]\s*", "", s))
         elif cur_prose:
             out[cur_prose] += (" " if out[cur_prose] else "") + s
     return out

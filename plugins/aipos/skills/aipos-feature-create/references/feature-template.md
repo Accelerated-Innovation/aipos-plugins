@@ -51,8 +51,9 @@ Use the remaining metadata, functional scope, exclusions, constraints and unreso
 register from the shared template. The Summary and user-story sections are for the
 legacy epic/feature routes.
 
-In an opportunity draft, the unresolved register also holds incomplete scenario
-candidates with their Rule/source and missing policy or parameter. Do not copy those
+In an opportunity draft, the unresolved register (under **Open questions and gaps**, one
+bullet per item) also holds incomplete scenario candidates with their Rule/source and
+missing policy or parameter. Do not copy those
 candidates into `acceptance.feature` as TBD scenarios. The supported scenarios can be
 reviewed now without implying that the missing coverage has been supplied.
 
@@ -129,8 +130,21 @@ As a <primary persona>, I need <capability> so that <outcome>.
 
 ## Open questions and gaps
 
-- <anything unresolved, unmeasured, or assumed. This section is a feature, not an admission.>
+- **U1 · Blocking** — <anything unresolved, unmeasured, or assumed> Why: <what it could change>. Settled by: <person or evidence>.
+- **U2 · Not blocking** — <…> Why: <…>. Settled by: <…>.
 ```
+
+**List sections are bullets, and an empty list is a prose line.** `aipos-map-render` reads
+Functional scope, Out of scope, Produces, Consumes, Definition of Done and Open questions and
+gaps one bullet per item. So:
+
+- Write the unresolved register as one bullet per item, never a table. Put Blocking / Why /
+  Settled by inside the bullet, as above.
+- When a list section is empty, keep the heading and write one non-bullet line under it:
+  `No artifacts consumed.`, `Nothing unresolved.` Never `- (none)`, `- None`, `- n/a` or
+  `- —`. A bullet is an item: in the 3 Dec dry run, `- (none)` under Consumes put an
+  artifact called `none` on the map's chain. Keeping the heading shows the question was asked; omitting it reads
+  as "not asked".
 
 The **Status** line matters. Draft 0 is unreviewed by definition, and the header says so on the artifact itself, where it survives being pasted somewhere without context.
 

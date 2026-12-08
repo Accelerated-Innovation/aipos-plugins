@@ -1,6 +1,6 @@
 ---
 name: aipos-feature-create
-description: "Author new Rules, Gherkin scenarios, and feature packages from opportunities or feature briefs; decompose an epic; or materialize an approved baseline unchanged. Use for creating specifications. Existing-spec review belongs to refine; application implementation is outside this skill."
+description: "Draft the behavior from an opportunity: author new Rules, Gherkin scenarios, and feature packages from opportunities or feature briefs; on the legacy route, decompose an epic; or materialize an approved baseline unchanged. Use for creating specifications. Existing-spec review belongs to refine; application implementation is outside this skill."
 ---
 
 # GovKit Feature Create — Story Mapping and Feature Authoring
@@ -337,6 +337,19 @@ included behavior. A question that could change behavior, an expected outcome or
 This register is the deliverable, not an apology for one. A Draft 0 that names six real unknowns
 is more useful than one that quietly answers them.
 
+Write it under **Open questions and gaps** as **one bullet per item, never a table**, so
+`aipos-map-render` shows each item on the feature's card:
+
+```markdown
+- **U1 · Blocking** — <the question> Why: <what it could change>. Settled by: <person or evidence>.
+- **U2 · Not blocking** — <the question> Why: <…>. Settled by: <…>.
+```
+
+Every other route into the register (an unsupported Rule from O3, an incomplete scenario
+candidate from O4, a TBD parameter) uses the same bullet shape. If nothing is unresolved,
+say so in one prose line under the heading. Never write a `- None` bullet: a bullet is an
+item, so it reads as one more open question.
+
 ### Step O7 — Write the package
 
 Write the feature package per `references/feature-template.md`, then hand off to
@@ -543,7 +556,7 @@ Draft section by section per `references/feature-template.md`: Summary · Functi
 
 **Out of Scope is not optional.** It is the section that prevents the most rework, and the one PMs skip most often.
 
-**Produces / Consumes** are the named artifacts this feature emits and depends on, in kebab-case — they come almost verbatim from the Epic-mode scope boundaries ("A owns it, B consumes it") and they are what `aipos-map-render` builds its dependency chain from. A feature with no entries in either is rare; ask once.
+**Produces / Consumes** are the named artifacts this feature emits and depends on, in kebab-case — they come almost verbatim from the Epic-mode scope boundaries ("A owns it, B consumes it") and they are what `aipos-map-render` builds its dependency chain from. A feature with no entries in either is rare; ask once. If one is genuinely empty, keep the heading and write a prose line (`No artifacts consumed.`). Never write `- (none)`: a bullet there is an artifact name, and the 3 Dec dry run put an artifact called `none` on the map's chain.
 
 ### Step F6 — Business rules
 
