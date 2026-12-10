@@ -48,6 +48,24 @@ GovKit executes Draft 1.
 
 Do not treat generated Gherkin as approved until Product, QA, and Engineering review it together.
 
+## Where this sits in the Validate phase
+
+This skill serves *refine in 3 Amigos and fold in the validation findings*, in the
+define-the-scope-and-commit stage of the Validate phase. It follows `aipos-feature-create`, which
+drafts the behavior from the opportunity, and comes before `aipos-feature-slice`, which slices it to
+the validated MVP, all ahead of the validation gate. Name these in plain language; never number
+them.
+
+**Folding in the validation findings.** When the team brings findings from the validation study
+(interview, test or spike results, or a viability brief from `aipos-rapid-validation`), check each
+one against the Rules and scenarios. A validation finding that contradicts a scenario is a blocker
+or a question for the team. One that supports a scenario is cited as its evidence. One the spec
+does not reflect yet is recorded as a gap. The team brings the findings; this skill does not fetch
+them, and it never invents one.
+
+A validation finding never edits behavior a commitment has already approved. For approved
+elements it becomes a change request, exactly as "Committed behavior" below describes.
+
 ## Scope
 
 Use this skill for collaboration before AI-assisted coding starts.
@@ -90,6 +108,7 @@ Accept any of these input forms:
 - Draft `nfrs.md`
 - Draft `eval_criteria.yaml`
 - PM notes, QA notes, or refinement notes
+- Validation findings or a viability brief from `aipos-rapid-validation`
 
 Normalize input into this working structure:
 
@@ -148,7 +167,7 @@ Follow these rules in every review:
 
 ## Review process
 
-The review runs in two stages. Stage 1 is the summary checkpoint; Stage 2 is the full analysis. Do not run them in one message unless the user asks to skip the pause.
+The review runs in two stages (the review's own, not the Validate phase's stages). Stage 1 is the summary checkpoint; Stage 2 is the full analysis. Do not run them in one message unless the user asks to skip the pause.
 
 ### Stage 1 — Summary checkpoint
 
