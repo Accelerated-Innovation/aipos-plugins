@@ -3,7 +3,7 @@ name: aipos-feature-create
 description: "Draft the behavior from an opportunity: author new Rules, Gherkin scenarios, and feature packages from opportunities or feature briefs; on the legacy route, decompose an epic; or materialize an approved baseline unchanged. Use for creating specifications. Existing-spec review belongs to refine; application implementation is outside this skill."
 ---
 
-# GovKit Feature Create — Story Mapping and Feature Authoring
+# GovKit Feature Create — Drafting Behavior and Feature Authoring
 
 ## Purpose
 
@@ -32,8 +32,14 @@ aipos-feature-create → Draft 0 → aipos-feature-refine → Draft 1 → aipos-
 
 The rest of GovKit assumes something already produced Draft 0 (Aha!, an LLM, a human author). This skill is that something, for teams that don't have a generator or want one that writes the GovKit package shape directly.
 
-**Where the commitment sits.** In AIPOS the hard commitment is the Pillar 2 exit: behavior is
-drafted and refined *before* it, and what the commitment binds is a versioned selection of
+**Where this sits in the Validate phase.** This skill serves *draft the behavior from the
+opportunity*, in the define-the-scope-and-commit stage. Drafting starts as test results arrive,
+from the opportunity and its evidence; it does not wait for an epic, and decomposing an epic is
+not part of it. Refining the draft is `aipos-feature-refine`'s, and slicing it to the validated
+MVP is `aipos-feature-slice`'s. Name these in plain language; never number them.
+
+**Where the commitment sits.** In AIPOS the hard commitment is the validation gate at the end of
+the Validate phase: behavior is drafted and refined *before* it, and what the commitment binds is a versioned selection of
 Rules and scenarios. So substantive behavioral refinement belongs here and in
 `aipos-feature-refine`, ahead of the decision — not after it, where changing it costs a new
 decision. A Development Token remains an execution-readiness record downstream of that product
@@ -90,7 +96,7 @@ Do not use it for:
 - Re-sizing or re-slicing existing scenarios per-scenario (`aipos-feature-slice`)
 - Mapping a corpus that already exists (`aipos-map-render`)
 - Writing implementation code, step definitions, or tests
-- Validating whether the epic is worth building at all — that is Pillar 2 (`aipos-rapid-validation`)
+- Validating whether the opportunity is worth building at all — that is the Validate phase's experiments (`aipos-rapid-validation`)
 
 ## Inputs
 
@@ -706,7 +712,7 @@ Always:
 
 | Skill | Owns | Relationship |
 |---|---|---|
-| `aipos-rapid-validation` | Experiments and commitment preparation | Supplies evidence for progressive behavior authoring during P2 and receives selected, reviewed behavior for the commitment package. An epic or prior go decision is not required to draft specifications |
+| `aipos-rapid-validation` | Experiments and commitment preparation | Supplies evidence for progressive behavior authoring during the Validate phase and receives selected, reviewed behavior for the commitment package. An epic or prior go decision is not required to draft specifications |
 | `aipos-epic-create` | The epic itself | Runs immediately before. Its field names are this skill's `epic:` input contract, and its personas and evaluation criteria are what Epic mode inherits — read its `epics/<key>/epic.md` rather than asking the PM to restate it |
 | `aipos-feature-refine` | Spec quality and the 3 Amigos review | Consumes this skill's Draft 0. This skill creates; refine judges. Never self-review here |
 | `aipos-feature-slice` | Per-scenario sizing and re-slicing | Owns the `@mvp`/`@v1`/`@v2` vocabulary. This skill assigns the delivery tag from the feature's confirmed slice; slice re-decides it per scenario with the Complexity Matrix |
