@@ -75,6 +75,15 @@ Sizing is an optional diagnostic and can be offered freely. Slice tags are relea
 
 The same division of labor applies to arithmetic: **judge the dimensions, never total them by impression.** Dimension scores are judgments a model makes; sums, bands, and rollups are computed by `scripts/compute_size.py`. A reported total that does not match its own dimensions silently moves a scenario across a band, and the band is what release planning runs on.
 
+## Where this sits in the Validate phase
+
+This skill serves *slice the scope to the validated MVP*, in the define-the-scope-and-commit stage
+of the Validate phase. It follows `aipos-feature-refine`, which refines the behavior in 3 Amigos and
+folds in the validation findings. The selection the PM confirms here is what the commitment package
+references and what the decision at the validation gate binds. Two other skills serve the same
+activity: `aipos-workflow-create` links the selected behavior to the journey, and `aipos-map-render`
+shows the dependency map across features. Name these in plain language; never number them.
+
 ## Scope
 
 Use this skill for:
