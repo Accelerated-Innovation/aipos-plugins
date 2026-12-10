@@ -4,7 +4,7 @@
 **Produces:** a timeboxed investigation plan, and the findings write-up when it's done.
 
 This artifact also carries **data and context readiness**, which AIPOS names as its own
-risk area under Pillar 2's Data/Source/Context governance domain. It sits here because in
+risk area under the Validate phase's Data/Source/Context governance domain. It sits here because in
 practice the same investigation answers both — and because for AI products the data
 question kills more ideas than the engineering question does.
 

@@ -3,7 +3,7 @@
 **Produces:** the viability brief supporting a **Validation Decision** — go,
 no-go, or revise — and, where a commitment is proposed, a prepared package.
 
-This is not the seventh item on a list. It is Pillar 2's primary output and the hard gate
+This is not the seventh item on a list. It is the Validate phase's primary output and the hard gate
 between Build-to-Learn and Build-to-Earn. Behavior is drafted and refined during
 validation, so the decision can bind an exact selected scope. This skill prepares
 the evidence and package; the accountable person records approval through the
@@ -166,7 +166,7 @@ recommendations and do not claim to have read evidence whose contents were not p
 **What would have to be true to revisit:** <...>
 **Where the evidence goes:** <so the next person doesn't redo this>
 
-<A no-go that produces reusable learning is a successful Pillar 2, not a failed one.
+<A no-go that produces reusable learning is a successful Validate phase, not a failed one.
 Failing here is what prevents failure in the much more expensive half that follows.>
 ```
 
@@ -200,15 +200,15 @@ and destination. A prepared write-back entry is not evidence of a recorded decis
 **If there was an Exploration Decision, close its loop too.** The mandate came out of a
 planning session; the next session's gap analysis reads funnel signals, and an explored
 problem that never reports back looks identical to one that was never explored. So the
-second destination is the decision record itself, through the same governed door Pillar 1
-named. What goes there, in one entry:
+second destination is the decision record itself, through the same governed door Continuous
+Discovery named. What goes there, in one entry:
 
 ```
 Exploration Decision:  <ref>
 Validation Decision:   go | no-go | revise · confidence <high / medium / low>
 Budget used:           <used / declared> · horizon <met / passed by n days>
 Evidence:              <the artifacts, by filename, attached or linked to the opportunity>
-Next:                  <Pillar 3 handoff | what would have to be true to revisit>
+Next:                  <Development handoff | what would have to be true to revisit>
 ```
 
 Same rules as every write: respect the user's existing authorization or refusal; where the
