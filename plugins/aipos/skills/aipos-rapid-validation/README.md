@@ -1,7 +1,7 @@
 # aipos-rapid-validation
 
-A Claude skill for **Rapid Validation** — the AIPOS pillar that retires risk before an
-organization commits production engineering capacity.
+A Claude skill for **Rapid Validation** — the work of the AIPOS Validate phase that retires risk
+before an organization commits production engineering capacity.
 
 Its primary output is not a document set. It is the **Validation Decision**: go, no-go, or
 revise. Every artifact here is evidence feeding that call.
