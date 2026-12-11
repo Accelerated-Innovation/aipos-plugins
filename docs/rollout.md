@@ -9,6 +9,23 @@ and listed on the [releases page](https://github.com/Accelerated-Innovation/aipo
 The sections below say what an existing user must do when updating to a
 version. The earlier [1.0.1 release record](release-check.md) is historical.
 
+## Updating to 1.15.0
+
+The Validate skills speak the lifecycle's new structure (AI-960). `docs/lifecycle/validate.md`
+catalogs the Validate phase: its four stages (plan and prototype, test, pilot, and define the
+scope and commit) and the activities in each. `aipos-rapid-validation`, `aipos-feature-create`,
+`aipos-feature-refine` and `aipos-feature-slice` now name the Validate phase, the validation
+gate and Development where they said "Pillar 2" and "Pillar 3", and each says in plain words
+which activity it serves. Drafting the behavior starts from the opportunity, and refinement
+folds in the validation findings.
+
+`tests/test_validate_skill_vocabulary.py` keeps the four skills free of pillar names, old step
+numbers and maintainer outline IDs.
+
+No output shape changed: the feature package, the batch JSON that `aipos-map-render` reads,
+`change_package.py`, `compute_size.py`, the tags and the Development Token are as in 1.14.2.
+Existing users need no migration.
+
 ## Updating to 1.14.2
 
 `aipos-feature-create` output now reaches the map intact (AI-959). The unresolved register under
