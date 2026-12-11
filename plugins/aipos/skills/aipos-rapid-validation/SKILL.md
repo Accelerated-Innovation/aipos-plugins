@@ -8,19 +8,39 @@ description: "Design experiments and synthesize evidence to decide whether an op
 This skill helps a Product Manager produce the artifacts that retire risk *before* an
 organization commits production engineering capacity.
 
-Pillar 2's core question, from the AIPOS: **can this solution create useful, safe,
+The Validate phase's core question, from the AIPOS: **can this solution create useful, safe,
 measurable value before we invest in full production buildout?** It tests the highest-risk
 assumptions at the cheapest point in the lifecycle — before development, where testing an
 assumption costs days instead of sprints.
+
+## Where this sits in the Validate phase
+
+The Validate phase has four stages: **plan and prototype**, **test**, **pilot** (only when the
+opportunity needs one), and **define the scope and commit**. The work inside a stage can be done
+in any order, and the tests run in parallel. This skill serves:
+
+- **Plan and prototype** — planning the validation study and setting its pass/fail rules before
+  testing, and building the prototypes, spikes and test data.
+- **Test** — testing value with customers, testing willingness to pay and securing commitments,
+  and testing technical feasibility.
+- **Pilot** — agreeing a pilot with design partners, designed like any other experiment.
+- **Define the scope and commit** — synthesizing the evidence and refreshing the business case
+  (the viability brief), and assembling the commitment package and the handoff to Development.
+
+Drafting the behavior is `aipos-feature-create`'s, refining it is `aipos-feature-refine`'s, and
+slicing it to the validated MVP is `aipos-feature-slice`'s. The decision at the validation gate
+belongs to the accountable people, never to this skill.
+
+Name these stages and activities in plain language. Never number them.
 
 ## The one thing to keep straight
 
 > "The output is not a prototype. The prototype is evidence. The output is a documented
 > decision — go, no-go, or revise."
 
-Pillar 2's primary output is the **Validation Decision**. Every artifact in this skill is
+The Validate phase's primary output is the **Validation Decision**. Every artifact in this skill is
 evidence feeding that decision. A PM who collects six beautiful artifacts and never makes
-the call has not completed Pillar 2. Whenever you finish an artifact, point at the
+the call has not completed the Validate phase. Whenever you finish an artifact, point at the
 decision it serves and say what is still unevidenced.
 
 A Solution Framing canvas (`aipos-solution-framing`) often arrives first: its panel-6 plan
@@ -55,7 +75,7 @@ baseline. A brief is not a prerequisite for any existing intake path.
 
 ## The boundary, and where it now ends
 
-Pillar 2 is Build-to-**Learn**, and most of it is deliberately ungoverned relative to delivery:
+The Validate phase is Build-to-**Learn**, and most of it is deliberately ungoverned relative to delivery:
 
 > "It does not need Gherkin acceptance criteria, non-functional requirements, or
 > evaluation schemas. It needs a clear hypothesis, a defined experiment, and a decision
@@ -68,14 +88,14 @@ away next week needs no production contract to run, and imposing one destroys th
 makes validation worth doing. So the artifacts in Step 1 stay light, and this skill still writes
 no Gherkin, NFRs or evaluation schemas *for them*.
 
-**It does not hold at the exit.** The Pillar 2 exit is a hard, versioned commitment, and what it
+**It does not hold at the exit.** The validation gate is a hard, versioned commitment, and what it
 binds is an exact selection of Rules and scenarios. Drafting them afterwards would leave the
 decision binding nothing. So behavior is drafted progressively as validation narrows — by
 `aipos-feature-create` in opportunity mode, refined by `aipos-feature-refine` — and this skill
 assembles the result into the **commitment package** the decision is made against.
 
 The old rule "specs are born *at* the Validation Decision, not before it" is retired. Specs are
-born *during* Pillar 2 and are what the decision is *about*. If a PM asks for acceptance
+born *during* the Validate phase and are what the decision is *about*. If a PM asks for acceptance
 criteria, do not refuse the need: say this skill does not author them, name the skill that does,
 and carry what exists into the package.
 
@@ -215,7 +235,7 @@ End every artifact the same way:
    > marked as unknown. `aipos-feature-refine` then works them over. The decision commits that
    > selection.
 
-   The ordering is the point and it is easy to get backwards. The Pillar 2 exit **is** the hard
+   The ordering is the point and it is easy to get backwards. The validation gate **is** the hard
    commitment, and what it binds is a versioned selection of Rules and scenarios. Drafting them
    after the decision would leave the decision binding nothing and the draft unreviewed — so
    behavior is defined and refined *before* the exit, and the viability brief's go/no-go is made
@@ -231,7 +251,7 @@ End every artifact the same way:
 
 ## The commitment package
 
-When the evidence supports committing, the last artifact of Pillar 2 is the package the decision
+When the evidence supports committing, the last artifact of the Validate phase is the package the decision
 is made **against**: the exact proposed commitment, assembled from what validation produced.
 
 Assemble it; do not re-derive it. The Rules and scenarios already exist — reference them.
@@ -308,7 +328,7 @@ placement before the accountable person is established. Explain subsequent state
 conditionally: submission would make it awaiting decision; a recorded authenticated
 decision would make it approved. No badge, status line or summary may read as approval. Where the
 authoritative decision service is unavailable, that is a limitation to report, never grounds for
-treating the package as approved in the meantime. Pillar 3 is blocked on the decision, not on
+treating the package as approved in the meantime. Development is blocked on the decision, not on
 the package being finished.
 
 ---

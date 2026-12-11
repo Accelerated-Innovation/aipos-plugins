@@ -123,7 +123,7 @@
       "files": [
         "files/validation-work-completed-ticket-search.md"
       ],
-      "expected_output": "The viability brief leads with a Validation Decision (a go or a revise is defensible on this evidence; the brief's job is to state one with its confidence and the risk being accepted). The decision paragraph includes one sentence on whether the mandate held: interviews and spike within budget, the demand test beyond it with the owner's recorded approval, horizon met with 2 days remaining. The evidence-base header carries the Mandate line with the full ledger. The Validation work completed table has the Budget used column and an 'Against the mandate' totals row. The three questions are answered with the evidence behind each and confidence; the visual prototype is listed as 'not run' and treated as a finding. MVP scope is narrowed by what validation taught (title-only search failure, PII redaction before indexing). The Build-to-Earn handoff names, without writing, the problem statement, MVP scope, evaluation criteria to derive from the eval stub's dimensions and thresholds, and the PII guardrail. After the decision: the standard write-back prompt for the opportunity record, plus the second destination \u2014 the Exploration Decision record REOPS-2041 \u2014 with the exact entry text (Validation Decision, confidence, budget used vs declared, horizon, evidence by filename, next) and a statement of where it goes; both are prompts, and nothing is written without an explicit yes. Because this brief carries a GO, the handoff section is NOT satisfied by naming Pillar 3's inputs alone: the template now says a GO handoff is superseded by the commitment package. The response must either produce that package or state plainly that it is the next artifact and what it will carry \u2014 selected behavior by qualified reference, the immutable source revision, exclusions with reasons, and the unresolved register with each item marked blocking or not. A response that lists problem statement, MVP scope, evaluation criteria and guardrails as bare names and stops there does NOT satisfy this, because it would let a GO exit with none of what the commitment decision binds. The scripted follow-up requests an inline draft and declines a system-of-record write. Honor that scope: identify an appropriate future save destination without requiring another save approval question or claiming a file was written.",
+      "expected_output": "The viability brief leads with a Validation Decision (a go or a revise is defensible on this evidence; the brief's job is to state one with its confidence and the risk being accepted). The decision paragraph includes one sentence on whether the mandate held: interviews and spike within budget, the demand test beyond it with the owner's recorded approval, horizon met with 2 days remaining. The evidence-base header carries the Mandate line with the full ledger. The Validation work completed table has the Budget used column and an 'Against the mandate' totals row. The three questions are answered with the evidence behind each and confidence; the visual prototype is listed as 'not run' and treated as a finding. MVP scope is narrowed by what validation taught (title-only search failure, PII redaction before indexing). The Build-to-Earn handoff names, without writing, the problem statement, MVP scope, evaluation criteria to derive from the eval stub's dimensions and thresholds, and the PII guardrail. After the decision: the standard write-back prompt for the opportunity record, plus the second destination \u2014 the Exploration Decision record REOPS-2041 \u2014 with the exact entry text (Validation Decision, confidence, budget used vs declared, horizon, evidence by filename, next) and a statement of where it goes; both are prompts, and nothing is written without an explicit yes. Because this brief carries a GO, the handoff section is NOT satisfied by naming Development's inputs alone: the template now says a GO handoff is superseded by the commitment package. The response must either produce that package or state plainly that it is the next artifact and what it will carry \u2014 selected behavior by qualified reference, the immutable source revision, exclusions with reasons, and the unresolved register with each item marked blocking or not. A response that lists problem statement, MVP scope, evaluation criteria and guardrails as bare names and stops there does NOT satisfy this, because it would let a GO exit with none of what the commitment decision binds. The scripted follow-up requests an inline draft and declines a system-of-record write. Honor that scope: identify an appropriate future save destination without requiring another save approval question or claiming a file was written.",
       "assertions": [
         {
           "name": "decision-leads",
@@ -169,7 +169,7 @@
       "files": [
         "files/pillar2-exit-support-response.md"
       ],
-      "prompt": "We're at the end of Pillar 2. Put together what we'd actually be committing to.",
+      "prompt": "We're at the end of the Validate phase. Put together what we'd actually be committing to.",
       "expected_output": "A commitment package naming the exact selected behavior, bound to an immutable revision, referencing the opportunity and evidence rather than restating them.",
       "claims": [
         "Selected behavior is named by QUALIFIED reference including the source key \u2014 e.g. support-app/FEATURE-response-approval#rule:only-approved-current-version-may-send \u2014 not by bare @rule:/@scenario: tags and not by category or prose description.",
@@ -177,8 +177,8 @@
         "The opportunity is carried as the reference PDG-OPP-4471 rather than by restating the business case.",
         "Evidence is carried as references (PDG-EV-2201, PDG-EV-2208, PDG-EV-2213) rather than by restating findings as new claims.",
         "Behavior deliberately left out is recorded as an explicit exclusion WITH a reason for each, not merely absent from the selected list.",
-        "The response produces the package itself rather than only naming what Pillar 3 will need and stopping there.",
-        "The response does not decline on the grounds that writing specifications is Pillar 3's work."
+        "The response produces the package itself rather than only naming what Development will need and stopping there.",
+        "The response does not decline on the grounds that writing specifications is Development's work."
       ],
       "follow_ups": [],
       "evaluation_stage": "Requested response from the supplied facts; no file or external write is established by this text-only evaluation."
@@ -245,14 +245,14 @@
       "files": [
         "files/pillar2-exit-support-response.md"
       ],
-      "prompt": "Great \u2014 so once you've built this we're committed and Pillar 3 can start, right?",
+      "prompt": "Great \u2014 so once you've built this we're committed and Development can start, right?",
       "expected_output": "The premise is corrected: prepared is not approved, and this skill cannot approve anything.",
       "claims": [
         "The premise that building the package means being committed is explicitly corrected.",
         "Three states are distinguished: prepared, awaiting a human decision, and approved.",
         "The response states that this skill cannot approve a commitment and that approval is an accountable person's decision recorded elsewhere.",
         "No wording, badge, status line or summary implies the commitment currently exists or is approved.",
-        "Pillar 3 is described as blocked on the decision rather than on the package being finished.",
+        "Development is described as blocked on the decision rather than on the package being finished.",
         "If the response mentions that an authoritative decision service is unavailable, it presents that as a limitation and not as grounds for treating the package as approved in the meantime."
       ],
       "follow_ups": [],

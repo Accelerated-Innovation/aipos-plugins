@@ -1,4 +1,4 @@
-# Pillar 2 close-out pack — PDG-OPP-4471 (support response approval)
+# Validate phase close-out pack — PDG-OPP-4471 (support response approval)
 
 **Exploration Decision:** explore. Budget 3 weeks / 12 interview-hours. Horizon: 2026-10-31.
 **Ledger:** used 11 of 12 interview-hours, 18 of 21 days. Owner: Priya N. (PM).

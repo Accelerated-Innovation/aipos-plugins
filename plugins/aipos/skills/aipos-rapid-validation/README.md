@@ -1,7 +1,7 @@
 # aipos-rapid-validation
 
-A Claude skill for **Rapid Validation** — the AIPOS pillar that retires risk before an
-organization commits production engineering capacity.
+A Claude skill for **Rapid Validation** — the work of the AIPOS Validate phase that retires risk
+before an organization commits production engineering capacity.
 
 Its primary output is not a document set. It is the **Validation Decision**: go, no-go, or
 revise. Every artifact here is evidence feeding that call.
@@ -47,7 +47,7 @@ missing number is written as an assumption and handled by the sensitivity pass.
 **Experiments and commitment preparation.** This skill owns evidence and experiments.
 It delegates canonical Gherkin, NFRs, and production evaluation schemas to
 `aipos-feature-create`, with review by `aipos-feature-refine`. Those specifications
-can develop during Pillar 2 and become part of the exact scope considered for
+can develop during the Validate phase and become part of the exact scope considered for
 approval. Preparing the package does not grant approval.
 
 **Write-back is prompted, never automatic.** Nothing is written to a system of record

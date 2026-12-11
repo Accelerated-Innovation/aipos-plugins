@@ -85,7 +85,7 @@ Separately from the evidence, ask once whether this validation has a mandate, un
 > Is this under an Exploration Decision from planning? If so, paste the log entry or name
 > the record. If not, we'll work unbounded and say so.
 
-An Exploration Decision is Pillar 1's output (`aipos-exploration-planning`): an accountable
+An Exploration Decision is the output of Continuous Discovery (`aipos-exploration-planning`): an accountable
 owner decided *explore* for this problem with a declared **budget** (in its own units —
 "five interviews", "one two-day spike") and a **horizon** (a date, or a duration from the
 decision date). It is not evidence about the problem. It is the capacity the organisation
@@ -105,7 +105,7 @@ Read it from whichever of these exists, in this order:
 
 Take from it: **owner**, **budget** with its units, the **decision date** (the log's
 `Decided` line, or the session date the PM names), **horizon** as a date, the **evidence
-cited** (so Path A or B can start from the same material Pillar 1 graded), and **where
+cited** (so Path A or B can start from the same material Continuous Discovery graded), and **where
 the decision is recorded**. Planning often states the horizon as a duration — "two
 weeks". A duration is only a deadline once it is added to the decision date, so derive
 the date and carry that (`horizon 2026-10-15`). If the decision date is not known,
@@ -122,7 +122,7 @@ not lecture, and do not manufacture a budget to fill the line. When there *is* o
 of the three forms above, carry it — a supplied mandate is never replaced with
 `none declared`.
 
-**The mandate constrains the plan, never the work.** Pillar 2 is deliberately ungoverned.
+**The mandate constrains the plan, never the work.** The Validate phase is deliberately ungoverned.
 The skill never refuses an artifact for exceeding the budget or the horizon. It *reports*:
 every artifact states its cost against the mandate, the header carries the running ledger,
 and an artifact whose decision rule cannot be reached inside what remains says so and names
