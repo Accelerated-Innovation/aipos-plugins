@@ -219,7 +219,12 @@ End every artifact the same way:
    convention for re-runs, and the fact that you cannot create attachments and must hand
    that step to the PM by filename. When the team keeps a spec repository, the evidence
    base, viability brief, commitment package and Development handoff go at the fixed paths
-   under `validation/<opportunity>/` that it names; use exactly those names.
+   under `validation/<opportunity>/` that it names; use exactly those names. After writing
+   there, run `scripts/check_validate_artifacts.py validation/<opportunity>/` and report what
+   it finds. It checks structure only: each document at its path with its sections, no
+   section copied into another document, qualified references, a full SHA, and every cited
+   item defined where it belongs. Fix a finding in the document that owns the section; do not
+   silence it by deleting the citation.
 
    If the PM already declined saving, acknowledge that choice and identify the
    future destination without asking again. Otherwise offer the concrete save

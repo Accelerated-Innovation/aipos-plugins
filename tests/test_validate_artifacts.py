@@ -1,0 +1,223 @@
+"""The Validate documents keep one home per section, and the format check enforces it (AI-961).
+
+An opportunity's Validate documents live at fixed paths under `validation/<opportunity>/`:
+the evidence base, the viability brief, the commitment package (on GO) and the Development
+handoff. Each section is written in one of them; the others point to it and cite its
+numbered items. `fixtures/validate_artifacts/go` and `.../revise` are passing sets; each
+failing case below changes one thing in a copy and expects exactly the rule it breaks.
+
+These tests check the script's behavior on documents, not the wording of any SKILL.md.
+"""
+
+import importlib.util
+import shutil
+import subprocess
+import sys
+from pathlib import Path
+
+import pytest
+
+from skill_paths import skill_path
+
+SCRIPT = skill_path("aipos-rapid-validation") / "scripts" / "check_validate_artifacts.py"
+FIXTURES = Path(__file__).resolve().parent / "fixtures" / "validate_artifacts"
+
+
+@pytest.fixture(scope="module")
+def checker():
+    spec = importlib.util.spec_from_file_location("check_validate_artifacts", SCRIPT)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+def _copy(tmp_path, name):
+    target = tmp_path / name
+    shutil.copytree(FIXTURES / name, target)
+    return target
+
+
+def _edit(folder, document, old, new):
+    path = folder / document
+    text = path.read_text(encoding="utf-8")
+    assert old in text, f"fixture {document} no longer contains {old!r}"
+    path.write_text(text.replace(old, new, 1), encoding="utf-8")
+
+
+def _rules(checker, folder):
+    return [rule for _, rule, _ in checker.check(folder)]
+
+
+@pytest.mark.parametrize("name", ["go", "revise"])
+def test_a_complete_set_passes(checker, name):
+    assert checker.check(FIXTURES / name) == []
+
+
+# Rule 1 — every document is at its path.
+
+def test_a_missing_evidence_base_fails(checker, tmp_path):
+    folder = _copy(tmp_path, "go")
+    (folder / "evidence-base.md").unlink()
+    assert "missing-document" in _rules(checker, folder)
+
+
+def test_a_go_without_a_commitment_package_fails(checker, tmp_path):
+    folder = _copy(tmp_path, "go")
+    (folder / "commitment-package.md").unlink()
+    (folder / "development-handoff.md").unlink()
+    _edit(folder, "viability-brief.md", "See commitment package Q1, Q2", "see the register")
+    assert _rules(checker, folder) == ["missing-document"]
+
+
+def test_a_package_without_a_brief_fails(checker, tmp_path):
+    folder = _copy(tmp_path, "go")
+    (folder / "viability-brief.md").unlink()
+    assert "missing-document" in _rules(checker, folder)
+
+
+def test_a_misnamed_document_is_not_found(checker, tmp_path):
+    folder = _copy(tmp_path, "go")
+    (folder / "commitment-package.md").rename(folder / "opp31-commitment-package.md")
+    assert "missing-document" in _rules(checker, folder)
+
+
+def test_a_handoff_is_not_required_before_a_recorded_decision(checker, tmp_path):
+    folder = _copy(tmp_path, "go")
+    (folder / "development-handoff.md").unlink()
+    assert checker.check(folder) == []
+
+
+def test_a_brief_must_state_one_decision(checker, tmp_path):
+    folder = _copy(tmp_path, "go")
+    _edit(folder, "viability-brief.md", "**GO** (on a narrowed scope)", "**GO / NO-GO / REVISE**")
+    assert "decision-not-stated" in _rules(checker, folder)
+
+
+# Rule 2 — required headings.
+
+def test_a_missing_required_heading_fails(checker, tmp_path):
+    folder = _copy(tmp_path, "go")
+    _edit(folder, "development-handoff.md", "## Owners", "Owners")
+    assert _rules(checker, folder) == ["missing-heading"]
+
+
+# Rule 3 — a heading owned by one document does not appear in another.
+
+@pytest.mark.parametrize("heading", ["## Evidence base", "## Unresolved register", "## Validation work completed"])
+def test_a_section_copied_into_the_brief_fails(checker, tmp_path, heading):
+    folder = _copy(tmp_path, "go")
+    _edit(folder, "viability-brief.md", "## Output quality summary", f"{heading}\nCopied.\n\n## Output quality summary")
+    assert _rules(checker, folder) == ["foreign-heading"]
+
+
+def test_a_pointer_written_as_a_plain_line_passes(checker):
+    text = (FIXTURES / "go" / "viability-brief.md").read_text(encoding="utf-8")
+    assert "**Evidence:** evidence-base.md" in text
+    assert checker.check(FIXTURES / "go") == []
+
+
+# Rule 4 — selected behavior is a qualified reference of the right kind.
+
+@pytest.mark.parametrize("bad", [
+    "@rule:owner-per-source",
+    "FEATURE-AIPOS-BP-capture#rule:owner-per-source",
+    "aipos-dryrun/FEATURE-AIPOS-BP-capture#scenario:owner-per-source",
+    "the owner rules",
+])
+def test_an_unqualified_selected_rule_fails(checker, tmp_path, bad):
+    folder = _copy(tmp_path, "go")
+    _edit(folder, "commitment-package.md", "- aipos-dryrun/FEATURE-AIPOS-BP-capture#rule:owner-per-source", f"- {bad}")
+    assert _rules(checker, folder) == ["unqualified-reference"]
+
+
+# Rule 5 — the revision is a full commit SHA.
+
+@pytest.mark.parametrize("bad", ["main", "c5629e8", "C5629E856ECD00D26C0EFDB353F9CCEA1D4D9AC7"])
+def test_a_revision_that_is_not_a_full_sha_fails(checker, tmp_path, bad):
+    folder = _copy(tmp_path, "go")
+    _edit(folder, "commitment-package.md", "c5629e856ecd00d26c0efdb353f9ccea1d4d9ac7", bad)
+    assert _rules(checker, folder) == ["revision-not-sha"]
+
+
+def test_a_sha256_revision_passes(checker, tmp_path):
+    folder = _copy(tmp_path, "go")
+    sha256 = "a" * 64
+    _edit(folder, "commitment-package.md", "c5629e856ecd00d26c0efdb353f9ccea1d4d9ac7", sha256)
+    _edit(folder, "development-handoff.md", "c5629e856ecd00d26c0efdb353f9ccea1d4d9ac7", sha256)
+    assert checker.check(folder) == []
+
+
+def test_an_unknown_revision_is_allowed_only_while_not_ready(checker, tmp_path):
+    folder = _copy(tmp_path, "go")
+    (folder / "development-handoff.md").unlink()
+    _edit(folder, "commitment-package.md", "c5629e856ecd00d26c0efdb353f9ccea1d4d9ac7", "unknown")
+    assert checker.check(folder) == []
+    _edit(folder, "commitment-package.md",
+          "not ready for commitment — 2 blocking items in the unresolved register", "ready")
+    assert _rules(checker, folder) == ["revision-not-sha"]
+
+
+# Rule 6 — every cited item is defined in the document that owns it.
+
+@pytest.mark.parametrize("document, old, new", [
+    ("viability-brief.md", "**Rests on:** E3", "**Rests on:** E9"),
+    ("viability-brief.md", "See commitment package Q1, Q2", "See commitment package Q1, Q7"),
+    ("commitment-package.md", "**Contradicting evidence:** C1", "**Contradicting evidence:** C4"),
+    ("development-handoff.md", "Q1 (blocking), Q2 (blocking).", "Q1 (blocking), Q2 (blocking), R5."),
+])
+def test_a_citation_with_no_definition_fails(checker, tmp_path, document, old, new):
+    folder = _copy(tmp_path, "go")
+    _edit(folder, document, old, new)
+    assert _rules(checker, folder) == ["undefined-item"]
+
+
+def test_an_open_question_cited_with_no_package_fails(checker, tmp_path):
+    folder = _copy(tmp_path, "revise")
+    _edit(folder, "viability-brief.md", "| Open | Product |", "| Open (see commitment package Q1) | Product |")
+    assert _rules(checker, folder) == ["undefined-item"]
+
+
+@pytest.mark.parametrize("text", ["FEATURE-AIPOS-BP-capture U7", "AIPOS-BP-handover U3", "launch in FY26 Q3", "the 2027 Q1 pilot"])
+def test_numbers_that_belong_to_something_else_are_not_citations(checker, tmp_path, text):
+    folder = _copy(tmp_path, "go")
+    _edit(folder, "viability-brief.md", "it is what testing supported", f"it is what testing supported ({text})")
+    assert checker.check(folder) == []
+
+
+# Rule 7 — no package or handoff beside a NO-GO or REVISE brief.
+
+def test_a_package_beside_a_revise_fails(checker, tmp_path):
+    folder = _copy(tmp_path, "revise")
+    shutil.copy(FIXTURES / "go" / "commitment-package.md", folder)
+    assert "package-without-go" in _rules(checker, folder)
+
+
+def test_a_handoff_beside_a_no_go_fails(checker, tmp_path):
+    folder = _copy(tmp_path, "revise")
+    _edit(folder, "viability-brief.md", "**REVISE**", "**NO-GO**")
+    shutil.copy(FIXTURES / "go" / "development-handoff.md", folder)
+    assert "package-without-go" in _rules(checker, folder)
+
+
+# The command line.
+
+def _run(*args):
+    return subprocess.run([sys.executable, str(SCRIPT), *args], capture_output=True, text=True, encoding="utf-8")
+
+
+def test_the_command_exits_zero_on_a_passing_set():
+    result = _run(str(FIXTURES / "go"))
+    assert result.returncode == 0, result.stdout + result.stderr
+
+
+def test_the_command_exits_one_and_names_each_finding(tmp_path):
+    folder = _copy(tmp_path, "go")
+    (folder / "evidence-base.md").unlink()
+    result = _run(str(folder))
+    assert result.returncode == 1
+    assert "evidence-base.md: missing-document:" in result.stdout
+
+
+def test_the_command_exits_two_without_a_folder(tmp_path):
+    assert _run(str(tmp_path / "absent")).returncode == 2
+    assert _run().returncode == 2

@@ -58,7 +58,9 @@ establish that the problem is real, the solution works or delivery is feasible.>
 - **Nothing is restated.** The business case, the findings and the scope rationale stay where they
   are owned. The package names them by file and by item number.
 - **Open questions are numbered `Q1`, `Q2` …** and the numbers are permanent. The viability brief's
-  gap and risk log cites them; it does not keep its own copy.
+  gap and risk log cites them; it does not keep its own copy. When a question comes from a feature
+  package's own unresolved register, name it with the feature key in front (`FEATURE-x U1`), so it
+  is not read as an evidence-base number.
 - **Contradicting evidence and unverified claims are cited by their evidence-base number.** When no
   evidence base exists, carry each one here in full under the same heading, attributed and marked
   unverified where it is. Dropping one to keep the package short is never the fix.
