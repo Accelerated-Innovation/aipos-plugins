@@ -225,8 +225,9 @@ End every artifact the same way:
    do not treat approval of its content as approval of a system-of-record write.
    A decision-record destination requires a supplied or verified mandate; do not
    infer an Exploration Decision from GO or from preparing this handoff.
-4. **Name the next artifact.** For a GO recommendation with existing behavior, include the
-   **commitment package** in the viability handoff using `references/viability-brief.md`.
+4. **Name the next artifact.** For a GO recommendation with existing behavior, write the
+   **commitment package** as its own document using `references/commitment-package.md`; the
+   viability brief's handoff points to it.
    With no selected behavior or immutable revision, explicitly mark the handoff incomplete
    and not ready for commitment, and route to authoring/refinement first. The recommendation
    never substitutes for the human decision.
@@ -261,6 +262,9 @@ is made **against**: the exact proposed commitment, assembled from what validati
 
 Assemble it; do not re-derive it. The Rules and scenarios already exist — reference them.
 
+Write it as its own document, in the format of `references/commitment-package.md`. This section
+holds the rules; that file holds the format.
+
 Assembling this package closes the scope-and-handoff gap only. It does not establish
 that the problem is real, the solution works or delivery is feasible. Carry a supplied
 GO as the requester's recommendation; an evidence identifier whose contents you have
@@ -289,14 +293,18 @@ later. Silence is not an exclusion.
 
 **Contradicting evidence, carried as contradicting.** Do not drop it, argue it away, or resolve
 it. Whether the evidence is adequate is the accountable human's judgement, and a package that
-keeps only supporting evidence is a sales deck.
+keeps only supporting evidence is a sales deck. Cite each contradiction by its number in the
+evidence base; where there is no evidence base, carry it in the package in full.
 
 **Unverified claims, marked unverified.** A remark in a readout is not a requirement. Attribute
-it and say it is unchecked; do not promote it to an NFR because it sounded official.
+it and say it is unchecked; do not promote it to an NFR because it sounded official. Cite it by
+its evidence-base number in the same way.
 
 ### The unresolved register, and what blocks
 
-Every open question, each marked **blocking** or **not blocking**, with the reason:
+Every open question about the selected behavior, numbered `Q1`, `Q2` … so the viability brief
+can cite it instead of keeping its own copy, and each marked **blocking** or **not blocking**,
+with the reason:
 
 | | |
 |---|---|

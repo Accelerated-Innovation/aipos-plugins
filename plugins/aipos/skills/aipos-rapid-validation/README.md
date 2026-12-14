@@ -30,7 +30,8 @@ aipos-rapid-validation/
     ├── demand-test.md              4
     ├── feasibility-spike.md        5
     ├── eval-stub-brief.md          6
-    └── viability-brief.md          7
+    ├── viability-brief.md          7
+    └── commitment-package.md       the proposed commitment, written on a GO
 ```
 
 `SKILL.md` is read first; each reference carries its own interview steps, output template
