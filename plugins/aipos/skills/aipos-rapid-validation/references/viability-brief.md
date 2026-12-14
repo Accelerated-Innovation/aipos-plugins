@@ -1,7 +1,8 @@
 # 7 — Viability brief
 
 **Produces:** the viability brief supporting a **Validation Decision** — go,
-no-go, or revise — and, where a commitment is proposed, a prepared package.
+no-go, or revise. On GO it points to the commitment package, which is written as its own
+document.
 
 This is not the seventh item on a list. It is the Validate phase's primary output and the hard gate
 between Build-to-Learn and Build-to-Earn. Behavior is drafted and refined during
@@ -45,12 +46,19 @@ evidence, say so in the same voice — an empty cell is information.
 
 ## Output template
 
+The brief owns the recommendation and nothing else. The evidence lives in the evidence base
+(`references/evidence-base.md`) and the proposed commitment in the commitment package
+(`references/commitment-package.md`); the brief points to both and cites their item numbers
+instead of restating them. If no evidence base exists yet, build it first from what the PM
+has, and deliver the two together; the brief cannot cite findings that are written nowhere.
+
 ```markdown
 # Viability brief — <opportunity>
 ## Validation Decision recommendation: **GO / NO-GO / REVISE**
-**Decides:** production investment, on the evidence below
+**Decides:** production investment, on the evidence base
 **Authority:** <recommendation only; cite an actual recorded decision separately if supplied>
 **Origin:** <e.g. Solution Framing canvas `<slug>` — Proceed (run the pilot) recommended to <owner>; or none>
+**Evidence:** <evidence base, by filename, as of <date>>
 
 <One paragraph. The decision, the single most important reason for it, and the biggest
 risk being accepted by making it. Someone should be able to read only this and act
@@ -59,47 +67,30 @@ exceeded it, by how much and why that was the right call.>
 
 ---
 
-## Evidence base
-<the evidence-base header from evidence-intake.md>
-**Mandate cost:** none — the brief records the recommendation; the ledger below is the reconciliation
-
-**Validation work completed:**
-| Artifact | Done | Result | Budget used |
-|---|---|---|---|
-| Interview guide | <date / not run> | <finding> | <n of the interviews budgeted> |
-| Problem sizing | | | <none> |
-| Visual prototype | | | |
-| Demand test | | | |
-| Feasibility spike | | | <n days of the spike budgeted> |
-| Eval stub | | | |
-| **Against the mandate** | | | <used / declared, e.g. 4/5 interviews, 1/1 spike · horizon <date>: met / passed by <n> days | none declared [A]> |
-
-<Gaps stay visible. "Not run" is a finding. So is an unused budget: say why it was not
-needed, or that it still should be spent before this decision is trusted.>
-
----
-
 ## 1. Is the problem real and worth solving?
 **Answer:** <yes / no / partly> · **Confidence:** <high / medium / low>
+**Rests on:** <evidence base E numbers | no evidence — say so>
 
-<What we learned, marked [E/I/A]. Size, who has it, what it costs them, what they do
-today.>
+<What the findings add up to: size, who has it, what it costs them, what they do today.
+Interpret; do not restate the findings themselves.>
 
 **What would change this:** <...>
 
 ## 2. Will the proposed solution actually solve it?
 **Answer:** <...> · **Confidence:** <...>
+**Rests on:** <E numbers>
 
-<Prototype results — including whether users trusted it, not just whether they completed
-the task. Demand signal against its baseline. Output quality against the stub's threshold.>
+<What the prototype, demand and eval findings mean together — including whether users
+trusted it, not just whether they completed the task.>
 
 **What would change this:** <...>
 
 ## 3. Is it feasible and economic within acceptable constraints?
 **Answer:** <...> · **Confidence:** <...>
+**Rests on:** <E numbers>
 
-<Spike findings. Data and context readiness verdict. Cost to serve at the volume the
-sizing implies. The break point.>
+<What the spike findings mean: data and context readiness, cost to serve at the volume the
+sizing implies, the break point.>
 
 **What would change this:** <...>
 
@@ -108,63 +99,38 @@ sizing implies. The break point.>
 ## Gap and risk log
 | # | Gap or risk | Impact if wrong | Status | Owner |
 |---|---|---|---|---|
-| 1 | | | Open / accepted / retired | |
+| R1 | | | Open / accepted / retired | |
 
-<Accepted risks are the honest part of a go decision. List them, so that when one lands
-later it was a known bet rather than a surprise.>
+<Gaps in the evidence and risks accepted by deciding. Accepted risks are the honest part of
+a go decision: list them, so that when one lands later it was a known bet rather than a
+surprise. An open question about the behavior being committed is not written here; cite its
+number in the commitment package's unresolved register (for example "see commitment
+package Q2") so it is held in one place.>
 
 ## Output quality summary
 <Where the eval stub landed, on which dimensions, and how the safety cases went. If no
 stub was run and the feature is model-based, say so — it is a material gap in a go.>
 
 ## Recommended MVP scope
-**In:** <the smallest thing that delivers the validated value>
-**Out:** <what validation showed can wait — and what evidence says so>
+**In:** <the capabilities that deliver the validated value>
+**Out:** <the capabilities validation showed can wait, and the E numbers that say so>
 **Why this line:** <...>
 
-<Scope that narrowed because of what validation taught is the clearest sign the work paid
-for itself. Say what changed and why.>
+<Scope at the level of capabilities, not Rules or scenarios: the exact selection belongs to
+the commitment package. Scope that narrowed because of what validation taught is the clearest
+sign the work paid for itself. Say what changed and why.>
 
-## Handoff to Build-to-Earn
-<Choose the applicable branch; do not replace a GO package with a list of discovery inputs.>
-
-### GO — proposed commitment package
-**State:** prepared — not approved
-**Opportunity / decision thread / evidence refs:** <copy supplied identifiers exactly, including their prefixes; unknown if absent>
-**Selected Rules:** <source/feature#rule:slug, each selected Rule>
-**Selected scenarios:** <source/feature#scenario:slug, each selected scenario>
-**Immutable source revision:** <supplied commit SHA; unknown if absent>
-**Exclusions and reasons:** <considered behavior not selected, including prototype-only behavior>
-**Unresolved register:** <each unknown · blocking or not blocking · reason · what would settle it>
-**Contradictions / unverified claims:** <carry both without promoting them to facts or policy>
-**Commitment readiness:** <not ready while binding fields or behavior-changing decisions are missing>
-**Authority and next action:** Prepared means the package is assembled; awaiting decision
-means it is before the accountable person; approved requires a recorded, authenticated
-decision binding this exact version and selection. <State only the current status; describe
-later transitions conditionally. Do not call an unsubmitted package awaiting decision,
-and never infer submission or approval from this recommendation.>
-
-<If selection or revision is absent: say this handoff is incomplete and not ready for
-commitment. Keep those fields unknown. Route to `aipos-feature-create` opportunity mode
-then `aipos-feature-refine` to draft and refine behavior before assembling the binding
-package and seeking the human decision. Do not invent identifiers or a revision.>
-
-### Supporting inputs / NO-GO or REVISE handoff
-- **Problem statement:** <reference, or one line if no source owns it>
-- **MVP scope:** <the selection above, or proposed scope awaiting authoring>
-- **Evaluation criteria:** <known dimensions and thresholds, gaps left unknown>
-- **Guardrail requirements:** <supported safety cases and boundary findings>
-- **Architecture and data constraints:** <supported spike findings>
-<These inputs support authoring or further validation; they do not bind a commitment.>
-
-**What this package retires:** <the binding-scope/handoff gap only; assembling references
-does not independently validate the problem, solution or feasibility. Attribute supplied
-recommendations and do not claim to have read evidence whose contents were not provided.>
+## Next
+<GO: one line — "Proposed commitment: see the commitment package", by filename, and its
+readiness (ready, or not ready with the number of blocking items). If behavior has not been
+drafted or there is no immutable revision, say the package cannot be assembled yet and route
+to `aipos-feature-create` opportunity mode, then `aipos-feature-refine`.
+NO-GO or REVISE: complete the section below; there is no package.>
 
 ## If NO-GO or REVISE
 **What we learned that was worth the cost:** <...>
 **What would have to be true to revisit:** <...>
-**Where the evidence goes:** <so the next person doesn't redo this>
+**Where the evidence goes:** <the evidence base, by filename, so the next person doesn't redo this>
 
 <A no-go that produces reusable learning is a successful Validate phase, not a failed one.
 Failing here is what prevents failure in the much more expensive half that follows.>
