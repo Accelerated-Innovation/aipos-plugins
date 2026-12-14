@@ -725,9 +725,9 @@ def main():
         return 1
 
     if a.merge:
-        feats = merge(json.load(open(a.merge)), feats)
+        feats = merge(json.load(open(a.merge, encoding="utf-8")), feats)
 
-    json.dump(feats, open(a.out, "w"), indent=1, ensure_ascii=False)
+    json.dump(feats, open(a.out, "w", encoding="utf-8"), indent=1, ensure_ascii=False)
     print(f"{len(feats)} feature(s) -> {a.out}")
     for f in feats:
         flag = "" if f.get("ruleCount") else "   <- no Gherkin parsed"

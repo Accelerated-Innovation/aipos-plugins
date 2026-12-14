@@ -371,3 +371,26 @@ def test_the_shallow_parser_agrees_without_pyyaml(monkeypatch):
     monkeypatch.setitem(sys.modules, "yaml", None)
     assert module.parse_evals(NO_CRITERIA) == []
     assert [e["id"] for e in module.parse_evals(ONE_CRITERION)] == ["hit-rate"]
+
+
+def test_cli_writes_utf8_whatever_the_system_codepage(tmp_path):
+    """Specs carry characters like "≥". On Windows the default codepage cannot encode
+    them, so the corpus must be written as UTF-8 explicitly. An ASCII locale stands in
+    for that codepage here."""
+    import os
+    feature = tmp_path / "specs" / "gate"
+    feature.mkdir(parents=True)
+    (feature / "acceptance.feature").write_text(
+        "Feature: Gate\n\n  @rule:hit-rate-gate\n  Rule: Hit rate is ≥ 65%\n\n"
+        "    @scenario:gate-passes @mvp @evaluation\n    Scenario: The gate passes at ≥ 65%\n"
+        "      Given a labelled set\n      When the evaluation runs\n      Then the hit rate is ≥ 65%\n",
+        encoding="utf-8")
+    out = tmp_path / "features.json"
+    env = dict(os.environ, LC_ALL="C", LANG="C", PYTHONUTF8="0", PYTHONCOERCECLOCALE="0",
+               PYTHONIOENCODING="utf-8")
+    proc = subprocess.run(
+        [sys.executable, str(skill_path("aipos-map-render") / "scripts/repo_ingest.py"),
+         str(tmp_path / "specs"), "-o", str(out)],
+        capture_output=True, text=True, encoding="utf-8", env=env)
+    assert proc.returncode == 0, proc.stderr
+    assert "≥ 65%" in out.read_text(encoding="utf-8")

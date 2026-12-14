@@ -1349,15 +1349,15 @@ def main():
     ap.add_argument("-o", "--out", default="feature-map.html")
     a = ap.parse_args()
 
-    feats = json.load(open(a.features))
+    feats = json.load(open(a.features, encoding="utf-8"))
     scores = {}
     if a.scores and os.path.isfile(a.scores):
-        raw = json.load(open(a.scores))
+        raw = json.load(open(a.scores, encoding="utf-8"))
         scores = {k: v for k, v in (raw.get("features", raw)).items()
                   if not k.startswith("_")}
     sizing = {}
     if a.sizing and os.path.isfile(a.sizing):
-        raw = json.load(open(a.sizing))
+        raw = json.load(open(a.sizing, encoding="utf-8"))
         sizing = {k: v for k, v in (raw.get("features", raw)).items()
                   if not k.startswith("_")}
         raw_only = [k for k, v in sizing.items() if not v.get("rollup")]
@@ -1365,7 +1365,7 @@ def main():
             print(f"warning: {len(raw_only)} sizing entr(ies) have no rollup -- run "
                   f"compute_size.py first; skipping: {', '.join(raw_only)}")
             sizing = {k: v for k, v in sizing.items() if v.get("rollup")}
-    cfg = json.load(open(a.config)) if a.config and os.path.isfile(a.config) else {}
+    cfg = json.load(open(a.config, encoding="utf-8")) if a.config and os.path.isfile(a.config) else {}
 
     missing = [f["key"] for f in feats if f["key"] not in scores]
     if scores and missing:
@@ -1374,7 +1374,7 @@ def main():
     workflows = []
     for path in a.workflow:
         if os.path.isfile(path):
-            workflows.append(json.load(open(path)))
+            workflows.append(json.load(open(path, encoding="utf-8")))
         else:
             print(f"warning: workflow file not found: {path} -- rendering without it")
 
