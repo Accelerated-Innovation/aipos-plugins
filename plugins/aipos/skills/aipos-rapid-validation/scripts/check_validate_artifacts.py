@@ -78,6 +78,13 @@ CITED_RE = re.compile(r"(?<![\w/#.-])([ECURQ])(\d+)\b")
 # (`FEATURE-x U1`, `AIPOS-BP-capture U1`), the word "feature", or a fiscal year or
 # year (`FY26 Q3`, `2026 Q1`).
 FOREIGN_PREFIX_RE = re.compile(r"(?:[A-Za-z0-9_.]+-[A-Za-z0-9_.-]+|feature|FY\d{2,4}|\d{4})\W*$", re.IGNORECASE)
+# A calendar quarter named by what follows it (`Q4 planning session`, `the Q3 roadmap`,
+# `Q1 2027`). Only Q1 to Q4; a real open question (`Q4 blocks commitment`) is still a citation.
+QUARTER_SUFFIX_RE = re.compile(
+    r"^[\s-]*(?:\d{4}\b|FY\d{2,4}\b|(?:planning|plans?|roadmaps?|reviews?|sessions?|OKRs?|targets?"
+    r"|goals?|budgets?|close|earnings|results|board|offsite|kick-?off|release|launch)\b)",
+    re.IGNORECASE,
+)
 REF_RE = re.compile(
     r"^(?P<source>[a-z0-9][a-z0-9._-]*)/(?P<feature>[A-Za-z0-9_][A-Za-z0-9._-]*)"
     r"#(?P<kind>rule|scenario):(?P<slug>[a-z0-9]+(?:-[a-z0-9]+)*)$"
@@ -130,6 +137,9 @@ def citations(text):
             continue
         for match in CITED_RE.finditer(line):
             if FOREIGN_PREFIX_RE.search(line[: match.start()]):
+                continue
+            if (match.group(1) == "Q" and 1 <= int(match.group(2)) <= 4
+                    and QUARTER_SUFFIX_RE.match(line[match.end():])):
                 continue
             found.append((match.group(1), int(match.group(2))))
     return found

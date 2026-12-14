@@ -177,11 +177,21 @@ def test_an_open_question_cited_with_no_package_fails(checker, tmp_path):
     assert _rules(checker, folder) == ["undefined-item"]
 
 
-@pytest.mark.parametrize("text", ["FEATURE-AIPOS-BP-capture U7", "AIPOS-BP-handover U3", "launch in FY26 Q3", "the 2027 Q1 pilot"])
+@pytest.mark.parametrize("text", [
+    "FEATURE-AIPOS-BP-capture U7", "AIPOS-BP-handover U3", "launch in FY26 Q3", "the 2027 Q1 pilot",
+    "pasted from the Q4 planning session log", "the Q3 roadmap", "due Q1 2027", "a Q2-review item",
+])
 def test_numbers_that_belong_to_something_else_are_not_citations(checker, tmp_path, text):
     folder = _copy(tmp_path, "go")
     _edit(folder, "viability-brief.md", "it is what testing supported", f"it is what testing supported ({text})")
     assert checker.check(folder) == []
+
+
+@pytest.mark.parametrize("text", ["Q4 blocks commitment", "see Q3 for the threshold", "Q5 planning"])
+def test_a_quarter_like_citation_with_no_definition_still_fails(checker, tmp_path, text):
+    folder = _copy(tmp_path, "go")
+    _edit(folder, "viability-brief.md", "it is what testing supported", f"it is what testing supported ({text})")
+    assert _rules(checker, folder) == ["undefined-item"]
 
 
 # Rule 7 — no package or handoff beside a NO-GO or REVISE brief.

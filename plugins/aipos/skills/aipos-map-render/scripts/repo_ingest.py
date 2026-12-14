@@ -333,7 +333,15 @@ def parse_evals(text):
         import yaml  # noqa: PLC0415
 
         data = yaml.safe_load(text) or {}
-        items = data.get("evaluation_criteria") or data.get("evals") or data
+        # A present key is the answer, even when it is an empty list: a package with no
+        # criteria yet writes `evaluation_criteria: []`, and falling through to the whole
+        # document would turn its other top-level keys into criteria.
+        if isinstance(data, dict) and "evaluation_criteria" in data:
+            items = data["evaluation_criteria"]
+        elif isinstance(data, dict) and "evals" in data:
+            items = data["evals"]
+        else:
+            items = data
         if isinstance(items, dict):
             items = [dict(v, id=k) if isinstance(v, dict) else {"id": k, "type": str(v)}
                      for k, v in items.items()]
@@ -353,7 +361,19 @@ def parse_evals(text):
     except ImportError:
         print("  note: PyYAML unavailable, eval_criteria parsed shallowly", file=sys.stderr)
         out, cur = [], None
+        # With an `evaluation_criteria:` key, read only its block; an inline empty list
+        # means no criteria. Without the key, read the whole file as before.
+        scoped = re.search(r"^evaluation_criteria:", text, re.MULTILINE) is not None
+        inside = not scoped
         for raw in text.splitlines():
+            if scoped and raw and not raw[0].isspace() and not raw.lstrip().startswith("#"):
+                key, _, rest = raw.partition(":")
+                inside = key.strip() == "evaluation_criteria"
+                if inside and re.sub(r"&\S+", "", rest).strip() in ("[]", "~", "null"):
+                    inside = False
+                continue
+            if not inside:
+                continue
             s = raw.strip()
             if s.startswith("- "):
                 if cur:
@@ -705,9 +725,9 @@ def main():
         return 1
 
     if a.merge:
-        feats = merge(json.load(open(a.merge)), feats)
+        feats = merge(json.load(open(a.merge, encoding="utf-8")), feats)
 
-    json.dump(feats, open(a.out, "w"), indent=1, ensure_ascii=False)
+    json.dump(feats, open(a.out, "w", encoding="utf-8"), indent=1, ensure_ascii=False)
     print(f"{len(feats)} feature(s) -> {a.out}")
     for f in feats:
         flag = "" if f.get("ruleCount") else "   <- no Gherkin parsed"
