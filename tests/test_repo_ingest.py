@@ -317,3 +317,57 @@ def test_merge_still_keeps_tracker_scenarios_when_the_repo_has_no_feature_files(
     merged = repo_ingest.merge(tracker, repo)[0]
     assert merged["scenarioCount"] == 1 and merged["rules"][0]["rule"] == "r"
     assert merged["nfr"] == [{"id": "N1"}]
+
+
+# ------------------------------------------------------------------ eval criteria
+
+def _ingest_module():
+    import importlib.util
+    path = skill_path("aipos-map-render") / "scripts/repo_ingest.py"
+    spec = importlib.util.spec_from_file_location("repo_ingest_under_test", path)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+NO_CRITERIA = """mode: llm
+evaluation_criteria: &criteria []
+
+llm_evaluation:
+  criteria: *criteria
+
+unit_tests:
+  enforce_FIRST: true
+
+code_quality:
+  enforce_virtues: true
+"""
+
+ONE_CRITERION = """mode: llm
+evaluation_criteria:
+  - id: hit-rate
+    type: retrieval
+    rule_link: suggestion-hit-rate-gate
+    pass_threshold: TBD
+
+unit_tests:
+  enforce_FIRST: true
+"""
+
+
+def test_an_empty_criteria_list_means_no_evals():
+    """`evaluation_criteria: []` is the template's 'none yet', not a missing key."""
+    assert _ingest_module().parse_evals(NO_CRITERIA) == []
+
+
+def test_a_criteria_list_is_read_and_the_other_keys_are_not():
+    evals = _ingest_module().parse_evals(ONE_CRITERION)
+    assert [e["id"] for e in evals] == ["hit-rate"]
+    assert evals[0]["rule_link"] == "suggestion-hit-rate-gate"
+
+
+def test_the_shallow_parser_agrees_without_pyyaml(monkeypatch):
+    module = _ingest_module()
+    monkeypatch.setitem(sys.modules, "yaml", None)
+    assert module.parse_evals(NO_CRITERIA) == []
+    assert [e["id"] for e in module.parse_evals(ONE_CRITERION)] == ["hit-rate"]
