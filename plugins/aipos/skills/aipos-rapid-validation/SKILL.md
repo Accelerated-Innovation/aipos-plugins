@@ -158,6 +158,10 @@ Aha! record, material the PM pastes or attaches, or nothing at all — the **exp
 mandate** read alongside them (the Exploration Decision's owner, budget, and horizon, if
 planning issued one), and the provenance convention every artifact uses.
 
+If the opportunity already has an evidence base, read it first. It is the running record of
+the ledger, the work completed, the findings, the contradictions and the unverified claims;
+`references/evidence-base.md` gives its format and when to open and update it.
+
 **Evidence is optional input, never a prerequisite.** Plenty of real validation starts from
 a hunch. What is not acceptable is an artifact that *looks* evidence-backed when it is not.
 Mark every claim, and say in one line at the top what the evidence base actually was.
@@ -207,7 +211,8 @@ End every artifact the same way:
    Then one line against the mandate: what this artifact plans to consume (or consumed,
    for findings from work that has run), what has actually been used, what remains of the
    budget and horizon, and — if either is now exhausted — that the viability brief is the
-   next artifact unless the PM chooses to exceed.
+   next artifact unless the PM chooses to exceed. When work has run, offer to add its
+   ledger movement and findings to the evidence base.
 3. **Identify the record destination and save status.** Read
    `references/record-writeback.md` and follow it — it covers the three pieces (attachment,
    index comment, to-do), which artifacts warrant a to-do and which do not, the naming
