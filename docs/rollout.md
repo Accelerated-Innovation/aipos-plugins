@@ -21,7 +21,8 @@ is still checked as a citation.
 criteria: before, the ingester fell through to the whole file and showed its other top-level
 keys as criteria, so re-ingesting such a package removes them from the map. And
 `repo_ingest.py` and `render_map.py` now read and write their JSON files as UTF-8 rather than the
-system codepage, so packages with non-ASCII text ingest and render on Windows.
+system codepage, so a package with a character the Windows codepage cannot encode, such as
+`≥` in a threshold, ingests and renders there.
 
 No document format changed; no migration.
 
