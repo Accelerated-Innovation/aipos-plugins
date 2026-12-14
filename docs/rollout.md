@@ -15,7 +15,15 @@ version. The earlier [1.0.1 release record](release-check.md) is historical.
 quarter (AI-961). "Q4 planning session", "the Q3 roadmap", "due Q1 2027" and "a Q2-review item"
 read as quarters, not as citations of an open question in the commitment package. Only Q1 to Q4
 followed by a year or a planning word count as quarters; "Q4 blocks commitment" or "Q5 planning"
-is still checked as a citation. No document format changed; no migration.
+is still checked as a citation.
+
+`aipos-map-render` has two fixes. An evals file with `evaluation_criteria: []` now means no
+criteria: before, the ingester fell through to the whole file and showed its other top-level
+keys as criteria, so re-ingesting such a package removes them from the map. And
+`repo_ingest.py` and `render_map.py` now read and write their JSON files as UTF-8 rather than the
+system codepage, so packages with non-ASCII text ingest and render on Windows.
+
+No document format changed; no migration.
 
 ## Updating to 1.16.0
 
