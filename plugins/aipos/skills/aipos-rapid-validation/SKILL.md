@@ -158,6 +158,10 @@ Aha! record, material the PM pastes or attaches, or nothing at all — the **exp
 mandate** read alongside them (the Exploration Decision's owner, budget, and horizon, if
 planning issued one), and the provenance convention every artifact uses.
 
+If the opportunity already has an evidence base, read it first. It is the running record of
+the ledger, the work completed, the findings, the contradictions and the unverified claims;
+`references/evidence-base.md` gives its format and when to open and update it.
+
 **Evidence is optional input, never a prerequisite.** Plenty of real validation starts from
 a hunch. What is not acceptable is an artifact that *looks* evidence-backed when it is not.
 Mark every claim, and say in one line at the top what the evidence base actually was.
@@ -207,12 +211,20 @@ End every artifact the same way:
    Then one line against the mandate: what this artifact plans to consume (or consumed,
    for findings from work that has run), what has actually been used, what remains of the
    budget and horizon, and — if either is now exhausted — that the viability brief is the
-   next artifact unless the PM chooses to exceed.
+   next artifact unless the PM chooses to exceed. When work has run, offer to add its
+   ledger movement and findings to the evidence base.
 3. **Identify the record destination and save status.** Read
    `references/record-writeback.md` and follow it — it covers the three pieces (attachment,
    index comment, to-do), which artifacts warrant a to-do and which do not, the naming
    convention for re-runs, and the fact that you cannot create attachments and must hand
-   that step to the PM by filename.
+   that step to the PM by filename. When the team keeps a spec repository, the evidence
+   base, viability brief, commitment package and Development handoff go at the fixed paths
+   under `validation/<opportunity>/` that it names; use exactly those names. After writing
+   there, run `scripts/check_validate_artifacts.py validation/<opportunity>/` and report what
+   it finds. It checks structure only: each document at its path with its sections, no
+   section copied into another document, qualified references, a full SHA, and every cited
+   item defined where it belongs. Fix a finding in the document that owns the section; do not
+   silence it by deleting the citation.
 
    If the PM already declined saving, acknowledge that choice and identify the
    future destination without asking again. Otherwise offer the concrete save
@@ -220,8 +232,9 @@ End every artifact the same way:
    do not treat approval of its content as approval of a system-of-record write.
    A decision-record destination requires a supplied or verified mandate; do not
    infer an Exploration Decision from GO or from preparing this handoff.
-4. **Name the next artifact.** For a GO recommendation with existing behavior, include the
-   **commitment package** in the viability handoff using `references/viability-brief.md`.
+4. **Name the next artifact.** For a GO recommendation with existing behavior, write the
+   **commitment package** as its own document using `references/commitment-package.md`; the
+   viability brief's handoff points to it.
    With no selected behavior or immutable revision, explicitly mark the handoff incomplete
    and not ready for commitment, and route to authoring/refinement first. The recommendation
    never substitutes for the human decision.
@@ -256,6 +269,9 @@ is made **against**: the exact proposed commitment, assembled from what validati
 
 Assemble it; do not re-derive it. The Rules and scenarios already exist — reference them.
 
+Write it as its own document, in the format of `references/commitment-package.md`. This section
+holds the rules; that file holds the format.
+
 Assembling this package closes the scope-and-handoff gap only. It does not establish
 that the problem is real, the solution works or delivery is feasible. Carry a supplied
 GO as the requester's recommendation; an evidence identifier whose contents you have
@@ -284,14 +300,18 @@ later. Silence is not an exclusion.
 
 **Contradicting evidence, carried as contradicting.** Do not drop it, argue it away, or resolve
 it. Whether the evidence is adequate is the accountable human's judgement, and a package that
-keeps only supporting evidence is a sales deck.
+keeps only supporting evidence is a sales deck. Cite each contradiction by its number in the
+evidence base; where there is no evidence base, carry it in the package in full.
 
 **Unverified claims, marked unverified.** A remark in a readout is not a requirement. Attribute
-it and say it is unchecked; do not promote it to an NFR because it sounded official.
+it and say it is unchecked; do not promote it to an NFR because it sounded official. Cite it by
+its evidence-base number in the same way.
 
 ### The unresolved register, and what blocks
 
-Every open question, each marked **blocking** or **not blocking**, with the reason:
+Every open question about the selected behavior, numbered `Q1`, `Q2` … so the viability brief
+can cite it instead of keeping its own copy, and each marked **blocking** or **not blocking**,
+with the reason:
 
 | | |
 |---|---|

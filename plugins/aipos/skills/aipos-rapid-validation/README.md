@@ -20,16 +20,20 @@ revise. Every artifact here is evidence feeding that call.
 ```
 aipos-rapid-validation/
 ├── SKILL.md                        entry point — menu, routing, behaviour rules
-└── references/
-    ├── evidence-intake.md          the three intake paths and provenance marking
-    ├── record-writeback.md         saving artifacts back to the tracker
-    ├── interview-guide.md          1
-    ├── problem-sizing.md           2
-    ├── visual-prototype.md         3
-    ├── demand-test.md              4
-    ├── feasibility-spike.md        5
-    ├── eval-stub-brief.md          6
-    └── viability-brief.md          7
+├── references/
+│   ├── evidence-intake.md          the three intake paths and provenance marking
+│   ├── evidence-base.md            the running record of findings, ledger and contradictions
+│   ├── record-writeback.md         saving artifacts back to the tracker
+│   ├── interview-guide.md          1
+│   ├── problem-sizing.md           2
+│   ├── visual-prototype.md         3
+│   ├── demand-test.md              4
+│   ├── feasibility-spike.md        5
+│   ├── eval-stub-brief.md          6
+│   ├── viability-brief.md          7
+│   └── commitment-package.md       the proposed commitment, written on a GO
+└── scripts/
+    └── check_validate_artifacts.py structure check for validation/<opportunity>/ in a spec repo
 ```
 
 `SKILL.md` is read first; each reference carries its own interview steps, output template

@@ -202,3 +202,15 @@ phrased as a plan until the work has run and as spend once it has.
 Write it honestly, including when the honest version is unflattering. An artifact that
 admits it rests on assumption is useful. One that hides it is a liability that gets more
 dangerous the further it travels from the person who wrote it.
+
+## The evidence base
+
+The header is a snapshot: it says what this one artifact rests on, and its Mandate line shows
+the ledger as it stood when the artifact was written. The running record lives in one place,
+the evidence base (`references/evidence-base.md`): every ledger movement, the validation work
+completed, each finding, each contradiction and each unverified claim, numbered so that other
+documents cite them instead of copying them.
+
+When an evidence base exists for the opportunity, read it before asking anything; it answers
+most of this intake. When work has run, record its findings there, not only in the artifact
+that planned it.

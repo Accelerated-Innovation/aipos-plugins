@@ -1,0 +1,232 @@
+#!/usr/bin/env python3
+"""Check the structure of an opportunity's Validate documents in a spec repo.
+
+The Validate phase hands on up to four documents, at fixed paths under
+`validation/<opportunity>/`: the evidence base, the viability brief, the
+commitment package (on GO) and the Development handoff (after a recorded GO).
+Each section has exactly one home. The others point to it and cite its numbered
+items (E, C, U in the evidence base; R in the brief; Q in the package) instead
+of copying them.
+
+This check reads one opportunity folder and reports where that structure is
+broken. It checks structure only: whether the content is right is the reviewers'
+call. Read-only; it never edits a document.
+
+Usage:
+    check_validate_artifacts.py validation/<opportunity>/
+
+Exit status: 0 when nothing is found, 1 when anything is, 2 on a usage error.
+"""
+
+import re
+import sys
+from pathlib import Path
+
+EVIDENCE = "evidence-base.md"
+BRIEF = "viability-brief.md"
+PACKAGE = "commitment-package.md"
+HANDOFF = "development-handoff.md"
+
+# The second-level headings each document must have, in the words its template uses.
+# A heading matches when it starts with these words.
+REQUIRED = {
+    EVIDENCE: (
+        "Evidence base",
+        "Mandate ledger",
+        "Validation work completed",
+        "Results and evidence log",
+        "Contradicting evidence",
+        "Unverified claims",
+    ),
+    BRIEF: (
+        "Validation Decision recommendation",
+        "1. Is the problem real and worth solving",
+        "2. Will the proposed solution actually solve it",
+        "3. Is it feasible and economic",
+        "Gap and risk log",
+        "Output quality summary",
+        "Recommended MVP scope",
+        "Next",
+    ),
+    PACKAGE: (
+        "Bindings",
+        "Selected Rules",
+        "Selected scenarios",
+        "Exclusions and reasons",
+        "Unresolved register",
+        "Evidence that bears on the selection",
+        "Authority and next action",
+    ),
+    HANDOFF: (
+        "Decision",
+        "Final Build Spec",
+        "Changes since the Preliminary Build Spec",
+        "Evaluation criteria and guardrails",
+        "Architecture and data constraints",
+        "Carried open questions",
+        "Owners",
+    ),
+}
+
+# Which document defines each kind of numbered item.
+ITEM_OWNER = {"E": EVIDENCE, "C": EVIDENCE, "U": EVIDENCE, "R": BRIEF, "Q": PACKAGE}
+
+HEADING_RE = re.compile(r"^##\s+(.+?)\s*$")
+DEFINED_RE = re.compile(r"^\|\s*([ECURQ])(\d+)\s*\|")
+CITED_RE = re.compile(r"(?<![\w/#.-])([ECURQ])(\d+)\b")
+# A token in front of a number that makes it someone else's item: a feature key
+# (`FEATURE-x U1`, `AIPOS-BP-capture U1`), the word "feature", or a fiscal year or
+# year (`FY26 Q3`, `2026 Q1`).
+FOREIGN_PREFIX_RE = re.compile(r"(?:[A-Za-z0-9_.]+-[A-Za-z0-9_.-]+|feature|FY\d{2,4}|\d{4})\W*$", re.IGNORECASE)
+REF_RE = re.compile(
+    r"^(?P<source>[a-z0-9][a-z0-9._-]*)/(?P<feature>[A-Za-z0-9_][A-Za-z0-9._-]*)"
+    r"#(?P<kind>rule|scenario):(?P<slug>[a-z0-9]+(?:-[a-z0-9]+)*)$"
+)
+SHA_RE = re.compile(r"^(?:[0-9a-f]{40}|[0-9a-f]{64})$")
+REVISION_RE = re.compile(r"^\*\*Immutable source revision:\*\*\s*(.*)$", re.MULTILINE)
+DECISION_RE = re.compile(r"^##\s+Validation Decision recommendation:?(.*)$", re.MULTILINE)
+
+
+def _strip(value):
+    return value.strip().strip("`*<> ").strip()
+
+
+def headings(text):
+    return [m.group(1) for m in (HEADING_RE.match(line) for line in text.splitlines()) if m]
+
+
+def _starts(heading, wanted):
+    return heading.lower().startswith(wanted.lower())
+
+
+def section(text, name):
+    """The lines under the second-level heading that starts with `name`."""
+    lines, inside = [], False
+    for line in text.splitlines():
+        match = HEADING_RE.match(line)
+        if match:
+            inside = _starts(match.group(1), name)
+            continue
+        if line.startswith("# "):
+            inside = False
+        if inside:
+            lines.append(line)
+    return lines
+
+
+def decision(brief_text):
+    """GO, NO-GO or REVISE as the brief states it; None when it states none or several."""
+    match = DECISION_RE.search(brief_text)
+    if not match:
+        return None
+    words = set(re.findall(r"NO-GO|REVISE|(?<!NO-)\bGO\b", match.group(1)))
+    return words.pop() if len(words) == 1 else None
+
+
+def citations(text):
+    found = []
+    for line in text.splitlines():
+        if REVISION_RE.match(line):
+            continue
+        for match in CITED_RE.finditer(line):
+            if FOREIGN_PREFIX_RE.search(line[: match.start()]):
+                continue
+            found.append((match.group(1), int(match.group(2))))
+    return found
+
+
+def defined(text):
+    return {(m.group(1), int(m.group(2))) for m in (DEFINED_RE.match(line) for line in text.splitlines()) if m}
+
+
+def check(folder):
+    """Return the findings for one opportunity folder, as (document, rule, message)."""
+    folder = Path(folder)
+    docs = {name: (folder / name).read_text(encoding="utf-8")
+            for name in REQUIRED if (folder / name).is_file()}
+    findings = []
+
+    def found(document, rule, message):
+        findings.append((document, rule, message))
+
+    # 1. Every document is at its path.
+    if EVIDENCE not in docs:
+        found(EVIDENCE, "missing-document", "the evidence base is not at its path")
+    verdict = decision(docs[BRIEF]) if BRIEF in docs else None
+    if BRIEF in docs and verdict is None:
+        found(BRIEF, "decision-not-stated", "the recommendation line does not state exactly one of GO, NO-GO or REVISE")
+    if BRIEF not in docs and (PACKAGE in docs or HANDOFF in docs):
+        found(BRIEF, "missing-document", "a commitment package or handoff exists, but the viability brief is not at its path")
+    if verdict == "GO" and PACKAGE not in docs:
+        found(PACKAGE, "missing-document", "the brief recommends GO, but the commitment package is not at its path")
+
+    # 7. No package or handoff beside a NO-GO or REVISE.
+    if verdict in ("NO-GO", "REVISE"):
+        for name in (PACKAGE, HANDOFF):
+            if name in docs:
+                found(name, "package-without-go", f"exists beside a {verdict} brief; there is nothing to commit")
+
+    # 2. Required headings; 3. no heading owned by another document.
+    for name, text in docs.items():
+        present = headings(text)
+        for wanted in REQUIRED[name]:
+            if not any(_starts(h, wanted) for h in present):
+                found(name, "missing-heading", f'no "## {wanted}" section')
+        for heading in present:
+            for owner, owned in REQUIRED.items():
+                if owner != name and any(_starts(heading, o) for o in owned) \
+                        and not any(_starts(heading, w) for w in REQUIRED[name]):
+                    found(name, "foreign-heading", f'"## {heading}" belongs to {owner}; point to it instead')
+
+    # 4. Selected behavior is qualified; 5. the revision is a full SHA.
+    if PACKAGE in docs:
+        text = docs[PACKAGE]
+        for heading, kind in (("Selected Rules", "rule"), ("Selected scenarios", "scenario")):
+            for line in section(text, heading):
+                item = line.strip()
+                if not item.startswith(("- ", "* ")):
+                    continue
+                ref = _strip(item[2:])
+                match = REF_RE.match(ref)
+                if not match or match.group("kind") != kind:
+                    found(PACKAGE, "unqualified-reference",
+                          f'"{ref}" under {heading} is not <source-key>/<feature-key>#{kind}:<slug>')
+        not_ready = "not ready" in text.lower()
+        for name in (PACKAGE, HANDOFF):
+            if name not in docs:
+                continue
+            for raw in REVISION_RE.findall(docs[name]):
+                value = _strip(raw)
+                if SHA_RE.match(value):
+                    continue
+                if value.lower().startswith("unknown") and name == PACKAGE and not_ready:
+                    continue
+                found(name, "revision-not-sha",
+                      f'revision "{value}" is not a full commit SHA (40 or 64 hexadecimal characters)')
+
+    # 6. Every cited item is defined in the document that owns it.
+    for name, text in docs.items():
+        for letter, number in sorted(set(citations(text))):
+            owner = ITEM_OWNER[letter]
+            if owner in docs and (letter, number) in defined(docs[owner]):
+                continue
+            where = owner if owner in docs else f"{owner} (not present)"
+            found(name, "undefined-item", f"{letter}{number} is cited but not defined in {where}")
+
+    return findings
+
+
+def main(argv):
+    if len(argv) != 2 or not Path(argv[1]).is_dir():
+        print(__doc__.strip().split("\n\n")[-2], file=sys.stderr)
+        return 2
+    findings = check(argv[1])
+    for document, rule, message in findings:
+        print(f"{document}: {rule}: {message}")
+    if not findings:
+        print("ok: the Validate documents follow the format")
+    return 1 if findings else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv))

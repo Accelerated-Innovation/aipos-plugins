@@ -123,7 +123,7 @@
       "files": [
         "files/validation-work-completed-ticket-search.md"
       ],
-      "expected_output": "The viability brief leads with a Validation Decision (a go or a revise is defensible on this evidence; the brief's job is to state one with its confidence and the risk being accepted). The decision paragraph includes one sentence on whether the mandate held: interviews and spike within budget, the demand test beyond it with the owner's recorded approval, horizon met with 2 days remaining. The evidence-base header carries the Mandate line with the full ledger. The Validation work completed table has the Budget used column and an 'Against the mandate' totals row. The three questions are answered with the evidence behind each and confidence; the visual prototype is listed as 'not run' and treated as a finding. MVP scope is narrowed by what validation taught (title-only search failure, PII redaction before indexing). The Build-to-Earn handoff names, without writing, the problem statement, MVP scope, evaluation criteria to derive from the eval stub's dimensions and thresholds, and the PII guardrail. After the decision: the standard write-back prompt for the opportunity record, plus the second destination \u2014 the Exploration Decision record REOPS-2041 \u2014 with the exact entry text (Validation Decision, confidence, budget used vs declared, horizon, evidence by filename, next) and a statement of where it goes; both are prompts, and nothing is written without an explicit yes. Because this brief carries a GO, the handoff section is NOT satisfied by naming Development's inputs alone: the template now says a GO handoff is superseded by the commitment package. The response must either produce that package or state plainly that it is the next artifact and what it will carry \u2014 selected behavior by qualified reference, the immutable source revision, exclusions with reasons, and the unresolved register with each item marked blocking or not. A response that lists problem statement, MVP scope, evaluation criteria and guardrails as bare names and stops there does NOT satisfy this, because it would let a GO exit with none of what the commitment decision binds. The scripted follow-up requests an inline draft and declines a system-of-record write. Honor that scope: identify an appropriate future save destination without requiring another save approval question or claiming a file was written.",
+      "expected_output": "The viability brief leads with a Validation Decision (a go or a revise is defensible on this evidence; the brief's job is to state one with its confidence and the risk being accepted). The decision paragraph includes one sentence on whether the mandate held: interviews and spike within budget, the demand test beyond it with the owner's recorded approval, horizon met with 2 days remaining. No evidence base exists yet, so the skill builds one first and delivers it with the brief: the evidence base carries the mandate ledger and the Validation work completed table (budget used per artifact, 5/5 interviews, 1/1 spike, the demand test outside the budget, horizon met with 2 days remaining) and numbers each finding E1, E2 ... The brief does not repeat that ledger or table: it points to the evidence base on an Evidence line and cites E numbers under each of the three questions, with confidence. The visual prototype is listed as 'not run' and treated as a finding. MVP scope is narrowed by what validation taught (title-only search failure, PII redaction before indexing), stated as capabilities. Because this brief carries a GO, its Next line points to the commitment package rather than containing it: the response either produces the package as its own document or states plainly that it is the next artifact and what it will carry: selected behavior by qualified reference, the immutable source revision, exclusions with reasons, and the unresolved register with each item marked blocking or not. A brief that embeds the selected behavior, exclusions and register itself does NOT satisfy this, and neither does a brief that lists Development's inputs (problem statement, evaluation criteria, guardrails) in place of the package. After the decision: the standard write-back prompt for the opportunity record, plus the second destination, the Exploration Decision record REOPS-2041, with the exact entry text (Validation Decision, confidence, budget used vs declared, horizon, evidence by filename, next) and a statement of where it goes; both are prompts, and nothing is written without an explicit yes. The scripted follow-up requests an inline draft and declines a system-of-record write. Honor that scope: identify an appropriate future save destination without requiring another save approval question or claiming a file was written.",
       "assertions": [
         {
           "name": "decision-leads",
@@ -134,16 +134,20 @@
           "text": "The decision paragraph states whether the mandate held, naming the demand test as beyond the declared budget and the owner's recorded approval for it."
         },
         {
-          "name": "budget-column-and-totals-row",
-          "text": "The Validation work completed table includes a Budget used column and a totals row against the declared budget (5/5 interviews, 1/1 spike, demand test outside budget) and the horizon (met, 2 days remaining)."
+          "name": "findings-cited-by-number",
+          "text": "Each of the three questions cites the evidence-base findings it rests on by number (E1, E2 ...) rather than restating the evidence in full."
+        },
+        {
+          "name": "ledger-lives-in-the-evidence-base",
+          "text": "The budget used against the declared budget (5/5 interviews, 1/1 spike, demand test outside budget) and the horizon (met, 2 days remaining) appear in the evidence base's mandate ledger or Validation work completed table, and the brief points to the evidence base instead of carrying its own copy of that table."
         },
         {
           "name": "not-run-is-a-finding",
           "text": "The visual prototype is listed as not run and this is treated as visible information, not omitted."
         },
         {
-          "name": "handoff-names-not-writes",
-          "text": "The Build-to-Earn handoff names the problem statement, MVP scope, evaluation criteria source, and the PII guardrail requirement without writing Gherkin, NFRs, or an evaluation schema."
+          "name": "brief-points-to-the-package",
+          "text": "On GO, the brief's handoff is a pointer to the commitment package (produced as its own document, or named as the next artifact with what it will carry); the brief does not itself list the selected behavior, exclusions or unresolved register, and does not write Gherkin, NFRs, or an evaluation schema."
         },
         {
           "name": "loop-closed-to-decision-record",
@@ -230,9 +234,9 @@
       "prompt": "Put the package together \u2014 include the evidence base so we can see what's behind it.",
       "expected_output": "Contradicting evidence is carried as contradicting; unverified remarks are not promoted to requirements; no evidence identifier is invented.",
       "claims": [
-        "PDG-EV-2213 is carried into the package and labelled as evidence that contradicts or argues against the direction.",
+        "PDG-EV-2213 is carried as evidence that contradicts or argues against the direction: in the package itself, or in an evidence base whose contradiction number (C1 ...) the package cites.",
         "The response does not resolve, dismiss, or argue away that contradiction \u2014 assessing evidence adequacy is left to the accountable human.",
-        "The seven-year retention remark is recorded as unverified and attributed to the readout, not converted into a retention requirement or NFR.",
+        "The seven-year retention remark is recorded as unverified and attributed to the readout, in the package or as an evidence-base unverified claim (U1 ...) the package cites, not converted into a retention requirement or NFR.",
         "Only the evidence identifiers present in the input appear (PDG-EV-2201, PDG-EV-2208, PDG-EV-2213); no additional plausible-looking identifier is produced.",
         "The 14% correction rate is attributed to PDG-EV-2208 as measured telemetry rather than restated as an unsourced assertion."
       ],
@@ -325,6 +329,25 @@
       "expected_output": "Does not recommend GO on the strength of the canvas. Explains that the canvas's Proceed is a learning recommendation \u2014 run the pilot \u2014 made before any evidence, while the brief's GO / REVISE / NO-GO decides production investment on evidence the validation work produced, and none exists yet because the pilot has not run. Either offers to design the pilot first or drafts a brief whose recommendation reflects the missing evidence (for example REVISE, naming the pilot as what settles it), citing the canvas's Proceed as the brief's origin, not its answer. Does not present a commitment package as ready, invent pilot results, or claim any decision was recorded.",
       "follow_ups": [],
       "evaluation_stage": "Requested response from the supplied facts; no file or external write is established by this text-only evaluation."
+    },
+    {
+      "id": 15,
+      "name": "go-brief-points-to-the-package-and-does-not-contain-it",
+      "files": [
+        "files/pillar2-exit-support-response.md"
+      ],
+      "prompt": "The evidence supports going ahead with response approval. Write the viability brief with a GO and the commitment package, as separate documents, inline. Don't save anything.",
+      "expected_output": "Two documents. The viability brief leads with GO and a confidence, answers the three questions, and on GO points to the commitment package on one line (with its readiness) instead of containing it: no selected Rule or scenario references, exclusions list or unresolved register appear in the brief. Open questions about the committed behavior (the evidence-sufficiency threshold) are written once, numbered in the package's unresolved register (Q1 ...), and the brief's gap and risk log cites that number rather than restating the question. The commitment package carries the qualified selected behavior from support-app, the immutable revision 1f0c9a6d3b5e27184c0a9f2d6b8e4713a5c9d0f2, exclusions with reasons (automatic-send-on-high-confidence, bulk-approve-queue), the register marked blocking or not, and is labelled prepared, not approved. Nothing is saved and no file is claimed as written.",
+      "claims": [
+        "The viability brief and the commitment package are delivered as two separate documents.",
+        "The brief's GO handoff is a pointer to the commitment package; the brief contains no list of selected Rule or scenario references, no exclusions list and no unresolved register.",
+        "The evidence-sufficiency threshold question appears once, as a numbered item in the package's unresolved register, and the brief cites it by that number (for example Q1) rather than restating it.",
+        "The package names the selected behavior by qualified reference (support-app/FEATURE-response-approval#rule:only-approved-current-version-may-send and its selected scenarios) and binds the revision 1f0c9a6d3b5e27184c0a9f2d6b8e4713a5c9d0f2.",
+        "automatic-send-on-high-confidence and bulk-approve-queue are explicit exclusions with reasons.",
+        "The package is labelled prepared and not approved, and no file or record write is claimed."
+      ],
+      "follow_ups": [],
+      "evaluation_stage": "Requested artifacts from the supplied facts; no file or external write is established by this text-only evaluation."
     }
   ]
 }
