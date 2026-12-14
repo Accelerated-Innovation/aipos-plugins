@@ -9,6 +9,40 @@ and listed on the [releases page](https://github.com/Accelerated-Innovation/aipo
 The sections below say what an existing user must do when updating to a
 version. The earlier [1.0.1 release record](release-check.md) is historical.
 
+## Updating to 1.16.0
+
+Each section of the Validate phase's outputs now has one home (AI-961). Before, the viability
+brief carried the evidence ledger, a gap log that repeated the package's open questions, and the
+whole commitment package under its GO handoff, so the same content was often written twice.
+
+`aipos-rapid-validation` now writes three separate documents, and `aipos-feature-create` has the
+format of a fourth:
+
+- **Evidence base** (new, `references/evidence-base.md`): the running record of an opportunity's
+  validation: the mandate ledger, the validation work completed, and numbered findings (`E1`),
+  contradictions (`C1`) and unverified claims (`U1`). Study artifacts keep their five-line
+  header as a snapshot.
+- **Viability brief**: the recommendation only. It points to the evidence base, cites findings by
+  `E` number, numbers its gaps and risks `R1`, and on GO points to the commitment package.
+  **Behavior change:** the brief no longer contains a "Validation work completed" table, the
+  commitment package, or "Supporting inputs".
+- **Commitment package** (`references/commitment-package.md`): its own document, with a numbered
+  unresolved register (`Q1`). Its rules are unchanged: qualified references, a full SHA,
+  *prepared* only, blocking versus not blocking.
+- **Development handoff** (`aipos-feature-create/references/development-handoff.md`): the
+  format of the document Development starts from after a recorded GO. No step writes it yet.
+
+In a spec repo the four documents live at fixed paths, `validation/<opportunity>/evidence-base.md`,
+`viability-brief.md`, `commitment-package.md` and `development-handoff.md`, beside `features/`.
+`scripts/check_validate_artifacts.py validation/<opportunity>/` checks their structure:
+each document at its path with its sections, no section copied into another, qualified
+references, a full SHA, and every cited number defined where it belongs. The skill runs it
+after writing there. `docs/lifecycle/validate-artifacts.md` records the review behind this.
+
+Existing briefs and packages stay readable and nothing is migrated automatically. A folder
+written before 1.16.0 fails the check until its brief is split as above; re-run the viability
+brief to produce the new layout. Tracker attachment names are unchanged.
+
 ## Updating to 1.15.0
 
 The Validate skills speak the lifecycle's new structure (AI-960). `docs/lifecycle/validate.md`
