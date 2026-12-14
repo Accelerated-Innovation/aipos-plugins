@@ -4,6 +4,10 @@
 approved a commitment. It is written only after a GO that an accountable person has recorded,
 beside the feature packages it hands over.
 
+**Path in the spec repo:** `validation/<opportunity>/development-handoff.md`, next to the
+evidence base, viability brief and commitment package for the same opportunity. Feature
+packages stay under `features/`.
+
 It is an index, not a copy. The approved behavior lives in the feature packages, the
 selection and open questions in the commitment package, and the findings in the evidence base.
 The handoff points to each of them and adds only what none of them holds: what changed during

@@ -81,6 +81,31 @@ Date every comment in its first line. When an artifact supersedes an earlier one
 the comment and name what changed — a record with two sizings and no indication of which is
 current is worse than a record with one.
 
+## The spec repo
+
+When the team keeps a spec repository, the Validate phase's four outputs have fixed paths in
+it, beside the `features/` folder that holds the feature packages:
+
+```
+validation/<opportunity>/evidence-base.md
+validation/<opportunity>/viability-brief.md
+validation/<opportunity>/commitment-package.md      only on GO
+validation/<opportunity>/development-handoff.md     only after a recorded GO
+```
+
+`<opportunity>` is the opportunity's name in lowercase kebab case (`setup-blueprint`). Choose it
+once and keep it for the opportunity's whole life; the record identifier goes inside the
+documents, not in the path. Feature packages stay under `features/` and are referred to from
+here, never copied in.
+
+Use exactly these names. Tools read these paths to check the documents in and to update the
+graph, so a renamed or relocated file is a file nobody finds. A re-run overwrites the same
+path; the repository's history keeps the earlier version, so there are no dated filenames
+here. The tracker attachment names above are unchanged.
+
+Writing to the spec repo is a save like any other: offer it once and write only within the
+PM's authorization.
+
 ## The decision record
 
 When validation ran under an Exploration Decision, the viability brief has a second

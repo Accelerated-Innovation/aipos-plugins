@@ -4,6 +4,9 @@
 no-go, or revise. On GO it points to the commitment package, which is written as its own
 document.
 
+**Path in the spec repo:** `validation/<opportunity>/viability-brief.md` (see
+`references/record-writeback.md`, "The spec repo").
+
 This is not the seventh item on a list. It is the Validate phase's primary output and the hard gate
 between Build-to-Learn and Build-to-Earn. Behavior is drafted and refined during
 validation, so the decision can bind an exact selected scope. This skill prepares

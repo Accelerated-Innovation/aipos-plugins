@@ -217,7 +217,9 @@ End every artifact the same way:
    `references/record-writeback.md` and follow it — it covers the three pieces (attachment,
    index comment, to-do), which artifacts warrant a to-do and which do not, the naming
    convention for re-runs, and the fact that you cannot create attachments and must hand
-   that step to the PM by filename.
+   that step to the PM by filename. When the team keeps a spec repository, the evidence
+   base, viability brief, commitment package and Development handoff go at the fixed paths
+   under `validation/<opportunity>/` that it names; use exactly those names.
 
    If the PM already declined saving, acknowledge that choice and identify the
    future destination without asking again. Otherwise offer the concrete save

@@ -3,6 +3,9 @@
 **Produces:** the exact proposed commitment the validation decision is made against, as its
 own document. Written only when the viability brief recommends GO.
 
+**Path in the spec repo:** `validation/<opportunity>/commitment-package.md` (see
+`references/record-writeback.md`, "The spec repo").
+
 The rules for assembling it (what it carries, what blocks, and the three states) are in
 `SKILL.md`, "The commitment package". This file is its format. The viability brief points to
 this document; it does not contain it.

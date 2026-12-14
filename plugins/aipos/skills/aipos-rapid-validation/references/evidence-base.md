@@ -4,6 +4,9 @@
 the evidence came from, what the mandate has paid for, every finding, every contradiction and
 every claim nobody has checked.
 
+**Path in the spec repo:** `validation/<opportunity>/evidence-base.md` (see
+`references/record-writeback.md`, "The spec repo").
+
 It is not one of the seven menu artifacts. It is the ledger they all report into. The other
 artifacts each hold a snapshot (the five-line header from `references/evidence-intake.md`);
 this document holds the history. The viability brief and the commitment package read from it
