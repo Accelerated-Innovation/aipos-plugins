@@ -22,6 +22,7 @@ aipos-rapid-validation/
 ├── SKILL.md                        entry point — menu, routing, behaviour rules
 ├── references/
 │   ├── evidence-intake.md          the three intake paths and provenance marking
+│   ├── internal-idea-entry.md      proposing an internal idea to the graph, never approving it
 │   ├── evidence-base.md            the running record of findings, ledger and contradictions
 │   ├── record-writeback.md         saving artifacts back to the tracker
 │   ├── interview-guide.md          1

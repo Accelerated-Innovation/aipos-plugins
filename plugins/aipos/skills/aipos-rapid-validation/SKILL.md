@@ -158,6 +158,12 @@ Aha! record, material the PM pastes or attaches, or nothing at all — the **exp
 mandate** read alongside them (the Exploration Decision's owner, budget, and horizon, if
 planning issued one), and the provenance convention every artifact uses.
 
+If the idea started inside the team and has no problem in the Product Definition Graph yet, read
+`references/internal-idea-entry.md` and follow it before the study is planned. It checks the graph
+for the same problem, proposes the idea only after a preview and the person's yes, and returns the
+problem and decision-thread identifiers the rest of the Validate phase binds to. Proposing never
+approves the idea or starts an exploration; that decision belongs to the discovery lead.
+
 If the opportunity already has an evidence base, read it first. It is the running record of
 the ledger, the work completed, the findings, the contradictions and the unverified claims;
 `references/evidence-base.md` gives its format and when to open and update it.
