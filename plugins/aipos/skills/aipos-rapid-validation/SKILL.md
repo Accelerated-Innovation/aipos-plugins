@@ -153,8 +153,9 @@ test with no sized problem produces a number nobody can interpret.
 
 ## Step 2 — Take in whatever evidence exists
 
-Read `references/evidence-intake.md` and follow it. It covers the three intake paths — an
-Aha! record, material the PM pastes or attaches, or nothing at all — the **exploration
+Read `references/evidence-intake.md` and follow it. It covers the intake paths — an
+Aha! record, material the PM pastes or attaches, nothing at all, or an internal idea the graph
+does not hold yet — the problem, decision-thread and opportunity identifiers, the **exploration
 mandate** read alongside them (the Exploration Decision's owner, budget, and horizon, if
 planning issued one), and the provenance convention every artifact uses.
 
