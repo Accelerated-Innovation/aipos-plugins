@@ -229,7 +229,8 @@ End every artifact the same way:
    under `validation/<opportunity>/` that it names; use exactly those names. After writing
    there, run `scripts/check_validate_artifacts.py validation/<opportunity>/` and report what
    it finds. It checks structure only: each document at its path with its sections, no
-   section copied into another document, qualified references, a full SHA, and every cited
+   section copied into another document, qualified references, a full SHA, the package's problem,
+   decision-thread and opportunity identifiers matching the evidence base, and every cited
    item defined where it belongs. Fix a finding in the document that owns the section; do not
    silence it by deleting the citation.
 
@@ -296,9 +297,12 @@ scenarios" is not a commitment, it is a description of one.
 **The immutable source revision** the selection resolves against — a commit SHA, never a branch
 name. A commitment bound to a moving pointer can change without anyone deciding to change it.
 
-**The opportunity and evidence, by reference.** Copy the supplied opportunity,
-decision-thread and evidence identifiers exactly; do not add a prefix, normalize a
-namespace or infer a different record key. Reference them; do not restate the business case. A copied business case is a second
+**The problem, decision thread, opportunity and evidence, by reference.** The decision is
+recorded against a problem, its decision thread and an opportunity reference, so the package
+binds all three, each on its own line, copied from the evidence base. A proposed problem has no
+opportunity identifier yet; its problem identifier stands in. Any of the three unknown means
+**not ready for commitment**. Copy every identifier exactly, evidence included; do not add a
+prefix, normalize a namespace or infer a different record key. Reference them; do not restate the business case. A copied business case is a second
 editable copy that drifts from the first, invisibly, because both look authoritative.
 
 **Exclusions, each with a reason.** Behavior considered and not committed. An exclusion with a
