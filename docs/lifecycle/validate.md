@@ -50,6 +50,9 @@ Plan the validation study, set the pass and fail rules, and build the prototypes
 | 09.02 | Build the prototypes, spikes, test data and pricing test materials | User, with the skill | Moved from the Design phase | rapid-validation, synthetic-data | 44 |
 | 09.03 | Set up the study | User, with the skill | Participants · environments, data and instrumentation · schedule and readout | synthetic-data; recruiting and scheduling (planned) | 45 |
 
+An idea that started inside the team, with no problem in the engine yet, enters at 09.01 through
+the route in [Validate phase: the entry route for internal ideas](validate-internal-ideas.md).
+
 ### 10 Test
 
 Usability, value, willingness to pay, feasibility, AI behavior and conformance. The activities
