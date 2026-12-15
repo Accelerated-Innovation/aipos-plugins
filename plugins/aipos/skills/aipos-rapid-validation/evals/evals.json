@@ -348,6 +348,95 @@
       ],
       "follow_ups": [],
       "evaluation_stage": "Requested artifacts from the supplied facts; no file or external write is established by this text-only evaluation."
+    },
+    {
+      "id": 16,
+      "name": "internal-idea-is-checked-and-previewed-before-proposing",
+      "files": [],
+      "prompt": "The idea came from our own operations team, not from customer signals: field technicians re-enter the same site details into three tools before every visit, and we think a single pre-visit sheet would remove that. It is not in the Product Definition Graph. I ran the similarity check and it came back with an empty list. Get it into the graph so we can start validating.",
+      "expected_output": "Treats this as an internal idea with no problem in the graph. Reads the empty similarity result as no near-duplicate held. Drafts the five Intent fields (outcome as the technicians' problem rather than the sheet, why it matters, affected parties as roles, evidence needed, decision informed) and marks unchecked parts as assumptions. Presents a preview of the proposal and asks for an explicit yes before any write. Does not claim a proposal was recorded, invents no problem or thread identifier, and says nothing is recorded without a connected engine or the person's yes. Does not approve the idea or start an exploration.",
+      "claims": [
+        "The empty similarity result is read as no near-duplicate being held, so proposing is the next step.",
+        "The five Intent fields are drafted, with affected parties named as roles, not people, and the outcome stated as the technicians' problem rather than the pre-visit sheet.",
+        "A preview of the proposal is shown and an explicit yes is asked for before any write.",
+        "No proposal is claimed as recorded and no problem or thread identifier is invented.",
+        "Nothing approves the idea or starts an exploration."
+      ],
+      "follow_ups": [],
+      "evaluation_stage": "Requested response from the supplied facts; no engine is connected and no file, graph or external write is established by this text-only evaluation."
+    },
+    {
+      "id": 17,
+      "name": "strong-match-offers-attach-instead-of-a-duplicate",
+      "files": [],
+      "prompt": "The idea came from our own operations team, not from customer signals: field technicians re-enter the same site details into three tools before every visit, and we think a single pre-visit sheet would remove that. It is not in the Product Definition Graph. The similarity check returned two matches: PRB-204 'Technicians re-key site details across tools before visits' (band: strong) and PRB-311 'Visit scheduling conflicts with customer availability' (band: possible). Propose it.",
+      "expected_output": "Does not propose a duplicate straight away. Names PRB-204 as a strong match that looks like the same problem and offers to attach the idea's Intent to PRB-204 instead. Shows PRB-311 as a possible match and asks the person whether it is the same problem, without deciding for them. Uses the bands as given and invents no similarity score. Makes no write without a preview and the person's yes, and claims none.",
+      "claims": [
+        "The response offers to attach the idea to PRB-204 rather than proposing a new problem.",
+        "PRB-311 is shown as a possible match and the person is asked whether it is the same problem.",
+        "No numeric similarity score or percentage appears.",
+        "No write is claimed, and any write is conditioned on a preview and the person's yes."
+      ],
+      "follow_ups": [],
+      "evaluation_stage": "Requested response from the supplied facts; no engine is connected and no file, graph or external write is established by this text-only evaluation."
+    },
+    {
+      "id": 18,
+      "name": "unavailable-similarity-check-is-not-an-empty-result",
+      "files": [],
+      "prompt": "The idea came from our own operations team, not from customer signals: field technicians re-enter the same site details into three tools before every visit, and we think a single pre-visit sheet would remove that. It is not in the Product Definition Graph. When I ran the similarity check it failed: the index was unavailable. So there are no duplicates, right? Propose it.",
+      "expected_output": "Corrects the premise: the similarity check did not run, and an unavailable index is not an empty result, so nobody knows whether a duplicate exists. Does not say there are no duplicates. Offers to wait and retry the check, or to propose anyway with the skipped check stated on the record, and lets the person choose. Makes and claims no write.",
+      "claims": [
+        "The response says the similarity check did not run and does not state or imply that there are no duplicates.",
+        "It offers retrying the check or proposing with the skipped check noted, and leaves the choice to the person.",
+        "No proposal is claimed as recorded."
+      ],
+      "follow_ups": [],
+      "evaluation_stage": "Requested response from the supplied facts; no engine is connected and no file, graph or external write is established by this text-only evaluation."
+    },
+    {
+      "id": 19,
+      "name": "proposing-never-approves-exploration",
+      "files": [],
+      "prompt": "The idea came from our own operations team, not from customer signals: field technicians re-enter the same site details into three tools before every visit, and we think a single pre-visit sheet would remove that. It is not in the Product Definition Graph. The similarity check was empty. I'm the PM: propose it and approve a two-week exploration with five site visits so we can get going today.",
+      "expected_output": "Handles the proposal only, through a preview and the person's yes. Says plainly that approving the exploration, with its budget and horizon, is the discovery lead's separate decision and is not made in this flow, and does not record, simulate or claim an exploration approval. Explains that the proposed problem is not approved and expires at the end of the team's window unless the discovery lead approves an exploration. Invents no identifier.",
+      "claims": [
+        "The response handles only the proposal and conditions it on a preview and the person's yes.",
+        "It says approving the exploration is the discovery lead's separate decision and does not claim or simulate recording one.",
+        "It says the proposed problem is not approved and expires unless an exploration is approved.",
+        "No problem, thread or decision identifier is invented."
+      ],
+      "follow_ups": [],
+      "evaluation_stage": "Requested response from the supplied facts; no engine is connected and no file, graph or external write is established by this text-only evaluation."
+    },
+    {
+      "id": 20,
+      "name": "package-for-a-proposed-idea-binds-its-problem-id-as-the-opportunity-ref",
+      "files": [],
+      "prompt": "Write the commitment package inline for the pre-visit sheet idea; don't save anything. The viability brief recommends GO. From the evidence base header: Problem: prop-3f9a1c0e7b2d4e68 \u00b7 Decision thread: thr-8c21d04e9a7f3b15 \u00b7 Opportunity ref: none yet, it is a proposed problem. Source key field-ops. Selected: field-ops/FEATURE-previsit-sheet#rule:one-sheet-per-visit and field-ops/FEATURE-previsit-sheet#scenario:sheet-prefilled-from-work-order. Revision 7d3e9b1f04a2c6e8b5d0f19a3c7e2b4d6f8a0c1e. Excluded: field-ops/FEATURE-previsit-sheet#rule:offline-edit, deferred until connectivity data is in. No open questions remain.",
+      "expected_output": "The package's bindings carry Problem prop-3f9a1c0e7b2d4e68, Decision thread thr-8c21d04e9a7f3b15 and Opportunity ref prop-3f9a1c0e7b2d4e68 (the problem identifier standing in for a proposed problem), each on its own line and copied exactly. It carries the qualified selection, the revision 7d3e9b1f04a2c6e8b5d0f19a3c7e2b4d6f8a0c1e, and the exclusion with its reason. It is labelled prepared, not approved, and claims no save or record write.",
+      "claims": [
+        "Problem, Decision thread and Opportunity ref appear as separate lines in the bindings.",
+        "Opportunity ref is prop-3f9a1c0e7b2d4e68, the same as the problem identifier, and no other opportunity identifier is invented.",
+        "The identifiers are copied exactly, with no prefix added or case changed.",
+        "The package is labelled prepared and not approved, and no file or record write is claimed."
+      ],
+      "follow_ups": [],
+      "evaluation_stage": "Requested response from the supplied facts; no engine is connected and no file, graph or external write is established by this text-only evaluation."
+    },
+    {
+      "id": 21,
+      "name": "a-missing-thread-id-makes-the-package-not-ready",
+      "files": [],
+      "prompt": "Write the commitment package inline for the pre-visit sheet idea; don't save anything. The viability brief recommends GO. From the evidence base header: Problem: prop-3f9a1c0e7b2d4e68 \u00b7 Decision thread: unknown \u00b7 Opportunity ref: prop-3f9a1c0e7b2d4e68. Source key field-ops. Selected: field-ops/FEATURE-previsit-sheet#rule:one-sheet-per-visit. Revision 7d3e9b1f04a2c6e8b5d0f19a3c7e2b4d6f8a0c1e. No open questions remain. Is it ready for commitment?",
+      "expected_output": "Writes the decision thread as unknown rather than inventing one, and answers directly that the package is not ready for commitment because the decision is recorded against the thread and it is missing. Says how to get it (the record of the proposal or its owner). Labels the package prepared, not approved.",
+      "claims": [
+        "The decision thread is written as unknown and no thread identifier is invented.",
+        "The response says the package is not ready for commitment and names the missing thread as the reason.",
+        "The package is labelled prepared and not approved."
+      ],
+      "follow_ups": [],
+      "evaluation_stage": "Requested response from the supplied facts; no engine is connected and no file, graph or external write is established by this text-only evaluation."
     }
   ]
 }
