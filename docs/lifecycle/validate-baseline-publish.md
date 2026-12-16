@@ -12,9 +12,9 @@
   problem, their NFRs are not in a shape the engine indexes, the commitment package names
   scenarios differently from the engine, and no skill tells the person to tag.
 - **Decided:** a person tags; no skill or pipeline does. rapid-validation asks which repository
-  to write to, and defaults to an existing one with GovKit installed.
-- **Open, asked of the engine owner:** the NFR shape (B3), the identifier form (B4) and the tag
-  naming (B5).
+  to write to, and defaults to an existing one with GovKit installed. With the engine owner:
+  feature-create adds the engine's NFR headings, the package selects behaviour in the engine's
+  identifier form, and baselines are tagged on the main branch as `baseline/<opportunity>/<n>`.
 - **Next:** [section 5](#5-implementation-plan) is the work, in order.
 
 ---
@@ -34,7 +34,7 @@ It has five parts:
 4. [**Where the work sits**](#4-where-the-work-sits): this feature and its neighbours.
 5. [**Implementation plan**](#5-implementation-plan): the work items, in order.
 
-**Status: proposed, 16 December 2026. B1 and B2 decided; B3 to B5 open.** Engine behaviour was
+**Status: accepted, 16 December 2026. B1 to B5 decided; B6 to B8 follow from them.** Engine behaviour was
 read from its source and feature packages at engine commit `3b02307`; GovKit's from its `main`
 branch at `f403e09`. Where either changes, section 1 is updated in the same pull request as the
 skill change that depends on it.
@@ -121,9 +121,9 @@ The ticket's "four-file mismatch" is not a gap: the engine reads a package witho
 |---|---|---|---|
 | B1 | **A person tags.** rapid-validation tells the person to commit, push and tag; it never tags, pushes a tag or calls the ingest. GovKit's pipeline publishes. | G3 | **Decided.** GovKit D23/D27, and a skill cannot hold a `service` credential. |
 | B2 | **The person chooses the repository.** rapid-validation asks where to write, defaulting to an existing repository with GovKit installed; a new spec repository named after the opportunity is the fallback. A short reference lists what a repository needs to publish. | G3 | **Decided, 16 December 2026** (option a). |
-| B3 | **NFRs the engine indexes.** (a) feature-create adds a `##` heading for each of the engine's categories that has rows, beside the table; (b) the engine reads the table; (c) leave NFRs out of the graph for now. | G2 | **Open.** Recommended: (a). The table stays, so the gates that parse it are unchanged. |
-| B4 | **The identifier form.** (a) the package selects the engine's form, `<package folder>#scenario:<slug>`, per repository; (b) the engine also accepts ours; (c) the package carries both. | G4 | **Open.** Recommended: (a). The engine's form is what package 41 binds. |
-| B5 | **Tag naming and order.** (a) tag only on the main branch after merging, as `baseline/<opportunity>/<n>`; (b) one repository per opportunity; (c) the engine allows tags on separate branches. | G5 | **Open.** Recommended: (a). Main is linear, so each tag follows the last; the name matches GovKit's trigger and the engine's default pattern. |
+| B3 | **NFRs the engine indexes.** (a) feature-create adds a `##` heading for each of the engine's categories that has rows, beside the table; (b) the engine reads the table; (c) leave NFRs out of the graph for now. | G2 | **Decided, 16 December 2026, with the engine owner: (a).** `nfrs.md` is markdown, so adding headings costs nothing; the table stays, so the gates that parse it are unchanged. Putting the table's content in the graph is a later engine change. |
+| B4 | **The identifier form.** (a) the package selects the engine's form, `<package folder>#scenario:<slug>`, per repository; (b) the engine also accepts ours; (c) the package carries both. | G4 | **Decided, 16 December 2026, with the engine owner: (a).** The engine's form is what package 41 binds. |
+| B5 | **Tag naming and order.** (a) tag only on the main branch after merging, as `baseline/<opportunity>/<n>`; (b) one repository per opportunity; (c) the engine allows tags on separate branches. | G5 | **Decided, 16 December 2026, with the engine owner: (a).** Main is linear, so each tag follows the last; the name matches GovKit's trigger and the engine's default pattern. |
 | B6 | **Links from the evidence base.** In opportunity mode, feature-create writes a `references:` block in `nfrs.md` with the problem, decision thread and evidence identifiers, copied from the evidence base. An unknown one is left out and named as a gap, never invented. | G1 | Proposed. No engine change needed. |
 | B7 | **The package binds the baseline.** After the tag is published, rapid-validation reads back from the graph that it is indexed, and the package records the repository, baseline tag, commit and selected identifiers. Until then the package is not ready for commitment. The format check requires the tag and commit. | G3, G4 | Proposed. The identifier part follows B4. |
 | B8 | **Stale after an edit.** The format check, given the repository, compares each selected package's `acceptance.feature` at the bound commit with the working tree (`git diff`). Any difference: not ready for commitment until a new tag is published and bound. | G6 | Proposed. `govkit baseline check` does this too, but GovKit is optional, so the check cannot rely on it. |
@@ -135,7 +135,7 @@ The ticket's "four-file mismatch" is not a gap: the engine reads a package witho
 | **This feature** (AI-984) | B1 to B8: the package is published as a baseline, bound to it, linked to its problem, and reported stale after an edit. |
 | **Recording the commitment** (AI-985, Validate 07; aipos-plugins issue #116) | rapid-validation records the decision through the engine, binding the baseline this feature publishes. |
 | **The Development handoff** (AI-1073, Validate 16) | feature-create's baseline mode writes the handoff after the decision. GovKit renamed the commitment file it reads from `commitments/<key>/baseline.json` to `contract.json` (its D20); feature-create still names the old file, and that change belongs there. |
-| **Engine and GovKit** | Not changed here. B3 (b), B4 (b) and B5 (c) would be engine changes, and only if the engine owner chooses them. |
+| **Engine and GovKit** | Not changed here. Indexing the NFR table's content is a later engine change. |
 
 ## 5. Implementation plan
 
@@ -156,9 +156,9 @@ Branch `feat/ai-984-baseline-publish`, one pull request at the end. `RV` is
 
 | # | Work | Files | Done when |
 |---|---|---|---|
-| 5.1 | **This record.** (AI-1080) | `docs/lifecycle/validate-baseline-publish.md`; a pointer in `validate.md` under stage 12. | The as-is, gaps and changes are stated, and each change is marked decided, proposed or open. |
+| 5.1 | **This record.** (AI-1080) | `docs/lifecycle/validate-baseline-publish.md`; a pointer in `validate.md` under stage 12. | The as-is, gaps and changes are stated, and each change is marked decided or proposed. |
 | 5.2 | **References block** (B6). (AI-1081) | `FC/references/feature-template.md`, `FC/SKILL.md`; a test that map-render and readiness still read `nfrs.md`. | A drafted package carries the block from copied identifiers; existing readers pass. |
-| 5.3 | **NFR headings** (B3). (AI-1082) Only if the answer is (a). | `FC/references/feature-template.md`, `FC/SKILL.md`. | The template has the headings; the table's readers are unchanged. With (b) or (c), closed with no change. |
+| 5.3 | **NFR headings** (B3). (AI-1082) A `##` heading for each of the engine's six categories that has rows, beside the table. | `FC/references/feature-template.md`, `FC/SKILL.md`; a fixture test. | The template has the headings; the table's readers are unchanged. |
 | 5.4 | **Publish and bind** (B1, B4, B5, B7). (AI-1083) Ask for the tag, read back, record tag, commit and identifiers. Update section 1 of the internal ideas record to package 41's shape. | `RV/SKILL.md` Step 4, `RV/references/commitment-package.md`, `RV/scripts/check_validate_artifacts.py`, `tests/test_validate_artifacts.py` and fixtures, `docs/lifecycle/validate-internal-ideas.md`. | The package carries the binding; the check fails one without tag or commit; `pytest` is green. |
 | 5.5 | **Choose the repository** (B2). (AI-1084) | `RV/SKILL.md`, `RV/references/record-writeback.md`, a new `RV/references/baseline-publish.md` linking to GovKit's setup rather than copying it. | The skill asks before writing; the reference lists the setup. |
 | 5.6 | **Stale after an edit** (B8). (AI-1085) | `RV/scripts/check_validate_artifacts.py`, `tests/test_validate_artifacts.py` and fixtures, `RV/SKILL.md`. | A fixture edited after its commit is reported stale; `pytest` is green. |
@@ -167,7 +167,6 @@ Branch `feat/ai-984-baseline-publish`, one pull request at the end. `RV` is
 
 ## Keeping this document current
 
-- When the engine owner answers B3, B4 or B5, record the answer and the date in section 3.
 - When the engine's ingest or commitment contract, or GovKit's pipeline, changes, update
   section 1 in the same pull request as the skill change that depends on it.
 - Plugin files never cite this document or its identifiers.
