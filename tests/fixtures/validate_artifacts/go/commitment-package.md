@@ -3,7 +3,9 @@
 **Commitment readiness:** not ready for commitment — 2 blocking items in the unresolved register
 
 ## Bindings
-**Opportunity / decision thread:** OPP-31 / DT-31
+**Problem:** PRB-31
+**Decision thread:** DT-31
+**Opportunity ref:** OPP-31
 **Evidence:** evidence-base.md
 **Source key:** aipos-dryrun
 **Immutable source revision:** c5629e856ecd00d26c0efdb353f9ccea1d4d9ac7

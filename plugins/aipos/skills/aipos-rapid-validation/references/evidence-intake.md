@@ -3,12 +3,15 @@
 Every artifact in this skill starts here. The job is to find out what is actually known
 before writing anything that implies knowledge.
 
-## The three paths
+## The four paths
 
 If the request has not already answered it, ask once:
 
 > Do you have evidence to work from — an Aha! record or similar, notes and transcripts you
 > can share, or are we starting from your read of the situation?
+
+Paths A to C are about the evidence. Path D is about where the idea sits in the Product
+Definition Graph, and runs alongside whichever of A to C applies.
 
 ### Path A — A record in a tracker
 
@@ -77,6 +80,32 @@ A prototype brief with invented personas produces a test that validates nothing,
 viability brief with no evidence is an opinion in a document's clothing. Offer the
 interview guide or problem sizing first. If they still want to proceed, proceed — but the
 evidence-base header has to say plainly that this rests on the PM's judgment alone.
+
+### Path D — An internal idea with no problem in the graph
+
+The idea started inside the team, so it never came through signal intake and clustering, and
+the graph holds no problem or decision thread for it. Follow `references/internal-idea-entry.md`
+before the study is planned: it checks for the same problem and proposes the idea only on the
+PM's yes. Then take the evidence through Path A, B or C as usual. A proposed idea usually starts
+on Path C; proposing it records the idea, not evidence for it.
+
+## The graph identifiers
+
+The decision at the validation gate is recorded against a problem, its decision thread and an
+opportunity reference. Collect all three when the study is planned, so they are on the record
+long before anyone needs them:
+
+| Identifier | Where it comes from |
+|---|---|
+| **Problem** | The record read on Path A, the entry route on Path D, or the PM |
+| **Decision thread** | The same; for a proposed idea, the thread the proposal created |
+| **Opportunity ref** | The opportunity's own identifier, as the record gives it. For a proposed problem, which has no opportunity identifier yet, use its problem identifier |
+
+Copy each exactly as given: no prefix added, no namespace normalized, no identifier inferred from
+a title or another record. One nobody has supplied is **unknown**, written as such; never fill it
+with a plausible-looking value. Write all three into the evidence base header when it is opened.
+An unknown identifier does not stop the study; it stops the commitment later, so say once which
+are missing and how to get them (the entry route, or the record's owner).
 
 ## The exploration mandate
 

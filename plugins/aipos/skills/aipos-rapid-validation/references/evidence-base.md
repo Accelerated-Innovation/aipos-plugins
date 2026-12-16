@@ -16,7 +16,8 @@ and cite its items by number instead of restating them.
 
 - **Open it** the first time an artifact for this opportunity is saved as a file, or when the
   PM asks for it. Fill the header from evidence intake and the mandate from the exploration
-  mandate. A PM who wants a single inline artifact and no files does not need one; do not
+  mandate. The problem, decision thread and opportunity ref come from intake's graph
+  identifiers; this header is where the rest of the Validate phase reads them from. A PM who wants a single inline artifact and no files does not need one; do not
   insist.
 - **Update it** whenever work has actually run: sessions held, a test closed, spike days spent.
   A plan reserves budget; it adds a ledger row, not a finding.
@@ -32,7 +33,9 @@ there is no file to write, hand the PM the new rows as text.
 
 ```markdown
 # Evidence base — <opportunity>
-**Opportunity / decision thread:** <identifiers copied exactly | unknown>
+**Problem:** <problem identifier copied exactly | unknown>
+**Decision thread:** <thread identifier copied exactly | unknown>
+**Opportunity ref:** <opportunity identifier copied exactly; for a proposed problem, its problem identifier | unknown>
 **Last updated:** <date> · after <artifact or work that ran>
 
 ## Evidence base

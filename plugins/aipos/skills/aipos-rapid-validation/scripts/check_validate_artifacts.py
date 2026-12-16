@@ -4,6 +4,8 @@
 The Validate phase hands on up to four documents, at fixed paths under
 `validation/<opportunity>/`: the evidence base, the viability brief, the
 commitment package (on GO) and the Development handoff (after a recorded GO).
+The package binds the problem, decision thread and opportunity reference the
+decision is recorded against, copied from the evidence base.
 Each section has exactly one home. The others point to it and cite its numbered
 items (E, C, U in the evidence base; R in the brief; Q in the package) instead
 of copying them.
@@ -92,6 +94,9 @@ REF_RE = re.compile(
 SHA_RE = re.compile(r"^(?:[0-9a-f]{40}|[0-9a-f]{64})$")
 REVISION_RE = re.compile(r"^\*\*Immutable source revision:\*\*\s*(.*)$", re.MULTILINE)
 DECISION_RE = re.compile(r"^##\s+Validation Decision recommendation:?(.*)$", re.MULTILINE)
+# The graph identifiers a commitment is recorded against. The package binds all three; the
+# evidence base header is where they are first written, and the package copies them from there.
+BINDINGS = ("Problem", "Decision thread", "Opportunity ref")
 
 
 def _strip(value):
@@ -119,6 +124,16 @@ def section(text, name):
         if inside:
             lines.append(line)
     return lines
+
+
+def binding(text, name):
+    """The value on the `**<name>:**` line, or None when there is no such line."""
+    match = re.search(rf"^\*\*{re.escape(name)}:\*\*[ \t]*(.*)$", text, re.MULTILINE)
+    return _strip(match.group(1)) if match else None
+
+
+def _unknown(value):
+    return value.lower().startswith("unknown")
 
 
 def decision(brief_text):
@@ -213,6 +228,26 @@ def check(folder):
                     continue
                 found(name, "revision-not-sha",
                       f'revision "{value}" is not a full commit SHA (40 or 64 hexadecimal characters)')
+
+    # 8. The package binds the problem, decision thread and opportunity ref, as the evidence
+    # base records them. Unknown is allowed only while the package says it is not ready.
+    if PACKAGE in docs:
+        text = docs[PACKAGE]
+        not_ready = "not ready" in text.lower()
+        for name in BINDINGS:
+            value = binding(text, name)
+            if not value:
+                found(PACKAGE, "missing-binding", f'no "**{name}:**" identifier under Bindings')
+                continue
+            if _unknown(value):
+                if not not_ready:
+                    found(PACKAGE, "missing-binding",
+                          f"{name} is unknown, but the package does not say it is not ready for commitment")
+                continue
+            recorded = binding(docs[EVIDENCE], name) if EVIDENCE in docs else None
+            if recorded and not _unknown(recorded) and recorded != value:
+                found(PACKAGE, "binding-mismatch",
+                      f'{name} "{value}" differs from the evidence base\'s "{recorded}"; copy it exactly')
 
     # 6. Every cited item is defined in the document that owns it.
     for name, text in docs.items():

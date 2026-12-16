@@ -1,4 +1,4 @@
-"""The Validate documents keep one home per section, and the format check enforces it (AI-961).
+"""The Validate documents keep one home per section, and the format check enforces it (AI-961, AI-962).
 
 An opportunity's Validate documents live at fixed paths under `validation/<opportunity>/`:
 the evidence base, the viability brief, the commitment package (on GO) and the Development
@@ -207,6 +207,54 @@ def test_a_handoff_beside_a_no_go_fails(checker, tmp_path):
     _edit(folder, "viability-brief.md", "**REVISE**", "**NO-GO**")
     shutil.copy(FIXTURES / "go" / "development-handoff.md", folder)
     assert "package-without-go" in _rules(checker, folder)
+
+
+# Rule 8 — the package binds the problem, decision thread and opportunity ref the decision is
+# recorded against, copied from the evidence base (AI-962).
+
+@pytest.mark.parametrize("line", [
+    "**Problem:** PRB-31\n",
+    "**Decision thread:** DT-31\n",
+    "**Opportunity ref:** OPP-31\n",
+])
+def test_a_package_missing_a_binding_fails(checker, tmp_path, line):
+    folder = _copy(tmp_path, "go")
+    _edit(folder, "commitment-package.md", line, "")
+    assert _rules(checker, folder) == ["missing-binding"]
+
+
+def test_an_unknown_binding_is_allowed_only_while_not_ready(checker, tmp_path):
+    folder = _copy(tmp_path, "go")
+    _edit(folder, "commitment-package.md", "**Problem:** PRB-31", "**Problem:** unknown")
+    assert checker.check(folder) == []
+    _edit(folder, "commitment-package.md",
+          "not ready for commitment — 2 blocking items in the unresolved register", "ready")
+    assert _rules(checker, folder) == ["missing-binding"]
+
+
+@pytest.mark.parametrize("old, new", [
+    ("**Problem:** PRB-31", "**Problem:** prb-31"),
+    ("**Decision thread:** DT-31", "**Decision thread:** thread:DT-31"),
+    ("**Opportunity ref:** OPP-31", "**Opportunity ref:** OPP-32"),
+])
+def test_a_binding_that_differs_from_the_evidence_base_fails(checker, tmp_path, old, new):
+    folder = _copy(tmp_path, "go")
+    _edit(folder, "commitment-package.md", old, new)
+    assert _rules(checker, folder) == ["binding-mismatch"]
+
+
+def test_a_proposed_problem_binds_its_problem_id_as_the_opportunity_ref(checker, tmp_path):
+    folder = _copy(tmp_path, "go")
+    for document in ("evidence-base.md", "commitment-package.md"):
+        _edit(folder, document, "**Problem:** PRB-31", "**Problem:** prop-3f9a1c0e7b2d4e68")
+        _edit(folder, document, "**Opportunity ref:** OPP-31", "**Opportunity ref:** prop-3f9a1c0e7b2d4e68")
+    assert checker.check(folder) == []
+
+
+def test_a_binding_the_evidence_base_does_not_know_yet_is_not_a_mismatch(checker, tmp_path):
+    folder = _copy(tmp_path, "go")
+    _edit(folder, "evidence-base.md", "**Decision thread:** DT-31", "**Decision thread:** unknown")
+    assert checker.check(folder) == []
 
 
 # The command line.

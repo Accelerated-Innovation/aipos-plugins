@@ -153,10 +153,17 @@ test with no sized problem produces a number nobody can interpret.
 
 ## Step 2 — Take in whatever evidence exists
 
-Read `references/evidence-intake.md` and follow it. It covers the three intake paths — an
-Aha! record, material the PM pastes or attaches, or nothing at all — the **exploration
+Read `references/evidence-intake.md` and follow it. It covers the intake paths — an
+Aha! record, material the PM pastes or attaches, nothing at all, or an internal idea the graph
+does not hold yet — the problem, decision-thread and opportunity identifiers, the **exploration
 mandate** read alongside them (the Exploration Decision's owner, budget, and horizon, if
 planning issued one), and the provenance convention every artifact uses.
+
+If the idea started inside the team and has no problem in the Product Definition Graph yet, read
+`references/internal-idea-entry.md` and follow it before the study is planned. It checks the graph
+for the same problem, proposes the idea only after a preview and the person's yes, and returns the
+problem and decision-thread identifiers the rest of the Validate phase binds to. Proposing never
+approves the idea or starts an exploration; that decision belongs to the discovery lead.
 
 If the opportunity already has an evidence base, read it first. It is the running record of
 the ledger, the work completed, the findings, the contradictions and the unverified claims;
@@ -222,7 +229,8 @@ End every artifact the same way:
    under `validation/<opportunity>/` that it names; use exactly those names. After writing
    there, run `scripts/check_validate_artifacts.py validation/<opportunity>/` and report what
    it finds. It checks structure only: each document at its path with its sections, no
-   section copied into another document, qualified references, a full SHA, and every cited
+   section copied into another document, qualified references, a full SHA, the package's problem,
+   decision-thread and opportunity identifiers matching the evidence base, and every cited
    item defined where it belongs. Fix a finding in the document that owns the section; do not
    silence it by deleting the citation.
 
@@ -289,9 +297,12 @@ scenarios" is not a commitment, it is a description of one.
 **The immutable source revision** the selection resolves against — a commit SHA, never a branch
 name. A commitment bound to a moving pointer can change without anyone deciding to change it.
 
-**The opportunity and evidence, by reference.** Copy the supplied opportunity,
-decision-thread and evidence identifiers exactly; do not add a prefix, normalize a
-namespace or infer a different record key. Reference them; do not restate the business case. A copied business case is a second
+**The problem, decision thread, opportunity and evidence, by reference.** The decision is
+recorded against a problem, its decision thread and an opportunity reference, so the package
+binds all three, each on its own line, copied from the evidence base. A proposed problem has no
+opportunity identifier yet; its problem identifier stands in. Any of the three unknown means
+**not ready for commitment**. Copy every identifier exactly, evidence included; do not add a
+prefix, normalize a namespace or infer a different record key. Reference them; do not restate the business case. A copied business case is a second
 editable copy that drifts from the first, invisibly, because both look authoritative.
 
 **Exclusions, each with a reason.** Behavior considered and not committed. An exclusion with a

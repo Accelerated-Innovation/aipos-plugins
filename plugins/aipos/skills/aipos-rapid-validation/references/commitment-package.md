@@ -18,7 +18,9 @@ this document; it does not contain it.
 **Commitment readiness:** <ready | not ready for commitment — n blocking items in the unresolved register>
 
 ## Bindings
-**Opportunity / decision thread:** <identifiers copied exactly, including their prefixes; unknown if absent>
+**Problem:** <problem identifier, copied exactly from the evidence base | unknown>
+**Decision thread:** <thread identifier, copied exactly from the evidence base | unknown>
+**Opportunity ref:** <opportunity identifier, copied exactly from the evidence base; for a proposed problem, its problem identifier | unknown>
 **Evidence:** <the evidence base and any study artifacts, by filename or identifier>
 **Source key:** <source key the references below use>
 **Immutable source revision:** <full commit SHA the selection resolves against; unknown if absent>
@@ -64,6 +66,10 @@ establish that the problem is real, the solution works or delivery is feasible.>
 - **Contradicting evidence and unverified claims are cited by their evidence-base number.** When no
   evidence base exists, carry each one here in full under the same heading, attributed and marked
   unverified where it is. Dropping one to keep the package short is never the fix.
+- **The three identifiers come from the evidence base header,** character for character. They are
+  what the decision is recorded against, so a package missing one cannot be committed: write it as
+  unknown and set readiness to **not ready for commitment**. For an internal idea with no problem
+  in the graph yet, the route that proposes it is `references/internal-idea-entry.md`.
 - **If the selection or the revision is missing,** keep those fields unknown, set readiness to
   **not ready for commitment**, and say the handoff is incomplete. Route to `aipos-feature-create`
   opportunity mode, then `aipos-feature-refine`, to draft and refine the behavior first. Never

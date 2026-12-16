@@ -1,5 +1,7 @@
 # Evidence base — setup-blueprint
-**Opportunity / decision thread:** OPP-31 / DT-31
+**Problem:** PRB-31
+**Decision thread:** DT-31
+**Opportunity ref:** OPP-31
 **Last updated:** 2026-12-03 · after the feasibility spike
 
 ## Evidence base

@@ -9,6 +9,43 @@ and listed on the [releases page](https://github.com/Accelerated-Innovation/aipo
 The sections below say what an existing user must do when updating to a
 version. The earlier [1.0.1 release record](release-check.md) is historical.
 
+## Updating to 1.17.0
+
+An idea that started inside the team can now enter the Validate phase and be committed (AI-962).
+The decision at the validation gate is recorded against a problem, its decision thread and an
+opportunity reference. Before, an internal idea that never came through signal intake and
+clustering had none of them.
+
+`aipos-rapid-validation` changes in three places:
+
+- **Entry route** (new, `references/internal-idea-entry.md`): for an idea the Product Definition
+  Graph does not hold, the skill runs the similarity check first (attaching to a strong match,
+  re-proposing an archived one, and reporting an unavailable index as a check that did not run,
+  never as no duplicates), previews the proposal with a dry run, and proposes only after the
+  person's yes. It returns the problem and thread identifiers exactly. **Proposing never approves
+  the idea or starts an exploration**: that stays the discovery lead's separate decision. With no
+  engine connected, it prepares the five Intent fields and says nothing was recorded.
+- **Intake**: a fourth path for such an idea, and the problem, decision thread and opportunity
+  ref are collected when the study is planned and written into the evidence base header. For a
+  proposed problem, which has no opportunity identifier yet, the opportunity ref is its problem
+  identifier.
+- **Commitment package**: the single "Opportunity / decision thread" line becomes three lines,
+  **Problem**, **Decision thread** and **Opportunity ref**, copied from the evidence base. Any of
+  them unknown means not ready for commitment.
+
+The format check gains two rules: `missing-binding` (one of the three lines is absent, or unknown
+while the package does not say it is not ready) and `binding-mismatch` (a value differs from the
+evidence base's).
+
+**Migration.** An existing `validation/<opportunity>/` folder written by 1.16 has the old single
+line, so the check now reports `missing-binding` on its commitment package. Replace the line with
+the three lines in both the evidence base header and the package, copying each identifier
+exactly, or writing `unknown` where nobody has one yet.
+
+Recording the commitment through the engine comes separately, with aipos-plugins issue #116.
+Ranking a proposed problem once its first evidence arrives is an engine change, tracked in the
+engine's issue tracker.
+
 ## Updating to 1.16.1
 
 `aipos-rapid-validation`'s format check no longer fails a document that names a calendar
