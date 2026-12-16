@@ -1,4 +1,4 @@
-"""The Validate documents keep one home per section, and the format check enforces it (AI-961, AI-962).
+"""The Validate documents keep one home per section, and the format check enforces it (AI-961, AI-962, AI-984).
 
 An opportunity's Validate documents live at fixed paths under `validation/<opportunity>/`:
 the evidence base, the viability brief, the commitment package (on GO) and the Development
@@ -116,17 +116,19 @@ def test_a_pointer_written_as_a_plain_line_passes(checker):
     assert checker.check(FIXTURES / "go") == []
 
 
-# Rule 4 — selected behavior is a qualified reference of the right kind.
+# Rule 4 — selected behavior is the graph's identifier, of the right kind: the package's folder,
+# then `#rule:` or `#scenario:` and the slug (AI-984).
 
 @pytest.mark.parametrize("bad", [
     "@rule:owner-per-source",
-    "FEATURE-AIPOS-BP-capture#rule:owner-per-source",
-    "aipos-dryrun/FEATURE-AIPOS-BP-capture#scenario:owner-per-source",
+    "aipos-dryrun/FEATURE-AIPOS-BP-capture#rule:owner-per-source",
+    "AIPOS-BP-capture#scenario:owner-per-source",
+    "AIPOS-BP-capture#rule:Owner_Per_Source",
     "the owner rules",
-])
-def test_an_unqualified_selected_rule_fails(checker, tmp_path, bad):
+], ids=["bare-tag", "source-key-form", "wrong-kind", "slug-not-kebab", "prose"])
+def test_a_selected_rule_not_in_the_graphs_form_fails(checker, tmp_path, bad):
     folder = _copy(tmp_path, "go")
-    _edit(folder, "commitment-package.md", "- aipos-dryrun/FEATURE-AIPOS-BP-capture#rule:owner-per-source", f"- {bad}")
+    _edit(folder, "commitment-package.md", "- AIPOS-BP-capture#rule:owner-per-source", f"- {bad}")
     assert _rules(checker, folder) == ["unqualified-reference"]
 
 
@@ -255,6 +257,70 @@ def test_a_binding_the_evidence_base_does_not_know_yet_is_not_a_mismatch(checker
     folder = _copy(tmp_path, "go")
     _edit(folder, "evidence-base.md", "**Decision thread:** DT-31", "**Decision thread:** unknown")
     assert checker.check(folder) == []
+
+
+# Rule 9 — the package names the baseline its selection is in, and whether the graph holds it
+# (AI-984).
+
+@pytest.mark.parametrize("line", [
+    "**Repository:** acme/setup-blueprint\n",
+    "**Baseline tag:** baseline/setup-blueprint/1\n",
+    "**Indexed:** yes — the graph holds the tag at this commit and every selected scenario, read 2026-12-16\n",
+], ids=["repository", "baseline-tag", "indexed"])
+def test_a_package_missing_a_baseline_line_fails(checker, tmp_path, line):
+    folder = _copy(tmp_path, "go")
+    _edit(folder, "commitment-package.md", line, "")
+    assert _rules(checker, folder) == ["missing-binding"]
+
+
+@pytest.mark.parametrize("bad", ["Acme/Setup-Blueprint", "setup-blueprint", "https://github.com/acme/x"])
+def test_a_repository_not_in_lowercase_owner_name_fails(checker, tmp_path, bad):
+    folder = _copy(tmp_path, "go")
+    _edit(folder, "commitment-package.md", "**Repository:** acme/setup-blueprint", f"**Repository:** {bad}")
+    assert _rules(checker, folder) == ["repository-name"]
+
+
+@pytest.mark.parametrize("bad", [
+    "main", "v1.2.0", "baseline/setup-blueprint", "baseline/setup-blueprint/0",
+    "baseline/Setup_Blueprint/1", "baseline/setup-blueprint/1/extra",
+])
+def test_a_baseline_tag_not_named_by_opportunity_and_number_fails(checker, tmp_path, bad):
+    folder = _copy(tmp_path, "go")
+    _edit(folder, "commitment-package.md", "**Baseline tag:** baseline/setup-blueprint/1", f"**Baseline tag:** {bad}")
+    assert _rules(checker, folder) == ["baseline-tag-name"]
+
+
+def _ready(folder):
+    _edit(folder, "commitment-package.md",
+          "not ready for commitment — 2 blocking items in the unresolved register", "ready")
+
+
+def test_a_ready_package_with_a_published_baseline_passes(checker, tmp_path):
+    folder = _copy(tmp_path, "go")
+    _ready(folder)
+    assert checker.check(folder) == []
+
+
+def test_a_baseline_not_confirmed_in_the_graph_is_allowed_only_while_not_ready(checker, tmp_path):
+    folder = _copy(tmp_path, "go")
+    _edit(folder, "commitment-package.md",
+          "**Indexed:** yes — the graph holds the tag at this commit and every selected scenario, read 2026-12-16",
+          "**Indexed:** not confirmed — no graph is connected")
+    assert checker.check(folder) == []
+    _ready(folder)
+    assert _rules(checker, folder) == ["not-indexed"]
+
+
+@pytest.mark.parametrize("line, unknown", [
+    ("**Repository:** acme/setup-blueprint", "**Repository:** unknown"),
+    ("**Baseline tag:** baseline/setup-blueprint/1", "**Baseline tag:** unknown — not tagged yet"),
+], ids=["repository", "baseline-tag"])
+def test_an_unknown_baseline_line_is_allowed_only_while_not_ready(checker, tmp_path, line, unknown):
+    folder = _copy(tmp_path, "go")
+    _edit(folder, "commitment-package.md", line, unknown)
+    assert checker.check(folder) == []
+    _ready(folder)
+    assert _rules(checker, folder) == ["missing-binding"]
 
 
 # The command line.

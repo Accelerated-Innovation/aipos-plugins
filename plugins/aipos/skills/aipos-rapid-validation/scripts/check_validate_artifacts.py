@@ -5,7 +5,8 @@ The Validate phase hands on up to four documents, at fixed paths under
 `validation/<opportunity>/`: the evidence base, the viability brief, the
 commitment package (on GO) and the Development handoff (after a recorded GO).
 The package binds the problem, decision thread and opportunity reference the
-decision is recorded against, copied from the evidence base.
+decision is recorded against, copied from the evidence base, and the baseline the
+selection is in: repository, baseline tag, commit and whether the graph holds it.
 Each section has exactly one home. The others point to it and cite its numbered
 items (E, C, U in the evidence base; R in the brief; Q in the package) instead
 of copying them.
@@ -87,8 +88,9 @@ QUARTER_SUFFIX_RE = re.compile(
     r"|goals?|budgets?|close|earnings|results|board|offsite|kick-?off|release|launch)\b)",
     re.IGNORECASE,
 )
+# The graph's identifier: the feature package's folder under `features/`, then the kind and slug.
 REF_RE = re.compile(
-    r"^(?P<source>[a-z0-9][a-z0-9._-]*)/(?P<feature>[A-Za-z0-9_][A-Za-z0-9._-]*)"
+    r"^(?P<package>[A-Za-z0-9_][A-Za-z0-9._-]*)"
     r"#(?P<kind>rule|scenario):(?P<slug>[a-z0-9]+(?:-[a-z0-9]+)*)$"
 )
 SHA_RE = re.compile(r"^(?:[0-9a-f]{40}|[0-9a-f]{64})$")
@@ -97,6 +99,10 @@ DECISION_RE = re.compile(r"^##\s+Validation Decision recommendation:?(.*)$", re.
 # The graph identifiers a commitment is recorded against. The package binds all three; the
 # evidence base header is where they are first written, and the package copies them from there.
 BINDINGS = ("Problem", "Decision thread", "Opportunity ref")
+# The baseline the selection is in. The graph registers repositories in lowercase `owner/name`,
+# and a Validate baseline is tagged `baseline/<opportunity>/<n>`.
+REPOSITORY_RE = re.compile(r"^[a-z0-9_.-]+/[a-z0-9_.-]+$")
+BASELINE_TAG_RE = re.compile(r"^baseline/[a-z0-9]+(?:-[a-z0-9]+)*/[1-9][0-9]*$")
 
 
 def _strip(value):
@@ -215,7 +221,8 @@ def check(folder):
                 match = REF_RE.match(ref)
                 if not match or match.group("kind") != kind:
                     found(PACKAGE, "unqualified-reference",
-                          f'"{ref}" under {heading} is not <source-key>/<feature-key>#{kind}:<slug>')
+                          f'"{ref}" under {heading} is not <package>#{kind}:<slug>, '
+                          "with <package> the folder under features/")
         not_ready = "not ready" in text.lower()
         for name in (PACKAGE, HANDOFF):
             if name not in docs:
@@ -248,6 +255,30 @@ def check(folder):
             if recorded and not _unknown(recorded) and recorded != value:
                 found(PACKAGE, "binding-mismatch",
                       f'{name} "{value}" differs from the evidence base\'s "{recorded}"; copy it exactly')
+
+    # 9. The package names the baseline its selection is in, and says whether the graph holds
+    # it. Unknown, or not confirmed, is allowed only while the package says it is not ready.
+    if PACKAGE in docs:
+        text = docs[PACKAGE]
+        not_ready = "not ready" in text.lower()
+        for name, pattern, rule in (("Repository", REPOSITORY_RE, "repository-name"),
+                                    ("Baseline tag", BASELINE_TAG_RE, "baseline-tag-name")):
+            value = binding(text, name)
+            if not value:
+                found(PACKAGE, "missing-binding", f'no "**{name}:**" line under Bindings')
+            elif _unknown(value):
+                if not not_ready:
+                    found(PACKAGE, "missing-binding",
+                          f"{name} is unknown, but the package does not say it is not ready for commitment")
+            elif not pattern.match(value):
+                expected = "lowercase owner/name" if rule == "repository-name" else "baseline/<opportunity>/<n>"
+                found(PACKAGE, rule, f'{name} "{value}" is not {expected}')
+        indexed = binding(text, "Indexed")
+        if not indexed:
+            found(PACKAGE, "missing-binding", 'no "**Indexed:**" line under Bindings')
+        elif not indexed.lower().startswith("yes") and not not_ready:
+            found(PACKAGE, "not-indexed",
+                  "the graph is not confirmed to hold the baseline, but the package does not say it is not ready for commitment")
 
     # 6. Every cited item is defined in the document that owns it.
     for name, text in docs.items():

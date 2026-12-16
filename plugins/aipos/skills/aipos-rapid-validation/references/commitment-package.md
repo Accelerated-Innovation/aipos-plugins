@@ -22,19 +22,21 @@ this document; it does not contain it.
 **Decision thread:** <thread identifier, copied exactly from the evidence base | unknown>
 **Opportunity ref:** <opportunity identifier, copied exactly from the evidence base; for a proposed problem, its problem identifier | unknown>
 **Evidence:** <the evidence base and any study artifacts, by filename or identifier>
-**Source key:** <source key the references below use>
-**Immutable source revision:** <full commit SHA the selection resolves against; unknown if absent>
+**Repository:** <owner/name in lowercase, as the graph knows it | unknown>
+**Baseline tag:** <baseline/<opportunity>/<n>, pushed on the main branch | unknown>
+**Immutable source revision:** <full commit SHA the baseline tag names | unknown>
+**Indexed:** <yes — the graph holds the tag at this commit and every selected scenario, read <date> | not confirmed — <what is missing>>
 
 ## Selected Rules
-- <source-key>/<feature-key>#rule:<slug>
+- <package>#rule:<slug>
 
 ## Selected scenarios
-- <source-key>/<feature-key>#scenario:<slug>
+- <package>#scenario:<slug>
 
 ## Exclusions and reasons
 | Excluded | Reason |
 |---|---|
-| <qualified reference, or prototype-only behavior by name> | <why it was not selected; may cite the viability brief, without repeating it> |
+| <package>#rule:<slug> or #scenario:<slug>, or prototype-only behavior by name | <why it was not selected; may cite the viability brief, without repeating it> |
 
 ## Unresolved register
 | # | Open question | Blocking? | Why | What would settle it |
@@ -70,6 +72,13 @@ establish that the problem is real, the solution works or delivery is feasible.>
   what the decision is recorded against, so a package missing one cannot be committed: write it as
   unknown and set readiness to **not ready for commitment**. For an internal idea with no problem
   in the graph yet, the route that proposes it is `references/internal-idea-entry.md`.
+- **Selected behavior uses the graph's identifiers.** `<package>` is the feature package's folder
+  under `features/`, as written (`FEATURE-` is the key's prefix, not part of the folder). These are
+  the identifiers the graph indexes, so the decision can bind them as they are.
+- **The baseline lines are read, never assumed.** The repository, the tag and the commit come from
+  the repository itself; **Indexed** is yes only after the graph was read and holds all of it. Until
+  then it reads not confirmed, with what is missing, and readiness is **not ready for
+  commitment**.
 - **If the selection or the revision is missing,** keep those fields unknown, set readiness to
   **not ready for commitment**, and say the handoff is incomplete. Route to `aipos-feature-create`
   opportunity mode, then `aipos-feature-refine`, to draft and refine the behavior first. Never

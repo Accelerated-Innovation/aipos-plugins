@@ -229,9 +229,10 @@ End every artifact the same way:
    under `validation/<opportunity>/` that it names; use exactly those names. After writing
    there, run `scripts/check_validate_artifacts.py validation/<opportunity>/` and report what
    it finds. It checks structure only: each document at its path with its sections, no
-   section copied into another document, qualified references, a full SHA, the package's problem,
-   decision-thread and opportunity identifiers matching the evidence base, and every cited
-   item defined where it belongs. Fix a finding in the document that owns the section; do not
+   section copied into another document, selected behavior in the graph's identifier form, a full
+   SHA, the package's problem, decision-thread and opportunity identifiers matching the evidence
+   base, the repository, baseline tag and indexed lines, and every cited item defined where it
+   belongs. Fix a finding in the document that owns the section; do not
    silence it by deleting the citation.
 
    If the PM already declined saving, acknowledge that choice and identify the
@@ -288,14 +289,32 @@ not read is a reference, not a new validation finding. Keep that limit in the cl
 
 ### What it carries
 
-**Selected behavior, by qualified reference.** Every selected Rule and scenario as
-`<source-key>/<feature-key>#rule:<slug>` or `#scenario:<slug>`. **Not bare `@rule:` tags** — a
-slug is unique only within its own file, so two features can carry the same one and an
-unqualified reference cannot say which is meant. Not a category, not prose: "the approval
-scenarios" is not a commitment, it is a description of one.
+**Selected behavior, by the graph's identifier.** Every selected Rule and scenario as
+`<package>#rule:<slug>` or `<package>#scenario:<slug>`, where `<package>` is the feature
+package's folder under `features/`. **Not bare `@rule:` tags** — a slug is unique only within its
+own file, so two features can carry the same one and an unqualified reference cannot say which is
+meant. Not a category, not prose: "the approval scenarios" is not a commitment, it is a
+description of one.
 
-**The immutable source revision** the selection resolves against — a commit SHA, never a branch
-name. A commitment bound to a moving pointer can change without anyone deciding to change it.
+**The baseline the selection is in.** The decision binds a repository, a baseline tag, the commit
+that tag names, and the selected scenarios, and the graph must already hold them under that tag.
+A commit SHA, never a branch name: a commitment bound to a moving pointer can change without
+anyone deciding to change it. Getting there:
+
+1. The selected feature packages are merged on the repository's main branch.
+2. **The person tags.** Ask them to tag that commit `baseline/<opportunity>/<n>`, with the next
+   unused `<n>`, and push the tag; the repository's baseline pipeline publishes it to the graph.
+   Never move, delete or reuse a tag: new content gets a new number. This skill never creates or
+   pushes a tag and never asks the graph to index one.
+3. **Read it back.** Read the commit the tag names (`git rev-parse <tag>^{commit}`). With the
+   graph's read tools, check that it holds the tag at that commit (`list_features` for the
+   repository and tag) and every selected scenario under it (`get_coverage`). Only then write
+   **Indexed: yes**, with the date.
+
+If the graph is not connected, has not indexed the tag, or lacks a selected scenario, write
+**Indexed: not confirmed** with what is missing, and the package is **not ready for commitment**.
+Say which it is; do not wait silently. The graph refuses a tag that is not on or after the
+repository's latest baseline, so a tag made on another branch is refused: tag again on main.
 
 **The problem, decision thread, opportunity and evidence, by reference.** The decision is
 recorded against a problem, its decision thread and an opportunity reference, so the package
