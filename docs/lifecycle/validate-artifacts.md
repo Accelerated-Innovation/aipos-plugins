@@ -166,10 +166,10 @@ Each artifact's template is written to this table (section 4).
 
 ## 4. Implementation plan
 
-Two features. **This feature** (branch `feat/ai-961-validate-artifact-formats`) delivers the
-formats, paths and check: C1–C8, C10 and C11. **A follow-up feature** delivers the step from the
-recorded decision to the repository: what C9 decided. Do this feature first; the follow-up depends
-on its templates.
+Two features. **This feature** (AI-961, released in plugin 1.16.0 and 1.16.1) delivers the
+formats, paths and check: C1–C8, C10 and C11. **A follow-up feature** (AI-1073) delivers the step
+from the recorded decision to the repository: what C9 decided. This feature came first; the
+follow-up depends on its templates.
 
 ### Rules that apply to every work item
 
@@ -201,7 +201,10 @@ is `plugins/aipos/skills/aipos-feature-create`.
 | 4.7 | **Evals.** Update any case in `RV/evals/evals.json` and `RV/evals/files/` that expects the old brief layout (the package inside the brief, the evidence header in the brief). Add one case: on GO, the brief points to the package and does not contain it. | `RV/evals/` | `tests/test_eval_cases.py` passes. |
 | 4.8 | **Release.** Minor bump in `plugins/aipos/.claude-plugin/plugin.json`. Add an *Updating to X.Y.0* section to `docs/rollout.md`: the four artifacts now have fixed spec-repo paths, the package is its own file, and the brief no longer carries it. Update sections 1 and 3 of this document only if the build departs from them. | `plugin.json`, `docs/rollout.md` | CI is green. |
 
-### Follow-up feature: from the decision to the repository (C9)
+### Follow-up feature: from the decision to the repository (C9, AI-1073)
+
+The handoff is written only after a GO is recorded, so this waits for the feature that records the
+validation decision (AI-985). The route without the graph (5.3) does not, and can be built first.
 
 | # | Work | Done when |
 |---|---|---|
