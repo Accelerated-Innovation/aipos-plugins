@@ -184,9 +184,9 @@ Secondary stories exist for other personas or other outcomes of the same capabil
 
 ## nfrs.md
 
-A markdown table. The column names matter — this is the shape `aipos-map-render` and `aipos-feature-readiness` parse.
+A markdown table, then the references block. The column names matter — this is the shape `aipos-map-render` and `aipos-feature-readiness` parse. The identifiers in the block are illustrations.
 
-```markdown
+````markdown
 # Non-Functional Requirements — <Feature Name>
 
 | ID | Dimension | Requirement | Threshold | Evidence | Owner | Gap |
@@ -194,13 +194,42 @@ A markdown table. The column names matter — this is the shape `aipos-map-rende
 | N1 | Performance | Claim routing completes within the submission request | p95 < 400 ms | Load test in CI | Eng lead | |
 | N2 | Security | Only adjusters in the assigned region can open a claim | 0 cross-region reads | Authz integration test | Security eng | |
 | N3 | Compliance | Routing decisions are retained for audit | 7 years | Retention policy doc | Compliance analyst | Threshold unconfirmed |
+
+```yaml
+references:
+  problems: [prob-7f3a9c2e41d05b88]
+  decisions: [thread-2c81e0d94a7b6f13]
+  evidence: ["zendesk:ticket:48213"]
 ```
+````
 
 **Owner is required** — the person or role who will produce the Evidence. Both gates score on it (`aipos-feature-refine` Step 7, `aipos-feature-readiness` dimension 7), and an unowned NFR is never measured. Where an NFR blocks release, say so in the Requirement wording.
 
 Categories to walk — the **same ten areas the gates review**: **Performance · Security · Privacy · Reliability · Observability · Accessibility · Data quality · Compliance · Cost · Supportability**. Most features constrain three to five; walk all ten so a skipped area is a decision, not an oversight. Scalability concerns land under Performance or Reliability.
 
 In GenAI mode, also walk: **Latency** (user-perceived, including model time) · **Token cost** (per request or per period) · **Model and vendor constraints** (which models are permitted, data residency, no-train guarantees) · **Observability** (what is logged about model behavior, and for how long) · **Evaluation cadence** (how often the eval set runs, and what a regression blocks).
+
+### The references block
+
+The fenced block after the table is how the Product Definition Graph connects the package to
+what it came from when the package is indexed. Write it in opportunity mode, and in any mode where
+the package came from a graph record. Leave it out when there is no graph record.
+
+- **The fence opens with `` ```yaml `` and its first line is exactly `references:`.** Put no
+  heading over it, and keep it after the table: the table is what the gates read, and the block is
+  not an NFR.
+- **Five keys, each optional:** `problems` (problem identifiers), `decisions` (decision-thread
+  identifiers), `personas` (persona names as the graph holds them on that problem), `evidence`
+  (source-evidence references), `findings` (study-finding references). Values are a list:
+  `[a, b]`, or one `- item` per line. Quote a value that holds `#`, `:` followed by a space, or a
+  comma.
+- **Only identifiers the graph gave, copied exactly.** From the opportunity record, its evidence
+  links and the evidence base's header. An evidence base number (`E3`), a filename or a transcript
+  is not a graph identifier, so it never goes here.
+- **An unknown identifier is left out, not guessed.** Leave out its key; if nothing is known, leave
+  out the block. Name the missing link in the unresolved register. The graph records an identifier
+  it does not hold as dangling and never creates it, so a guessed one is a broken link that looks
+  real.
 
 **An NFR without a threshold is a wish.** `aipos-feature-readiness` blocks on unmeasurable NFRs, so a missing number is going to surface either way. Write the requirement, leave `Threshold` empty, and name it in `Gap`. Never invent the number: a fabricated `p95 < 200 ms` becomes a commitment the moment someone reads this file without you in the room.
 

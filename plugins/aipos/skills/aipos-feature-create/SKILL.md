@@ -266,6 +266,12 @@ and the rationale live in the PDG and have an owner there. Copying the business 
 feature package creates a second editable copy that drifts from the first, and the drift is
 invisible because both look authoritative.
 
+The identifiers are what the package keeps instead. The problem's, the decision thread's and
+the graph's evidence references go in the references block at the end of `nfrs.md`
+(`references/feature-template.md`, "The references block"), copied exactly: that is how the
+graph links the package back to its problem when it is indexed. A missing one is left out and
+named in the unresolved register, never guessed.
+
 Pull through only what the *behavior* needs: a feature-local observable outcome,
 the affected parties, and the constraints the evidence implies. Reference the
 opportunity's existing outcome where that already expresses the result; do not
