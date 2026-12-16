@@ -184,7 +184,7 @@ Secondary stories exist for other personas or other outcomes of the same capabil
 
 ## nfrs.md
 
-A markdown table, then the references block. The column names matter — this is the shape `aipos-map-render` and `aipos-feature-readiness` parse. The identifiers in the block are illustrations.
+A markdown table, then the category headings, then the references block. The column names matter — this is the shape `aipos-map-render` and `aipos-feature-readiness` parse. The identifiers in the block are illustrations.
 
 ````markdown
 # Non-Functional Requirements — <Feature Name>
@@ -194,6 +194,15 @@ A markdown table, then the references block. The column names matter — this is
 | N1 | Performance | Claim routing completes within the submission request | p95 < 400 ms | Load test in CI | Eng lead | |
 | N2 | Security | Only adjusters in the assigned region can open a claim | 0 cross-region reads | Authz integration test | Security eng | |
 | N3 | Compliance | Routing decisions are retained for audit | 7 years | Retention policy doc | Compliance analyst | Threshold unconfirmed |
+
+## Performance
+N1
+
+## Security
+N2
+
+## Compliance
+N3
 
 ```yaml
 references:
@@ -208,6 +217,22 @@ references:
 Categories to walk — the **same ten areas the gates review**: **Performance · Security · Privacy · Reliability · Observability · Accessibility · Data quality · Compliance · Cost · Supportability**. Most features constrain three to five; walk all ten so a skipped area is a decision, not an oversight. Scalability concerns land under Performance or Reliability.
 
 In GenAI mode, also walk: **Latency** (user-perceived, including model time) · **Token cost** (per request or per period) · **Model and vendor constraints** (which models are permitted, data residency, no-train guarantees) · **Observability** (what is logged about model behavior, and for how long) · **Evaluation cadence** (how often the eval set runs, and what a regression blocks).
+
+### The category headings
+
+The Product Definition Graph indexes a package's NFRs by `##` heading, one per category, and
+reads six: **Performance · Security · Availability · Scalability · Observability · Compliance**.
+The table is still the record; the headings are how the graph sees which categories the package
+constrains.
+
+- **One `## <Category>` heading for each of the six that has at least one applicable row** in the
+  table (its Dimension is that word). A not-applicable entry gets no heading. Under it, the IDs of
+  those rows, and nothing else: the requirement stays in the table, so there is one copy to edit.
+- **Each heading once.** The graph refuses the whole package when a category heading repeats.
+- **After the table, before the references block.** Repeat no table header under a heading: the
+  gates read the first header row as the table's.
+- **The other areas get no heading.** Privacy, Reliability, Accessibility, Data quality, Cost and
+  Supportability stay in the table only; the graph does not index them yet.
 
 ### The references block
 

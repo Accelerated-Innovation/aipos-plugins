@@ -1,18 +1,18 @@
-"""The references block in a feature package's nfrs.md.
+"""What the Product Definition Graph reads from a feature package's nfrs.md.
 
-feature-create writes a fenced `references:` block after the NFR table so the Product Definition
-Graph can link an indexed package to its problem, decision thread and evidence. These tests take
-the nfrs.md example from feature-create's template and check that both kinds of reader get what
-they need from it:
+feature-create writes two things after the NFR table for the graph: a `## <Category>` heading for
+each of the graph's NFR categories the table constrains, and a fenced `references:` block linking
+the package to its problem, decision thread and evidence. These tests take the nfrs.md example
+from feature-create's template and check that both kinds of reader get what they need from it:
 
 - the skill pack's own readers (map-render's table parser, metrics-emit's heading count) see the
-  table exactly as before, and nothing from the block;
-- the graph's reader finds the references.
+  table exactly as before;
+- the graph's readers find the categories and the references.
 
-`read_references` below mirrors the graph's reader rather than importing it: the engine is
-another repository. It was copied from discovery-engine `src/engine/domain/requirements.py`
-(`read_references`, `_block_references`, `_flow_list`, `_unquote`) at commit 3b02307. Update it
-when that reader changes.
+`read_nfr_categories` and `read_references` below mirror the graph's readers rather than importing
+them: the engine is another repository. They were copied from discovery-engine
+`src/engine/domain/requirements.py` (`read_nfrs`, `read_references`, `_block_references`,
+`_flow_list`, `_unquote`) at commit 3b02307. Update them when those readers change.
 """
 
 import importlib.util
@@ -24,6 +24,7 @@ import pytest
 from skill_paths import skill_path
 
 TEMPLATE = skill_path("aipos-feature-create") / "references" / "feature-template.md"
+NFR_CATEGORIES = {"performance", "security", "availability", "scalability", "observability", "compliance"}
 REFERENCE_KEYS = {
     "problems": "problem",
     "decisions": "decision",
@@ -113,6 +114,30 @@ def read_references(text):
     return list(dict.fromkeys(ref for block in blocks for ref in _block_references(block)))
 
 
+def _outside_fences(lines):
+    outside, inside = [], False
+    for line in lines:
+        if line.strip().startswith("```"):
+            inside = not inside
+        elif not inside:
+            outside.append(line)
+    if inside:
+        raise ParseError("open fence")
+    return outside
+
+
+def read_nfr_categories(text):
+    found = []
+    for line in _outside_fences(text.splitlines()):
+        title = line[3:].strip() if line.startswith("## ") else ""
+        if title.lower() not in NFR_CATEGORIES:
+            continue
+        if title.lower() in found:
+            raise ParseError("slug_collision")
+        found.append(title.lower())
+    return found
+
+
 # --- the template's example ------------------------------------------------------------------
 
 
@@ -127,6 +152,14 @@ def template_nfrs():
 
 def without_block(nfrs):
     return re.sub(r"\n```yaml\nreferences:.*?\n```\n", "\n", nfrs, flags=re.S)
+
+
+def without_headings(nfrs):
+    return re.sub(r"^## .*\n(?:(?!## |```).*\n)*", "", nfrs, flags=re.M)
+
+
+def table_only(nfrs):
+    return without_headings(without_block(nfrs))
 
 
 def test_the_example_carries_a_references_block():
@@ -145,11 +178,11 @@ def test_the_graph_keeps_an_evidence_reference_with_colons_whole():
     assert evidence and all(":" in item and not item.startswith('"') for item in evidence)
 
 
-def test_map_render_reads_the_same_nfr_rows_with_and_without_the_block():
+def test_map_render_reads_the_same_nfr_rows_with_and_without_what_the_graph_reads():
     nfrs = template_nfrs()
-    with_block = repo_ingest.parse_nfrs(nfrs)
-    assert with_block == repo_ingest.parse_nfrs(without_block(nfrs))
-    assert [row["dim"] for row in with_block] == ["Performance", "Security", "Compliance"]
+    full = repo_ingest.parse_nfrs(nfrs)
+    assert full == repo_ingest.parse_nfrs(table_only(nfrs))
+    assert [row["dim"] for row in full] == ["Performance", "Security", "Compliance"]
 
 
 def test_metrics_emit_counts_the_same_headings_with_and_without_the_block(tmp_path):
@@ -179,3 +212,47 @@ def test_the_mirrored_reader_matches_the_graphs_rules(block, expected):
 
 def test_a_block_that_is_not_first_line_references_is_not_read():
     assert read_references("```yaml\nproblems: [p-1]\n```\n") == []
+
+
+# --- category headings -----------------------------------------------------------------------
+
+
+def test_the_graph_reads_one_category_per_constrained_dimension_in_the_example():
+    nfrs = template_nfrs()
+    table_dims = {row["dim"].lower() for row in repo_ingest.parse_nfrs(nfrs)}
+    assert set(read_nfr_categories(nfrs)) == table_dims & NFR_CATEGORIES
+
+
+def test_each_heading_lists_only_the_rows_of_its_dimension():
+    nfrs = template_nfrs()
+    ids_by_dim = {}
+    for row in repo_ingest.parse_nfrs(nfrs):
+        ids_by_dim.setdefault(row["dim"].lower(), set()).add(row["id"])
+    for match in re.finditer(r"^## (.+)\n((?:(?!## |```).*\n)*)", nfrs, flags=re.M):
+        listed = set(re.findall(r"\bN\d+\b", match.group(2)))
+        assert listed == ids_by_dim[match.group(1).strip().lower()]
+
+
+def test_the_headings_are_invisible_to_the_table_reader_but_not_to_the_graph():
+    nfrs = template_nfrs()
+    assert read_nfr_categories(table_only(nfrs)) == []
+    assert read_nfr_categories(nfrs) != []
+
+
+@pytest.mark.parametrize(
+    "text, expected",
+    [
+        ("## performance\nN1\n## Security\nN2\n", ["performance", "security"]),
+        ("## Privacy\nN4\n## Reliability\nN5\n", []),
+        ("```\n## Security\n```\n", []),
+        ("### Security\n# Security\n", []),
+    ],
+    ids=["case-insensitive", "other-areas-not-indexed", "inside-a-fence", "only-level-two"],
+)
+def test_the_mirrored_category_reader_matches_the_graphs_rules(text, expected):
+    assert read_nfr_categories(text) == expected
+
+
+def test_a_repeated_category_heading_fails_the_package():
+    with pytest.raises(ParseError, match="slug_collision"):
+        read_nfr_categories("## Security\nN1\n## Security\nN2\n")

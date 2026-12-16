@@ -621,6 +621,10 @@ all ten categories. Keep an applicable row, an explicit not-applicable entry,
 or an unresolved gap for each; an earlier draft's row does not count if it was
 dropped from the final artifact. Do not claim “ten areas covered” without that check.
 
+After the table, add the category headings the graph indexes, each once, with the row IDs under
+it (`references/feature-template.md`, "The category headings"). They point to the table; they
+do not restate it.
+
 Every NFR row carries an **owner** — the person or role who will produce its evidence. The gates score on it, and an unowned NFR is never measured.
 
 An NFR without a threshold is a wish. If the PM doesn't have the number, write the requirement with the threshold marked as an open gap rather than inventing one — `aipos-feature-readiness` blocks on unmeasurable NFRs, and a gap it can see beats a number it can't trust.
