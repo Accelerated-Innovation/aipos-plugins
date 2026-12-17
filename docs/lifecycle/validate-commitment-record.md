@@ -14,9 +14,10 @@
   nowhere to go.
 - **Decided:** the person approves through their own token; the skill previews, asks, and only
   then writes. The skill never checks roles and never passes an identity.
-- **Open:** where the digest comes from, which thread a clustered opportunity passes, the
-  commitment key, who sets the consequence class and rationale, and whether a NO-GO or REVISE has
-  a write. Asked of the engine owner, 17 December 2026.
+- **Decided with the engine owner, 17 December 2026:** the skill writes the contract and GovKit
+  computes its digest; a clustered opportunity passes the decision thread of its exploration
+  gate; the commitment key is the opportunity slug; the person sets the class and rationale; a
+  NO-GO or REVISE is handed off, not recorded, until the engine has a write for it.
 - **Next:** [section 5](#5-implementation-plan) is the work, in order.
 
 ---
@@ -36,7 +37,7 @@ It has five parts:
 4. [**Where the work sits**](#4-where-the-work-sits): this feature and its neighbours.
 5. [**Implementation plan**](#5-implementation-plan): the work items, in order.
 
-**Status: proposed, 17 December 2026. C1 to C3 decided; C4 to C8 wait on the engine owner.**
+**Status: accepted, 17 December 2026. C1 to C8 decided.**
 Engine behaviour was read from its source and API contract at engine commit `6043996`; GovKit's
 from its `main` branch at `b6596c9`. Where either changes, section 1 is updated in the same pull
 request as the skill change that depends on it.
@@ -111,11 +112,11 @@ engine's owner turns it on once this skill's write evals pass.
 | C1 | **Preview, then one explicit yes.** Every write is called first with `dry_run`; the record is shown as it would be stored; the real call follows only after the person says yes in the same session, with the same `idempotency_key`. | G1, G6 | **Decided.** The engine records the dry run but cannot make a client show it. |
 | C2 | **The person is the approver.** The skill passes no identity, even when one is named, and checks no role: a refusal is explained and the skill stops. The "three states" are rewritten: the person approves through their own token; the skill carries their yes and never says approved on its own. With the tools absent, it says the decision cannot be recorded. | G1 | **Decided.** The engine enforces both. |
 | C3 | **Read back, per repository.** After approve or replace, `get_commitment` is read and each repository's answer reported. An incomplete commitment is never called ready. | G5 | **Decided.** |
-| C4 | **Where the digest comes from.** (a) the skill writes `commitments/<key>/contract.json` from the package and a GovKit command computes the digest; (b) the person runs GovKit and supplies the digest; (c) build everything but the real write and wait for the handoff feature. | G2 | **Open.** Recommended: (a). Needs a GovKit command, and pulls the contract format from the handoff feature into this one. |
-| C5 | **Which thread.** For a clustered opportunity: (a) the decision thread exploration planning recorded its gate on; (b) another. | G1 | **Open.** Recommended: (a). |
-| C6 | **The commitment key.** `<key>` in `commitments/<key>/`: (a) the opportunity slug used in `validation/<opportunity>/` and `baseline/<opportunity>/<n>`; (b) the engine's opportunity ref. The skill writes `commitment.json` there after an approval. | G3 | **Open.** Recommended: (a). |
-| C7 | **Class and rationale.** (a) the person chooses the class (default `standard`) and the rationale is theirs, drafted from the viability brief and edited before the preview; (b) neither is sent. | G1 | **Open.** Recommended: (a). |
-| C8 | **NO-GO and REVISE.** (a) until the engine has a write, the skill writes the decision up for hand-off (REVISE: what must change and where it returns; NO-GO: the assumption that failed), says it is not recorded, and makes no commitment; (b) the engine owner names a decision-thread write to use. | G4 | **Open.** Recommended: (a) now, (b) when it exists. |
+| C4 | **Where the digest comes from.** (a) the skill writes `commitments/<key>/contract.json` from the package and a GovKit command computes the digest; (b) the person runs GovKit and supplies the digest; (c) build everything but the real write and wait for the handoff feature. | G2 | **Decided, 17 December 2026, with the engine owner: (a).** The contract format moves from the handoff feature into this one. The digest comes from GovKit, never a copy of its canonicalisation in the skill; until GovKit exposes it on the command line, the skill says the digest is missing and does not write. |
+| C5 | **Which thread.** For a clustered opportunity: (a) the decision thread exploration planning recorded its gate on; (b) another. | G1 | **Decided, 17 December 2026, with the engine owner: (a).** |
+| C6 | **The commitment key.** `<key>` in `commitments/<key>/`: (a) the opportunity slug used in `validation/<opportunity>/` and `baseline/<opportunity>/<n>`; (b) the engine's opportunity ref. The skill writes `commitment.json` there after an approval. | G3 | **Decided, 17 December 2026, with the engine owner: (a).** |
+| C7 | **Class and rationale.** (a) the person chooses the class (default `standard`) and the rationale is theirs, drafted from the viability brief and edited before the preview; (b) neither is sent. | G1 | **Decided, 17 December 2026, with the engine owner: (a).** |
+| C8 | **NO-GO and REVISE.** (a) until the engine has a write, the skill writes the decision up for hand-off (REVISE: what must change and where it returns; NO-GO: the assumption that failed), says it is not recorded, and makes no commitment; (b) the engine owner names a decision-thread write to use. | G4 | **Decided, 17 December 2026, with the engine owner: (a).** (b) when the engine has the write. |
 
 ## 4. Where the work sits
 
@@ -123,7 +124,7 @@ engine's owner turns it on once this skill's write evals pass.
 |---|---|
 | **This feature** (AI-985, Validate 07; aipos-plugins issue #116) | C1 to C8: the decision is recorded through the engine, read back, kept where the gates look, and a NO-GO or REVISE is handed off. |
 | **Publishing the baseline** (AI-984) | The bindings this feature passes. Must be merged first. |
-| **The Development handoff** (AI-1073, Validate 16) | The contract format and the handoff document. If C4 is (a), the contract format moves here. |
+| **The Development handoff** (AI-1073, Validate 16) | The handoff document. The contract format moved into this feature (C4). |
 | **Readiness reads the commitment** (aipos-plugins issue #76) | feature-readiness reads `get_commitment` before issuing the Development Token. Not in this feature. |
 | **Engine and GovKit** | Not changed here. A digest command (C4) and a validation-decision write (C8) would be theirs. |
 
@@ -146,12 +147,12 @@ end. `RV` is `plugins/aipos/skills/aipos-rapid-validation`.
 
 | # | Work | Files | Done when |
 |---|---|---|---|
-| 5.1 | **This record.** (AI-1089) | `docs/lifecycle/validate-commitment-record.md`; a pointer in `validate.md` under stage 12. | The as-is, gaps and changes are stated, each marked decided or open, and updated when answered. |
+| 5.1 | **This record.** (AI-1089) | `docs/lifecycle/validate-commitment-record.md`; a pointer in `validate.md` under stage 12. | The as-is, gaps and changes are stated, each marked decided. |
 | 5.2 | **Evals first.** (AI-1090) The five cases in issue #116. | `RV/evals/evals.json` | `tests/test_eval_cases.py` passes. |
 | 5.3 | **Record a GO** (C1, C2). (AI-1091) | `RV/SKILL.md`, a new `RV/references/commitment-record.md`. | The step and reference exist; the 5.2 cases for preview, identity, refusals and absent tools are met. |
 | 5.4 | **Replace and withdraw** (C1). (AI-1092) | `RV/SKILL.md`, `RV/references/commitment-record.md`, `RV/evals/evals.json`. | One eval case each. |
-| 5.5 | **Read back and keep the id** (C3, C6). (AI-1093) | `RV/SKILL.md`, `RV/references/commitment-record.md`; the format check if it reads `commitment.json`. | The read-back is in the skill; the id file waits on C6. |
-| 5.6 | **Arguments from the package** (C4, C5, C7). (AI-1094) | `RV/references/commitment-record.md`, `RV/references/commitment-package.md`; the contract format if C4 is (a). | Every argument has one named source; a missing one is never filled in. |
+| 5.5 | **Read back and keep the id** (C3, C6). (AI-1093) | `RV/SKILL.md`, `RV/references/commitment-record.md`; the format check if it reads `commitment.json`. | The read-back is in the skill; the id goes in `commitments/<opportunity>/commitment.json`. |
+| 5.6 | **Arguments from the package** (C4, C5, C7). (AI-1094) The skill writes `commitments/<key>/contract.json` from the package; GovKit computes the digest. | `RV/references/commitment-record.md`, `RV/references/commitment-package.md`, the contract format. | Every argument has one named source; a missing one is never filled in. |
 | 5.7 | **NO-GO and REVISE** (C8). (AI-1095) | `RV/SKILL.md`, `RV/evals/evals.json`. | The two cases from issue #75 are in and met. |
 | 5.8 | **Release.** (AI-1096) Minor bump to 1.19.0 and an *Updating to 1.19.0* section in `docs/rollout.md`. | `plugin.json`, `docs/rollout.md`. | CI is green; the engine owner is told the write evals pass. |
 
