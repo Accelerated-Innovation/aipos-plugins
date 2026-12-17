@@ -224,11 +224,13 @@ End every artifact the same way:
    `references/record-writeback.md` and follow it — it covers the three pieces (attachment,
    index comment, to-do), which artifacts warrant a to-do and which do not, the naming
    convention for re-runs, and the fact that you cannot create attachments and must hand
-   that step to the PM by filename. When the team keeps a spec repository, the evidence
-   base, viability brief, commitment package and Development handoff go at the fixed paths
-   under `validation/<opportunity>/` that it names; use exactly those names. After writing
-   there, run `scripts/check_validate_artifacts.py validation/<opportunity>/` and report what
-   it finds. It checks structure only: each document at its path with its sections, no
+   that step to the PM by filename. Before the first write to a repository, ask which one:
+   `references/baseline-publish.md` says how to choose (the repository that will build the
+   product, when it has GovKit, is the default) and never chooses for the person. In that
+   repository the evidence base, viability brief, commitment package and Development handoff
+   go at the fixed paths under `validation/<opportunity>/` that `record-writeback.md` names; use
+   exactly those names. After writing there, run
+   `scripts/check_validate_artifacts.py validation/<opportunity>/` and report what it finds. It checks structure only: each document at its path with its sections, no
    section copied into another document, selected behavior in the graph's identifier form, a full
    SHA, the package's problem, decision-thread and opportunity identifiers matching the evidence
    base, the repository, baseline tag and indexed lines, and every cited item defined where it
@@ -304,6 +306,8 @@ anyone deciding to change it. Getting there:
 1. The selected feature packages are merged on the repository's main branch.
 2. **The person tags.** Ask them to tag that commit `baseline/<opportunity>/<n>`, with the next
    unused `<n>`, and push the tag; the repository's baseline pipeline publishes it to the graph.
+   If the repository has no such pipeline yet, or a publish fails, `references/baseline-publish.md`
+   says what it needs and what each failure means.
    Never move, delete or reuse a tag: new content gets a new number. This skill never creates or
    pushes a tag and never asks the graph to index one.
 3. **Read it back.** Read the commit the tag names (`git rev-parse <tag>^{commit}`). With the
