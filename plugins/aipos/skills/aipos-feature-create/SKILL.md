@@ -103,7 +103,7 @@ Do not use it for:
 Everything is optional. Accept any of:
 
 - An opportunity or problem reference from the Product Definition Graph, with its evidence links
-- An approved commitment baseline (`commitments/<key>/baseline.json`)
+- An approved commitment contract (`commitments/<key>/contract.json`)
 - An epic record (pasted, from a file, or fetched via a tracker MCP) — legacy route
 - A feature record or stub to flesh out
 - A rough description in the PM's own words, with no record anywhere
@@ -181,7 +181,7 @@ describe, or a request to "turn this into a spec" with no tracker record anywher
 > Working from the opportunity. I'll draft the Rules and scenarios the evidence supports, mark
 > what we don't know yet, and reference the PDG rather than restating the business case.
 
-**Baseline signals** — an approved commitment, a `baseline.json`, or a request to "materialize",
+**Baseline signals** — an approved commitment, a `contract.json`, or a request to "materialize",
 "materialize the approved specification", or "set up the package for this commitment". Say:
 
 > That behavior is already approved. I'll materialize exactly what the baseline selected —

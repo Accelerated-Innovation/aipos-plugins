@@ -134,7 +134,7 @@ The ticket's "four-file mismatch" is not a gap: the engine reads a package witho
 |---|---|
 | **This feature** (AI-984) | B1 to B8: the package is published as a baseline, bound to it, linked to its problem, and reported stale after an edit. |
 | **Recording the commitment** (AI-985, Validate 07; aipos-plugins issue #116) | rapid-validation records the decision through the engine, binding the baseline this feature publishes. |
-| **The Development handoff** (AI-1073, Validate 16) | feature-create's baseline mode writes the handoff after the decision. GovKit renamed the commitment file it reads from `commitments/<key>/baseline.json` to `contract.json` (its D20); feature-create still names the old file, and that change belongs there. |
+| **The Development handoff** (AI-1073, Validate 16) | feature-create's baseline mode writes the handoff after the decision. GovKit renamed the commitment file it reads from `commitments/<key>/baseline.json` to `contract.json` (its D20); feature-create names the new file from 1.18.0. |
 | **Engine and GovKit** | Not changed here. Indexing the NFR table's content is a later engine change. |
 
 ## 5. Implementation plan

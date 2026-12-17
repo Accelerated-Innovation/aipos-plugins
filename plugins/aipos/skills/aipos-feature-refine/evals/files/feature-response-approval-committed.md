@@ -1,6 +1,6 @@
 # Feature: Support response approval
 
-**Commitment baseline:** `commitments/support-response-approval/baseline.json`
+**Commitment baseline:** `commitments/support-response-approval/contract.json`
 **Baseline digest:** `sha256:f46421b637caa83e72d30fc08150dfff863842fbfeb9731e224f367761e99f21`
 **Status:** Approved — this behavior is committed. Decision thread PDG-THREAD-4471-a.
 

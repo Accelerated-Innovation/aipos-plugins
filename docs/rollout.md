@@ -57,6 +57,12 @@ headings or references block; the graph still ingests them, without their NFR ca
 links, until they are added. Repositories that will publish need the setup in
 `references/baseline-publish.md`.
 
+**The commitment file is `contract.json`** (AI-1073). GovKit renamed
+`commitments/<key>/baseline.json` to `commitments/<key>/contract.json`, and `govkit
+verify-contract` fails a package that holds only the old name. `aipos-feature-create` now names
+`contract.json` as the approved commitment it materializes from. Rename the file in each
+commitment package; its content and digest do not change.
+
 ## Updating to 1.17.0
 
 An idea that started inside the team can now enter the Validate phase and be committed (AI-962).
