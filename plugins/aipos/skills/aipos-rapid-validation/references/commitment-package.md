@@ -78,7 +78,8 @@ establish that the problem is real, the solution works or delivery is feasible.>
 - **The baseline lines are read, never assumed.** The repository, the tag and the commit come from
   the repository itself; **Indexed** is yes only after the graph was read and holds all of it. Until
   then it reads not confirmed, with what is missing, and readiness is **not ready for
-  commitment**.
+  commitment**. A selected package's `acceptance.feature` that has changed since the bound commit
+  also means **not ready for commitment**, until a new tag is published and bound.
 - **If the selection or the revision is missing,** keep those fields unknown, set readiness to
   **not ready for commitment**, and say the handoff is incomplete. Route to `aipos-feature-create`
   opportunity mode, then `aipos-feature-refine`, to draft and refine the behavior first. Never

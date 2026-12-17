@@ -234,7 +234,8 @@ End every artifact the same way:
    section copied into another document, selected behavior in the graph's identifier form, a full
    SHA, the package's problem, decision-thread and opportunity identifiers matching the evidence
    base, the repository, baseline tag and indexed lines, and every cited item defined where it
-   belongs. Fix a finding in the document that owns the section; do not
+   belongs. In a checkout of the repository it also reports a selected feature package whose
+   `acceptance.feature` has changed since the bound commit (`stale-baseline`). Fix a finding in the document that owns the section; do not
    silence it by deleting the citation.
 
    If the PM already declined saving, acknowledge that choice and identify the
@@ -319,6 +320,12 @@ If the graph is not connected, has not indexed the tag, or lacks a selected scen
 **Indexed: not confirmed** with what is missing, and the package is **not ready for commitment**.
 Say which it is; do not wait silently. The graph refuses a tag that is not on or after the
 repository's latest baseline, so a tag made on another branch is refused: tag again on main.
+
+**An edit after the tag makes the package stale.** If a selected package's `acceptance.feature`
+has changed since the bound commit, the decision would be made against text the baseline does not
+hold. Say which packages changed, set readiness to **not ready for commitment**, and go back to
+step 1: once the edit is merged, the person tags the next number, and the package binds the new
+tag and commit after reading them back. Never bind the old tag to the new text.
 
 **The problem, decision thread, opportunity and evidence, by reference.** The decision is
 recorded against a problem, its decision thread and an opportunity reference, so the package

@@ -1,4 +1,4 @@
-"""The Validate documents keep one home per section, and the format check enforces it (AI-961, AI-962, AI-984).
+"""The Validate documents keep one home per section, and the format check enforces it (AI-961, AI-962, AI-984, AI-1085).
 
 An opportunity's Validate documents live at fixed paths under `validation/<opportunity>/`:
 the evidence base, the viability brief, the commitment package (on GO) and the Development
@@ -321,6 +321,85 @@ def test_an_unknown_baseline_line_is_allowed_only_while_not_ready(checker, tmp_p
     assert checker.check(folder) == []
     _ready(folder)
     assert _rules(checker, folder) == ["missing-binding"]
+
+
+# A package checked inside its repository: a selected feature edited after the bound commit
+# makes it stale.
+
+def _git(root, *args):
+    return subprocess.run(["git", "-C", str(root), "-c", "user.name=test", "-c", "user.email=test@example.com",
+                           "-c", "commit.gpgsign=false", *args], check=True, capture_output=True, text=True).stdout.strip()
+
+
+@pytest.fixture
+def repository(tmp_path):
+    """A repository with the two selected packages committed, and the go set bound to that commit."""
+    root = tmp_path / "spec"
+    for package in ("AIPOS-BP-capture", "AIPOS-BP-handover"):
+        feature = root / "features" / package / "acceptance.feature"
+        feature.parent.mkdir(parents=True)
+        feature.write_text(f"Feature: {package}\n\n  Scenario: one\n    Given a start\n", encoding="utf-8")
+    _git(tmp_path, "init", "-q", str(root))
+    _git(root, "add", ".")
+    _git(root, "commit", "-qm", "baseline")
+    folder = root / "validation" / "setup-blueprint"
+    shutil.copytree(FIXTURES / "go", folder)
+    _edit(folder, "commitment-package.md", "c5629e856ecd00d26c0efdb353f9ccea1d4d9ac7", _git(root, "rev-parse", "HEAD"))
+    _ready(folder)
+    return root, folder
+
+
+def test_a_package_unchanged_since_its_commit_passes(checker, repository):
+    _, folder = repository
+    assert checker.check(folder) == []
+
+
+@pytest.mark.parametrize("change", ["edit", "commit", "delete"])
+def test_a_selected_feature_changed_since_the_commit_is_stale(checker, repository, change):
+    root, folder = repository
+    feature = root / "features" / "AIPOS-BP-handover" / "acceptance.feature"
+    if change == "delete":
+        feature.unlink()
+    else:
+        feature.write_text(feature.read_text(encoding="utf-8") + "    Then it changed\n", encoding="utf-8")
+    if change == "commit":
+        _git(root, "commit", "-qam", "edit after the tag")
+    findings = checker.check(folder)
+    assert [rule for _, rule, _ in findings] == ["stale-baseline"]
+    assert "features/AIPOS-BP-handover/acceptance.feature" in findings[0][2]
+
+
+def test_a_change_outside_the_selected_features_is_not_stale(checker, repository):
+    root, folder = repository
+    (root / "features" / "AIPOS-BP-capture" / "nfrs.md").write_text("# NFRs\n", encoding="utf-8")
+    other = root / "features" / "AIPOS-BP-other" / "acceptance.feature"
+    other.parent.mkdir()
+    other.write_text("Feature: other\n", encoding="utf-8")
+    _git(root, "add", ".")
+    _git(root, "commit", "-qm", "unrelated")
+    assert checker.check(folder) == []
+
+
+def test_a_stale_package_that_says_it_is_not_ready_passes(checker, repository):
+    root, folder = repository
+    feature = root / "features" / "AIPOS-BP-capture" / "acceptance.feature"
+    feature.write_text("Feature: changed\n", encoding="utf-8")
+    _edit(folder, "commitment-package.md", "**Commitment readiness:** ready",
+          "**Commitment readiness:** not ready for commitment — selected scenarios changed since the tag")
+    assert checker.check(folder) == []
+
+
+def test_a_commit_the_checkout_does_not_hold_fails(checker, repository):
+    root, folder = repository
+    _edit(folder, "commitment-package.md", _git(root, "rev-parse", "HEAD"), "0" * 40)
+    assert _rules(checker, folder) == ["revision-not-found"]
+
+
+def test_a_folder_outside_a_checkout_is_not_checked_for_staleness(checker, tmp_path):
+    folder = tmp_path / "validation" / "setup-blueprint"
+    shutil.copytree(FIXTURES / "go", folder)
+    _ready(folder)
+    assert checker.check(folder) == []
 
 
 # The command line.
