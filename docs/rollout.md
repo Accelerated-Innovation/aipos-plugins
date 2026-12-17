@@ -9,6 +9,54 @@ and listed on the [releases page](https://github.com/Accelerated-Innovation/aipo
 The sections below say what an existing user must do when updating to a
 version. The earlier [1.0.1 release record](release-check.md) is historical.
 
+## Updating to 1.18.0
+
+A feature package selected at the validation gate is now published to the Product Definition
+Graph as a baseline, and the commitment package binds that baseline (AI-984). Before, the package
+named a commit and the graph had no way to know which feature packages the decision was about.
+
+`aipos-feature-create` changes how `nfrs.md` is written:
+
+- **Category headings**: after the NFR table, one `## <Category>` heading for each of the graph's
+  six categories (Performance, Security, Availability, Scalability, Observability, Compliance)
+  that has a row, each once, listing only row IDs. The table stays the record; existing readers
+  of it are unchanged. A repeated category heading makes the graph refuse the package.
+- **References block**: a fenced `yaml` block at the end whose first line is `references:`,
+  listing the problems, decisions, personas, evidence and findings the package came from, copied
+  exactly from the graph. Unknown identifiers are left out and listed in the unresolved register.
+
+`aipos-rapid-validation` changes in four places:
+
+- **Which repository**: the skill asks once, before the first write, where the Validate documents
+  and feature packages go. The default is the repository that will build the product when it has
+  GovKit; a spec repository named after the opportunity is the alternative. A new
+  `references/baseline-publish.md` lists the one-time setup (GovKit's `baseline.yml` pipeline,
+  registering the repository, the pipeline settings, protecting `baseline/*` tags) and what each
+  publish failure means.
+- **The person tags**: once the selected packages are merged on main, the person tags the commit
+  `baseline/<opportunity>/<n>` and pushes it; the pipeline publishes it. The skill never creates,
+  moves or pushes a tag and never asks the graph to index one.
+- **Commitment package**: the bindings gain **Repository**, **Baseline tag** and **Indexed**
+  lines; the source key line is gone. Selected behavior uses the graph's identifiers,
+  `<package>#rule:<slug>` and `<package>#scenario:<slug>`, with `<package>` the folder under
+  `features/`. **Indexed** is yes only after the tag's commit and every selected scenario were read
+  back from the graph; otherwise the package is not ready for commitment.
+- **Stale after an edit**: a selected package whose `acceptance.feature` changed after the bound
+  commit makes the package not ready until the next tag is published and bound.
+
+The format check gains `repository-name`, `baseline-tag-name` and `not-indexed`, and
+`missing-binding` covers the new lines. When the Validate folder is in a checkout of its
+repository, it also reports `stale-baseline` and `revision-not-found`.
+
+**Migration.** A commitment package written by 1.17 has no Repository, Baseline tag or Indexed
+line, and names behavior as `<source>/FEATURE-<key>#rule:<slug>`, so the check reports
+`missing-binding` and `unqualified-reference` on it. Add the three lines (`unknown` or
+`not confirmed` while the package says it is not ready), remove the source key line, and rewrite
+each reference as `<package>#rule:<slug>`. Feature packages drafted before 1.18 have no category
+headings or references block; the graph still ingests them, without their NFR categories or
+links, until they are added. Repositories that will publish need the setup in
+`references/baseline-publish.md`.
+
 ## Updating to 1.17.0
 
 An idea that started inside the team can now enter the Validate phase and be committed (AI-962).
