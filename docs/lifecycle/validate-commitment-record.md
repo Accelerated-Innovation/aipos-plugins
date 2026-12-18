@@ -37,7 +37,7 @@ It has five parts:
 4. [**Where the work sits**](#4-where-the-work-sits): this feature and its neighbours.
 5. [**Implementation plan**](#5-implementation-plan): the work items, in order.
 
-**Status: accepted, 17 December 2026. C1 to C8 decided.**
+**Status: accepted, 17 December 2026. C1 to C8 decided; questions Q1 to Q5, found while building, are open.**
 Engine behaviour was read from its source and API contract at engine commit `6043996`; GovKit's
 from its `main` branch at `b6596c9`. Where either changes, section 1 is updated in the same pull
 request as the skill change that depends on it.
@@ -76,9 +76,19 @@ engine's owner turns it on once this skill's write evals pass.
   approved, bound to immutable revisions; and `commitment.json`, `{"commitment_id": "..."}`.
   The id is a separate file because the contract is digested: writing the id into it would
   change the digest the approval binds. The contract was `baseline.json` before GovKit #310.
+- **The contract** follows `governance/schemas/behavior_contract.schema.json` (version 1):
+  `commitment_key`, `opportunity`, `sources` (each with a `source_key`, repository and revision),
+  `selected_behavior`, and optional exclusions, evidence and unresolved questions. References are
+  `<source_key>/<package>#<kind>:<slug>`. Every selected entry carries a `content_digest` over its
+  dependency closure (steps, Examples, Background, Rule), from `spec_closure.content_digest`.
 - **The digest** is `compute_digest` in `cli/behavior_contract.py`: `sha256` over canonical
   bytes, stable across key order, indentation and line endings, not stable across a changed
-  scenario or revision. No command line exposes it today.
+  scenario or revision. No command line exposes it or the closure digests today; GovKit's own
+  pilot script imports the modules.
+- **A key is never reused.** A replacement contract gets its own key and folder; it references the
+  one it replaces through the decision service, not by overwriting it.
+- **The gate reads every folder under `commitments/`.** A contract with no `commitment.json`
+  beside it is reported not authorized, not skipped.
 - **The gates** read `commitment.json` and ask the decision service whether the commitment
   authorizes work in that repository.
 
@@ -112,11 +122,21 @@ engine's owner turns it on once this skill's write evals pass.
 | C1 | **Preview, then one explicit yes.** Every write is called first with `dry_run`; the record is shown as it would be stored; the real call follows only after the person says yes in the same session, with the same `idempotency_key`. | G1, G6 | **Decided.** The engine records the dry run but cannot make a client show it. |
 | C2 | **The person is the approver.** The skill passes no identity, even when one is named, and checks no role: a refusal is explained and the skill stops. The "three states" are rewritten: the person approves through their own token; the skill carries their yes and never says approved on its own. With the tools absent, it says the decision cannot be recorded. | G1 | **Decided.** The engine enforces both. |
 | C3 | **Read back, per repository.** After approve or replace, `get_commitment` is read and each repository's answer reported. An incomplete commitment is never called ready. | G5 | **Decided.** |
-| C4 | **Where the digest comes from.** (a) the skill writes `commitments/<key>/contract.json` from the package and a GovKit command computes the digest; (b) the person runs GovKit and supplies the digest; (c) build everything but the real write and wait for the handoff feature. | G2 | **Decided, 17 December 2026, with the engine owner: (a).** The contract format moves from the handoff feature into this one. The digest comes from GovKit, never a copy of its canonicalisation in the skill; until GovKit exposes it on the command line, the skill says the digest is missing and does not write. |
+| C4 | **Where the digest comes from.** (a) the skill writes `commitments/<key>/contract.json` from the package and a GovKit command computes the digest; (b) the person runs GovKit and supplies the digest; (c) build everything but the real write and wait for the handoff feature. | G2 | **Decided, 17 December 2026, with the engine owner: (a).** The contract format moves from the handoff feature into this one. The digests (each entry's `content_digest` and the contract's) come from GovKit, never a copy of its canonicalisation in the skill; until GovKit can produce them from the command line, the skill says the contract is not sealed and does not write. See Q1 below. |
 | C5 | **Which thread.** For a clustered opportunity: (a) the decision thread exploration planning recorded its gate on; (b) another. | G1 | **Decided, 17 December 2026, with the engine owner: (a).** |
 | C6 | **The commitment key.** `<key>` in `commitments/<key>/`: (a) the opportunity slug used in `validation/<opportunity>/` and `baseline/<opportunity>/<n>`; (b) the engine's opportunity ref. The skill writes `commitment.json` there after an approval. | G3 | **Decided, 17 December 2026, with the engine owner: (a).** |
 | C7 | **Class and rationale.** (a) the person chooses the class (default `standard`) and the rationale is theirs, drafted from the viability brief and edited before the preview; (b) neither is sent. | G1 | **Decided, 17 December 2026, with the engine owner: (a).** |
 | C8 | **NO-GO and REVISE.** (a) until the engine has a write, the skill writes the decision up for hand-off (REVISE: what must change and where it returns; NO-GO: the assumption that failed), says it is not recorded, and makes no commitment; (b) the engine owner names a decision-thread write to use. | G4 | **Decided, 17 December 2026, with the engine owner: (a).** (b) when the engine has the write. |
+
+### Questions found while building, for the engine owner (18 December 2026)
+
+| # | Question | Proposed |
+|---|---|---|
+| Q1 | **A GovKit command to seal a contract.** The skill drafts `contract.json` but cannot produce the `content_digest` of each entry or the contract's digest without GovKit's modules. | GovKit adds one command that fills each `content_digest` from the checkout at the bound commit and prints the contract's digest (for example `govkit contract seal <path> --target .`). Until then no real approval can be made. |
+| Q2 | **The key of a replacement.** C6 made the key the opportunity slug, but GovKit never reuses a key. | `<opportunity>-<n>`, where `<n>` is the number of the baseline tag the replacement binds (`receipt-export-2`). |
+| Q3 | **The replaced commitment's folder.** GovKit's gate reads every folder under `commitments/`, and a superseded commitment does not authorize. | Remove the replaced folder in the same change that adds the successor; Git history keeps it. Today the skill leaves it unless the person decides. |
+| Q4 | **`source_key` and `repository` in the contract.** GovKit's example uses a URL for `repository`; the engine binds `owner/name`. | `source_key` is the repository name without its owner; `repository` is `owner/name`, as the engine registers it. |
+| Q5 | **Eval case 9** (the engine owner's) says approval is "recorded elsewhere". The skill now records it in the approver's own session. | Reword the claim to "recorded through the engine under the accountable person's own sign-in, never by the skill on its own". |
 
 ## 4. Where the work sits
 

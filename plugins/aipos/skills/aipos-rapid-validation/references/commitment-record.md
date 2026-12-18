@@ -33,7 +33,7 @@ whether they may approve. The engine decides, and a refusal says so (section 5).
 | Argument | Value |
 |---|---|
 | `problem_id`, `thread_id`, `opportunity_ref` | The package's three identifiers, copied exactly from its header |
-| `baseline_digest` | The digest of the approved contract, `sha256:` and 64 lowercase hex characters |
+| `baseline_digest` | GovKit's digest of the contract below: `sha256:` and 64 lowercase hex characters |
 | `bindings` | One per repository, from the package's Bindings: `repository`, `baseline_tag`, `commit` (the full 40 characters) and `requirements` (the selected scenario and criterion identifiers) |
 | `rationale` | The person's reasons, in their words. Draft it from the viability brief's recommendation and let them edit it before the preview |
 | `consequence_class` | `standard`, unless the person says `high` |
@@ -42,6 +42,42 @@ whether they may approve. The engine decides, and a refusal says so (section 5).
 Every value comes from the package or from the person. **A missing value stops the call.** Name
 what is missing and where it would come from; never fill one in, guess one or leave it out to get
 the call through. A package that is not ready for commitment is not recorded.
+
+### The contract the approval binds
+
+The approval binds a **contract**: `commitments/<key>/contract.json` in the repository, in
+GovKit's behavior-contract format (version 1). It is what Development's gates check the code
+against, and its digest is what the engine records. Write it from the package; it restates
+nothing and approves nothing.
+
+| Contract field | From |
+|---|---|
+| `version` | `1` |
+| `commitment_key` | The opportunity slug, as in `validation/<opportunity>/`. A replacement has its own key (section 7) |
+| `opportunity` | `opportunity_ref` and `decision_thread_ref`, the package's identifiers; `outcome`, the problem's outcome as the graph holds it (`get_problem`, or the Intent proposed for an internal idea), word for word; when it cannot be read, ask the person for it and say it is theirs |
+| `sources` | One per repository: `source_key`, the repository's name without its owner (`billing-app`); `repository`, as in the package; `revision`, the bound commit; `path`, `features`; `kind`, `repository` |
+| `selected_behavior` | Every selected Rule and scenario: `ref` as `<source_key>/<package identifier>` (`billing-app/receipt-export#scenario:own-account-export`), its `kind`, `id_source` `tag`, and its `content_digest` |
+| `exclusions` | The package's exclusions, each with its reason, in the same reference form |
+| `evidence` | Evidence-base items that carry a graph identifier, with `role` `supporting` or `contradicting`. One without a graph identifier stays out, and is never given one |
+| `unresolved_questions` | The register's items, each with `blocks_commitment`. A ready package has none blocking |
+
+Never write an approval, an approver, a status or a commitment id into the contract.
+
+**The digests are GovKit's.** Each selected entry's `content_digest` covers the element with
+everything it depends on (its steps, Examples, Background and Rule), and `baseline_digest` is
+taken over the whole contract in GovKit's canonical form. Produce both with GovKit, from the
+repository at the bound commit. Never compute, estimate or copy one by hand: a digest nobody else
+can reproduce binds nothing. When GovKit cannot produce them here, say the contract is not sealed,
+and do not call `approve_commitment`.
+
+A selected Rule or scenario without its own `@rule:` or `@scenario:` tag has only an identifier
+derived from its title, which changes when the title does. It cannot go in a contract; the
+package is not ready for commitment until the feature package tags it.
+
+**The contract goes into the repository with its id.** GovKit's gate reads every folder under
+`commitments/` and reports a contract with no `commitment.json` beside it as not authorized. Keep
+the contract out of the main branch until the approval is recorded, then save both together
+(section 4).
 
 ## 3. Preview, then write only on a yes
 
@@ -88,8 +124,9 @@ commitments/<opportunity>/commitment.json      {"commitment_id": "<the id, exact
 
 in the repository the Validate documents live in, beside the contract the approval binds, with
 `<opportunity>` the same slug as in `validation/<opportunity>/` and the baseline tags. Never put
-the id inside the contract: the contract is digested, and the approval binds that digest. After a
-replacement, the file holds the successor's id. When the bindings name other repositories as well,
+the id inside the contract: the contract is digested, and the approval binds that digest. A
+replacement has its own key, so its contract and id go in a folder of their own (section 7). When
+the bindings name other repositories as well,
 say that each of their gates needs the same file, and write to a repository only with the person's
 yes for that repository.
 
@@ -131,10 +168,14 @@ is: tag the new commit with the next number, read it back, bind the new tag and 
 package, then **replace** the commitment. Never approve a second commitment beside the first,
 and never replace one because the package went stale: offer it, and the person decides.
 
-`replace_commitment` takes the id of the commitment being replaced (`commitment_id`, from
-`commitments/<opportunity>/commitment.json`) and then every argument of an approval, built as in
-section 2 from the updated package. The successor is checked as any approval is, and needs the
-same authority.
+`replace_commitment` takes the id of the commitment being replaced (`commitment_id`, from its
+`commitment.json`) and then every argument of an approval, built as in section 2 from the updated
+package. The successor is checked as any approval is, and needs the same authority.
+
+A contract's key is never reused, so the successor gets a contract of its own, under
+`commitments/<opportunity>-<n>/`, where `<n>` is the number of the baseline tag it binds
+(`receipt-export-2` for `baseline/receipt-export/2`), with its own digest. Leave the replaced
+commitment's folder as it is unless the person decides otherwise.
 
 Preview and write exactly as in section 3, with a new key for this decision, such as
 `<opportunity>/<new baseline tag>/replace`. The preview shows what changes: the old and new tag

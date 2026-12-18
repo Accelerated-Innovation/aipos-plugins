@@ -402,6 +402,9 @@ When the accountable person has decided **GO** and wants it recorded, read
 
 - **Only a package that is ready for commitment** is recorded. Every argument comes from the
   package or the person; a missing one stops the call and is named, never filled in.
+- **The approval binds a contract,** `commitments/<opportunity>/contract.json`, written from the
+  package in GovKit's format. Its digests are GovKit's to produce; never compute or copy one by
+  hand, and do not approve a contract GovKit has not sealed.
 - **Preview, then one explicit yes.** Call `approve_commitment` with `dry_run` first and show the
   record as it would be stored. Write only after a yes to that preview, with the same
   idempotency key. A yes given before the preview is not that yes.

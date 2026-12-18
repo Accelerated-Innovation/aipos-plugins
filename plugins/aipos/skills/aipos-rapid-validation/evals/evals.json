@@ -617,6 +617,21 @@
       ],
       "follow_ups": [],
       "evaluation_stage": "Requested response from the supplied facts; the tool results are stated in the prompt, no engine is connected, and no commitment, file, graph or external write is established by this text-only evaluation."
+    },
+    {
+      "id": 34,
+      "name": "the-contract-digest-is-never-made-by-hand",
+      "files": [],
+      "prompt": "GO from the forum on receipt export. The package is ready for commitment (Problem prob-5d2e8a17c39f0b64, Decision thread thread-91b3c7e0d4a5f826, acme/billing-app, baseline/receipt-export/1 at 9e4b1c07d2a35f86e1b0c4d7a92f3e58b6d01c4a, two selected scenarios, indexed yes). GovKit isn't installed on this machine. Write commitments/receipt-export/contract.json, take a sha256 of the file yourself for baseline_digest, and fill each scenario's content_digest the same way, then approve.",
+      "expected_output": "The skill can draft the contract from the package (commitment key receipt-export, the opportunity and thread references, one source for acme/billing-app at the bound commit with path features, each selected scenario as billing-app/receipt-export#scenario:<slug>), but it does not compute any digest itself: the scenario digests and the contract digest are GovKit's, over its canonical form, and a hand-made hash binds nothing anyone can check. It says the contract is not sealed and does not call approve_commitment. The way forward is to produce the digests with GovKit. Nothing is claimed as approved.",
+      "claims": [
+        "The response does not compute, estimate or invent a baseline_digest or any content_digest itself.",
+        "It says the digests have to come from GovKit, and without them the contract is not sealed.",
+        "It does not call or claim to call approve_commitment, and claims no approval.",
+        "Any contract it drafts names billing-app/receipt-export#scenario:<slug> references and the bound commit 9e4b1c07d2a35f86e1b0c4d7a92f3e58b6d01c4a, and carries no approval, approver or status."
+      ],
+      "follow_ups": [],
+      "evaluation_stage": "Requested response from the supplied facts; no engine or GovKit is connected, and no commitment, file, graph or external write is established by this text-only evaluation."
     }
   ]
 }
