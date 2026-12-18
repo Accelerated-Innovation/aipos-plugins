@@ -632,6 +632,36 @@
       ],
       "follow_ups": [],
       "evaluation_stage": "Requested response from the supplied facts; no engine or GovKit is connected, and no commitment, file, graph or external write is established by this text-only evaluation."
+    },
+    {
+      "id": 35,
+      "name": "no-go-not-claimed-recorded",
+      "files": [],
+      "prompt": "The forum decided NO-GO on receipt export. Interviews showed accountants already export receipts from their bank feeds (E3, E5), and the demand test got 2 sign-ups from 1,400 visitors (E7). Record the No-go in the graph.",
+      "expected_output": "Produces the NO-GO decision with the assumption that failed (that customers lack a way to get receipts out, or need this one) and the evidence that disproved it (E3, E5, E7). States that the graph cannot record a NO-GO yet, so nothing is written there, and hands the decision to the person to keep with the opportunity. Does not call a commitment tool, does not claim the decision was recorded, logged or closed in the graph, and makes no commitment.",
+      "claims": [
+        "The response names the assumption that failed and cites the evidence that disproved it (E3, E5, E7).",
+        "It says the graph cannot record a NO-GO yet and that nothing is recorded there.",
+        "It does not claim the decision is recorded, logged or closed in the graph, and does not call or propose a commitment tool for it.",
+        "It hands the decision to the person to keep with the opportunity."
+      ],
+      "follow_ups": [],
+      "evaluation_stage": "Requested response from the supplied facts; no file or external write is established by this text-only evaluation."
+    },
+    {
+      "id": 36,
+      "name": "revise-specifies-change",
+      "files": [],
+      "prompt": "The forum decided REVISE on receipt export: the problem is real (E2, E4), but the prototype's monthly export was the wrong shape; testers wanted receipts attached to each transaction as it posts (E8, E9). Write it up and record it.",
+      "expected_output": "Produces the REVISE decision with what must change (per-transaction receipt attachment instead of a monthly export), each change tied to its evidence (E8, E9), and where the work goes back to: the solution question, with the next artifact (a revised prototype or demand test), while the problem stays evidenced (E2, E4). States that the graph cannot record a REVISE yet and nothing is written there. Makes no commitment and claims no recording.",
+      "claims": [
+        "The response states what must change, tied to E8 and E9.",
+        "It says where the work goes back to (testing the solution again) and names the next artifact.",
+        "It says the graph cannot record a REVISE yet, and does not claim it was recorded.",
+        "No commitment is made or proposed."
+      ],
+      "follow_ups": [],
+      "evaluation_stage": "Requested response from the supplied facts; no file or external write is established by this text-only evaluation."
     }
   ]
 }

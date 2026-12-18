@@ -419,6 +419,9 @@ When the accountable person has decided **GO** and wants it recorded, read
   the engine assigned to `commitments/<opportunity>/commitment.json`, never inside the contract.
 - **Without the commitment tools,** the decision cannot be recorded from here. Say so, keep the
   package prepared, and offer the decision written up for the approver, marked not recorded.
+- **A NO-GO or REVISE is not recorded in the graph,** which cannot hold one yet. Write it up in the
+  viability brief (the failed assumption; or what must change and where the work goes back to),
+  say it is not recorded, and never call a commitment tool for it.
 - **Moving to a newer baseline is a replacement** (`replace_commitment`), and withdrawing is
   `invalidate_commitment`. Both are the person's decision, with the same preview and yes. A stale
   package is a reason to offer a replacement, never to make one.

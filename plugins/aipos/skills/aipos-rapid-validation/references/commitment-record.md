@@ -3,6 +3,7 @@
 **Use when:** the accountable person has decided **GO** at the validation gate and wants the
 decision recorded against the commitment package. The package is **ready for commitment**: its
 baseline is published and read back, and nothing blocking is left in its register.
+A NO-GO or REVISE is not recorded this way: see section 9.
 
 **Produces:** a commitment in the Product Definition Graph, approved by the person who is signed
 in, binding the package's repositories, baseline tags, commits and selected identifiers.
@@ -195,3 +196,19 @@ something else instead, it is a replacement (section 7), not a withdrawal and a 
 
 A commitment already replaced cannot be replaced or withdrawn again (`CONCURRENT_DECISION`): read
 its successor and decide from there.
+
+## 9. A NO-GO or REVISE
+
+There is no commitment to make, and today the graph has no way to record either decision. So
+nothing is written to the graph, and none of the tools above is called: a commitment tool records
+a GO, never a stop. Write the decision up instead, in the viability brief's "If NO-GO or REVISE"
+section:
+
+- **NO-GO:** the assumption that failed, with the evidence that disproved it.
+- **REVISE:** what must change, each with the evidence that calls for it, and where the work goes
+  back to: the problem, the solution or feasibility, with the next artifact.
+
+Say plainly that the decision is **not recorded in the graph**, and hand it to the person to keep
+with the opportunity. Never describe it as recorded, logged or closed in the graph. When the graph
+gains a way to record these decisions, it is recorded there like a GO: previewed, and written on
+the accountable person's yes.
