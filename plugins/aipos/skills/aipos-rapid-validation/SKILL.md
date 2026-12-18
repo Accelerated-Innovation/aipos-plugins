@@ -411,7 +411,9 @@ When the accountable person has decided **GO** and wants it recorded, read
 - **A refusal records nothing.** Say what it means and what would resolve it; never work around
   it or mark the package approved meanwhile.
 - **Approved is not ready to build.** Work in a repository is authorized only once its baseline is
-  indexed with every selected identifier. Never say Development is cleared from the write alone.
+  indexed with every selected identifier. After the write, read `get_commitment` and report its
+  answer for each repository; never say Development is cleared from the write alone. Save the id
+  the engine assigned to `commitments/<opportunity>/commitment.json`, never inside the contract.
 - **Without the commitment tools,** the decision cannot be recorded from here. Say so, keep the
   package prepared, and offer the decision written up for the approver, marked not recorded.
 - **Moving to a newer baseline is a replacement** (`replace_commitment`), and withdrawing is

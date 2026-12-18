@@ -59,12 +59,39 @@ the call through. A package that is not ready for commitment is not recorded.
    that the approval is recorded. A dry run records nothing and returns no commitment; never
    report a preview as recorded.
 
-## 4. Approved is not ready to build
+## 4. Read it back, and keep the id
 
-A recorded approval authorizes work in a repository only once that repository's baseline is
-indexed at the bound commit and holds every selected identifier. Never say "approved, ready to
-build" from the approval alone, and never tell Development they are cleared on the strength of
-the write.
+**Approved is not ready to build.** A recorded approval authorizes work in a repository only once
+that repository's baseline is indexed at the bound commit and holds every selected identifier.
+So after every approval or replacement, read `get_commitment` with the id the engine returned,
+and report what it says, for each repository it binds:
+
+| It says | Report |
+|---|---|
+| `authorizes_work` true, with `since` | Work in that repository is authorized, since that time |
+| `COMMITMENT_INCOMPLETE`, with `missing` | Not authorized yet: the baseline is not indexed, or lacks the identifiers listed. Name each one |
+| `COMMITMENT_BASELINE_MISMATCH` | Not authorized: the tag is indexed at another commit than the one bound. The binding has to be corrected by a replacement |
+| `COMMITMENT_INVALIDATED` or `COMMITMENT_SUPERSEDED` (as the whole commitment's reason) | It no longer authorizes anything; for a replaced one, read its successor |
+
+The commitment authorizes work as a whole only when every repository does. Never say "approved,
+ready to build" from the approval alone, never tell Development they are cleared while any
+repository is not authorized, and never round a partial answer up. When `get_commitment` cannot be
+read, say the approval is recorded and whether it authorizes work is not known yet.
+
+**Keep the id where the gates look for it.** The engine assigns the commitment id; nothing else
+names the commitment, and looking it up by anything else finds nothing, which reads as not
+authorized. Write it, after the person's yes to saving, to:
+
+```
+commitments/<opportunity>/commitment.json      {"commitment_id": "<the id, exactly as returned>"}
+```
+
+in the repository the Validate documents live in, beside the contract the approval binds, with
+`<opportunity>` the same slug as in `validation/<opportunity>/` and the baseline tags. Never put
+the id inside the contract: the contract is digested, and the approval binds that digest. After a
+replacement, the file holds the successor's id. When the bindings name other repositories as well,
+say that each of their gates needs the same file, and write to a repository only with the person's
+yes for that repository.
 
 ## 5. When the engine refuses
 

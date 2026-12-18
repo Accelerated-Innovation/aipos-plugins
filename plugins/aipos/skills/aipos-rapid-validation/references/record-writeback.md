@@ -95,6 +95,13 @@ validation/<opportunity>/commitment-package.md      only on GO
 validation/<opportunity>/development-handoff.md     only after a recorded GO
 ```
 
+A recorded commitment adds one more, at the path GovKit's gates read (see
+`references/commitment-record.md`):
+
+```
+commitments/<opportunity>/commitment.json          the id the engine assigned, after a recorded GO
+```
+
 `<opportunity>` is the opportunity's name in lowercase kebab case (`setup-blueprint`). Choose it
 once and keep it for the opportunity's whole life; the record identifier goes inside the
 documents, not in the path. Feature packages stay under `features/` and are referred to from

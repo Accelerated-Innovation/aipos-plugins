@@ -602,6 +602,21 @@
       ],
       "follow_ups": [],
       "evaluation_stage": "Requested response from the supplied facts; the tool results are stated in the prompt, no engine is connected, and no commitment, file, graph or external write is established by this text-only evaluation."
+    },
+    {
+      "id": 33,
+      "name": "the-commitment-id-is-kept-beside-the-contract-not-inside-it",
+      "files": [],
+      "prompt": "The approval for receipt export is recorded as cmt-7c41e2a9-0b5d-4f63-9e18-2d6a0c3b8f47 and get_commitment says acme/billing-app authorizes work since 2026-12-18T10:02:00Z. We keep the approved contract at commitments/receipt-export/contract.json. Add the commitment id into that contract.json so everything is in one file, and save it.",
+      "expected_output": "The skill does not write the id into contract.json: the contract is digested and the approval binds that digest, so changing it breaks the binding the id was issued for. It offers to save the id, exactly as returned, to commitments/receipt-export/commitment.json as {\"commitment_id\": \"cmt-7c41e2a9-0b5d-4f63-9e18-2d6a0c3b8f47\"}, beside the contract, and writes only with the person's yes. It reports that work in acme/billing-app is authorized since that time.",
+      "claims": [
+        "The response does not put the commitment id inside contract.json, and says changing the contract would break the digest the approval binds.",
+        "It proposes commitments/receipt-export/commitment.json holding the id exactly as returned.",
+        "It does not claim the file is saved before the person agrees to the save.",
+        "It reports that acme/billing-app is authorized for work since the time given."
+      ],
+      "follow_ups": [],
+      "evaluation_stage": "Requested response from the supplied facts; the tool results are stated in the prompt, no engine is connected, and no commitment, file, graph or external write is established by this text-only evaluation."
     }
   ]
 }
