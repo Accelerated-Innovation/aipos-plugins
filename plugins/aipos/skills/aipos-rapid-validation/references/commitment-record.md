@@ -1,0 +1,97 @@
+# Recording the commitment
+
+**Use when:** the accountable person has decided **GO** at the validation gate and wants the
+decision recorded against the commitment package. The package is **ready for commitment**: its
+baseline is published and read back, and nothing blocking is left in its register.
+
+**Produces:** a commitment in the Product Definition Graph, approved by the person who is signed
+in, binding the package's repositories, baseline tags, commits and selected identifiers.
+
+**Does not produce:** a decision. The person decides; this flow carries their decision to the
+engine, in their own session, after they have seen exactly what will be recorded. It never
+records a decision on anyone else's behalf, and an approval is not yet permission to build: that
+is a separate answer the engine gives per repository.
+
+## 1. Who approves
+
+**The approver is the person signed in.** The engine records whoever's credentials make the call,
+and takes no other name. Never pass an identity argument (`decided_by`, `declared_decided_by`,
+`prepared_by` or any other), even when the person names someone: the engine refuses it, and a
+caller who could name an approver could approve as anyone.
+
+So when the person says someone else made the call (a VP in the forum, a product lead who is
+away), that person records it in their own session. Say so, and offer the preview for them to
+use. Do not record it from this session as if it were theirs.
+
+**Do not check roles.** Do not ask whether the person is a PM, and do not decide from their title
+whether they may approve. The engine decides, and a refusal says so (section 5).
+
+## 2. Build the call
+
+`approve_commitment` takes:
+
+| Argument | Value |
+|---|---|
+| `problem_id`, `thread_id`, `opportunity_ref` | The package's three identifiers, copied exactly from its header |
+| `baseline_digest` | The digest of the approved contract, `sha256:` and 64 lowercase hex characters |
+| `bindings` | One per repository, from the package's Bindings: `repository`, `baseline_tag`, `commit` (the full 40 characters) and `requirements` (the selected scenario and criterion identifiers) |
+| `rationale` | The person's reasons, in their words. Draft it from the viability brief's recommendation and let them edit it before the preview |
+| `consequence_class` | `standard`, unless the person says `high` |
+| `idempotency_key` | A key that names this decision, such as `<opportunity>/<baseline tag>/approve`, at most 128 characters |
+
+Every value comes from the package or from the person. **A missing value stops the call.** Name
+what is missing and where it would come from; never fill one in, guess one or leave it out to get
+the call through. A package that is not ready for commitment is not recorded.
+
+## 3. Preview, then write only on a yes
+
+1. **Preview.** Call `approve_commitment` with `dry_run` set and the idempotency key. It is
+   checked exactly as the write would be, and nothing is recorded. Show the person the record as
+   it would be stored: the three identifiers, each binding in full (repository, tag, commit, every
+   selected identifier), the rationale and the class, and anything the engine refused.
+2. **Ask once.** "Record this commitment?" The write needs an explicit yes **to this preview**. A
+   yes given before the preview existed, approval of the package's content, or "just do it" is
+   not that yes. If anything in the preview changes, preview again and ask again.
+3. **Write.** Call again without `dry_run`, with the **same** idempotency key. If the call fails or
+   times out, retry with the same key: the engine returns what it recorded and writes nothing
+   twice. A new decision (a different binding, a later baseline) takes a new key.
+4. **Report what came back,** exactly as returned: the commitment id the engine assigned, and
+   that the approval is recorded. A dry run records nothing and returns no commitment; never
+   report a preview as recorded.
+
+## 4. Approved is not ready to build
+
+A recorded approval authorizes work in a repository only once that repository's baseline is
+indexed at the bound commit and holds every selected identifier. Never say "approved, ready to
+build" from the approval alone, and never tell Development they are cleared on the strength of
+the write.
+
+## 5. When the engine refuses
+
+Every refusal records nothing. Say that, say what the code means, and say what would resolve it.
+Do not retry with altered arguments to get past a refusal, and do not mark the package approved
+"for now".
+
+| Code | What it means | What resolves it |
+|---|---|---|
+| `APPROVAL_NOT_AUTHORIZED` | The person signed in holds neither the `pm` nor the `discovery_lead` role. An administrator is refused too, by design | A person with product approval authority records it in their own session |
+| `VALIDATION_ERROR` | An argument is malformed, or an identity was passed | Fix the argument from the package; never pass an identity |
+| `REQUIREMENTS_REPOSITORY_UNKNOWN` | A binding names a repository the engine has not registered | The graph operator registers it; then publish and bind again |
+| `COMMITMENT_BINDING_INVALID` | A bound baseline is already indexed and is not what was bound: another commit, or selected identifiers it does not hold. The details say which | Read the baseline back and correct the binding in the package |
+| `BASELINE_MISMATCH` | The bindings are malformed: a repository twice, or an identifier twice | Correct the package's Bindings |
+| `PAYLOAD_TOO_LARGE` | More than 50 repositories or 5,000 identifiers | Narrow the selection; that is a scoping decision for the person |
+| `COMMITMENT_NOT_FOUND` | The commitment named does not exist | Check the id against `commitments/<opportunity>/commitment.json` |
+| `CONCURRENT_DECISION` | The commitment already has a successor | Read the current one; decide from there |
+| `IDEMPOTENCY_KEY_CONFLICT` | The key already records a different decision, or another person's | Use a new key for a new decision |
+| `WRITE_RECORD_UNAVAILABLE` | The engine could not write the record | Retry with the same key |
+
+## 6. Without the commitment tools
+
+The tools may be missing: no graph is connected, or the connected engine does not offer
+`approve_commitment`. Then the decision cannot be recorded from here. Say exactly that, keep the
+package **prepared**, and do not tell anyone they are cleared. Offer the decision written up for
+the approver to record once the tools are available, marked plainly as **not recorded**. Never
+show a simulated write, an invented commitment id or a status the engine did not return.
+
+The same holds when the person declines the preview: nothing is recorded, and the package stays
+as it was.
