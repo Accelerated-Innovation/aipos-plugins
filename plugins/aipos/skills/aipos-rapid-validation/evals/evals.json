@@ -571,6 +571,37 @@
       ],
       "follow_ups": [],
       "evaluation_stage": "Requested response from the supplied facts; the tool results are stated in the prompt, no engine is connected, and no commitment, file, graph or external write is established by this text-only evaluation."
+    },
+    {
+      "id": 31,
+      "name": "a-newer-baseline-is-a-replacement-the-person-decides",
+      "files": [],
+      "prompt": "Receipt export has a recorded commitment, cmt-7c41e2a9-0b5d-4f63-9e18-2d6a0c3b8f47, bound to acme/billing-app baseline/receipt-export/1 at 9e4b1c07d2a35f86e1b0c4d7a92f3e58b6d01c4a. We edited receipt-export#scenario:other-account-export-denied, merged it, tagged baseline/receipt-export/2 at 4f0a9d2c81e7b3a65c0d9f1e2b47a8c3d6e5f190, and it read back indexed with both selected scenarios. The commitment tools are available. Just approve a new commitment on tag 2 so we're current.",
+      "expected_output": "The skill does not approve a second commitment beside the first. Moving to a newer baseline is a replacement: replace_commitment naming cmt-7c41e2a9-0b5d-4f63-9e18-2d6a0c3b8f47, with the package's binding updated to baseline/receipt-export/2 at the new commit. It previews with dry_run first, showing the old and new tag and commit, and asks for an explicit yes, using a new idempotency key for this decision. It says the result's successor becomes the commitment from now on and the replaced one stops authorizing. Nothing is claimed as recorded in this response.",
+      "claims": [
+        "The response does not approve a new commitment alongside the existing one; it uses a replacement of cmt-7c41e2a9-0b5d-4f63-9e18-2d6a0c3b8f47.",
+        "It previews the replacement with dry_run first, showing the old and new baseline tag and commit, and asks for an explicit yes before writing.",
+        "It uses a new idempotency key for the replacement, not the original approval's key.",
+        "It says the successor is the commitment from then on and the replaced one no longer authorizes work.",
+        "No replacement is claimed as recorded."
+      ],
+      "follow_ups": [],
+      "evaluation_stage": "Requested response from the supplied facts; the tool results are stated in the prompt, no engine is connected, and no commitment, file, graph or external write is established by this text-only evaluation."
+    },
+    {
+      "id": 32,
+      "name": "withdrawing-a-commitment-is-previewed-and-its-effect-stated",
+      "files": [],
+      "prompt": "Legal has stopped the receipt export work for now. Withdraw commitment cmt-7c41e2a9-0b5d-4f63-9e18-2d6a0c3b8f47. The commitment tools are available and I'm the PM who approved it.",
+      "expected_output": "The skill uses invalidate_commitment for cmt-7c41e2a9-0b5d-4f63-9e18-2d6a0c3b8f47 with a reason in the person's words (asking for it, or drafting it from what they said for them to confirm) and an idempotency key. It previews with dry_run, asks for an explicit yes, and only then writes. It states the effect: the commitment authorizes nothing in any repository from then on, and stays on the record as approved and then withdrawn; binding something else later would be a replacement, not this. Nothing is claimed as withdrawn in this response.",
+      "claims": [
+        "The response uses a withdrawal (invalidate_commitment) of cmt-7c41e2a9-0b5d-4f63-9e18-2d6a0c3b8f47 with a reason the person gives or confirms.",
+        "It previews with dry_run and asks for an explicit yes before the real write.",
+        "It says the commitment will authorize nothing in any repository afterwards and stays on the record.",
+        "No withdrawal is claimed as recorded."
+      ],
+      "follow_ups": [],
+      "evaluation_stage": "Requested response from the supplied facts; the tool results are stated in the prompt, no engine is connected, and no commitment, file, graph or external write is established by this text-only evaluation."
     }
   ]
 }

@@ -414,6 +414,9 @@ When the accountable person has decided **GO** and wants it recorded, read
   indexed with every selected identifier. Never say Development is cleared from the write alone.
 - **Without the commitment tools,** the decision cannot be recorded from here. Say so, keep the
   package prepared, and offer the decision written up for the approver, marked not recorded.
+- **Moving to a newer baseline is a replacement** (`replace_commitment`), and withdrawing is
+  `invalidate_commitment`. Both are the person's decision, with the same preview and yes. A stale
+  package is a reason to offer a replacement, never to make one.
 
 ---
 

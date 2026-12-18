@@ -95,3 +95,35 @@ show a simulated write, an invented commitment id or a status the engine did not
 
 The same holds when the person declines the preview: nothing is recorded, and the package stays
 as it was.
+
+## 7. Moving to a newer baseline
+
+A recorded commitment stays bound to its baseline. A later tag changes nothing until a person
+replaces the commitment, so when a selected scenario is edited after the bound commit, the work
+is: tag the new commit with the next number, read it back, bind the new tag and commit in the
+package, then **replace** the commitment. Never approve a second commitment beside the first,
+and never replace one because the package went stale: offer it, and the person decides.
+
+`replace_commitment` takes the id of the commitment being replaced (`commitment_id`, from
+`commitments/<opportunity>/commitment.json`) and then every argument of an approval, built as in
+section 2 from the updated package. The successor is checked as any approval is, and needs the
+same authority.
+
+Preview and write exactly as in section 3, with a new key for this decision, such as
+`<opportunity>/<new baseline tag>/replace`. The preview shows what changes: the old and new tag
+and commit for each repository, and any identifier added to or dropped from the selection. The
+result names the **successor**, the new approval; the replaced commitment stays readable and no
+longer authorizes anything. Report the successor's id as the commitment from now on.
+
+## 8. Withdrawing a commitment
+
+When the accountable person decides a recorded commitment should no longer authorize work, and
+nothing replaces it, `invalidate_commitment` withdraws it. It takes the `commitment_id`, a
+`reason` in the person's words, and a key such as `<opportunity>/<commitment id>/withdraw`.
+
+Preview and write as in section 3. Say plainly what follows: the commitment authorizes nothing
+from now on, in any repository, and stays on the record as approved and then withdrawn. To bind
+something else instead, it is a replacement (section 7), not a withdrawal and a new approval.
+
+A commitment already replaced cannot be replaced or withdrawn again (`CONCURRENT_DECISION`): read
+its successor and decide from there.
