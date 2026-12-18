@@ -58,7 +58,7 @@ nothing and approves nothing.
 | `opportunity` | `opportunity_ref` and `decision_thread_ref`, the package's identifiers; `outcome`, the problem's outcome as the graph holds it (`get_problem`, or the Intent proposed for an internal idea), word for word; when it cannot be read, ask the person for it and say it is theirs |
 | `sources` | One per repository: `source_key`, the repository's name without its owner (`billing-app`); `repository`, as in the package; `revision`, the bound commit; `path`, `features`; `kind`, `repository` |
 | `selected_behavior` | Every selected Rule and scenario: `ref` as `<source_key>/<package identifier>` (`billing-app/receipt-export#scenario:own-account-export`), its `kind`, `id_source` `tag`, and its `content_digest` |
-| `exclusions` | The package's exclusions, each with its reason, in the same reference form |
+| `exclusions` | The package's excluded Rules and scenarios, each with its reason, in the same reference form. Behavior excluded only by name (a prototype's) has no identifier: it stays in the package and is never given one |
 | `evidence` | Evidence-base items that carry a graph identifier, with `role` `supporting` or `contradicting`. One without a graph identifier stays out, and is never given one |
 | `unresolved_questions` | The register's items, each with `blocks_commitment`. A ready package has none blocking |
 
