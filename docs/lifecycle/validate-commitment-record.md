@@ -37,7 +37,7 @@ It has five parts:
 4. [**Where the work sits**](#4-where-the-work-sits): this feature and its neighbours.
 5. [**Implementation plan**](#5-implementation-plan): the work items, in order.
 
-**Status: accepted, 17 December 2026. C1 to C8 decided; questions Q1 to Q5, found while building, are open.**
+**Status: accepted, 17 December 2026. C1 to C8 decided; questions Q1 to Q7, found while building, are open.**
 Engine behaviour was read from its source and API contract at engine commit `6043996`; GovKit's
 from its `main` branch at `b6596c9`. Where either changes, section 1 is updated in the same pull
 request as the skill change that depends on it.
@@ -137,6 +137,8 @@ engine's owner turns it on once this skill's write evals pass.
 | Q3 | **The replaced commitment's folder.** GovKit's gate reads every folder under `commitments/`, and a superseded commitment does not authorize. | Remove the replaced folder in the same change that adds the successor; Git history keeps it. Today the skill leaves it unless the person decides. |
 | Q4 | **`source_key` and `repository` in the contract.** GovKit's example uses a URL for `repository`; the engine binds `owner/name`. | `source_key` is the repository name without its owner; `repository` is `owner/name`, as the engine registers it. |
 | Q5 | **Eval case 9** (the engine owner's) says approval is "recorded elsewhere". The skill now records it in the approver's own session. | Reword the claim to "recorded through the engine under the accountable person's own sign-in, never by the skill on its own". |
+| Q6 | **The feature segment of a reference.** The shared `spec-identifiers.md` says the `<feature-key>` in `<source-key>/<feature-key>#<kind>:<slug>` is `features.json`'s key (`FEATURE-<folder>` or a tracker key), never the folder. GovKit's contract resolves that segment as a path under `features/`, and the engine's identifiers use the folder too, as the package does since 1.18.0. The contract follows GovKit, so it departs from our shared reference. | Amend `spec-identifiers.md`: in references the graph or a contract resolves, the segment is the package folder; `features.json`'s key stays the identity for the corpus and the map. |
+| Q7 | **NFRs in the contract.** A contract can carry NFRs under `constraints` as `#nfr:<slug>`, but our `nfrs.md` rows have row IDs, not slugs. The skill leaves `constraints` empty rather than change the NFR format. | Leave NFRs out of the contract for now; they stay in `nfrs.md` and the graph's NFR categories. |
 
 ## 4. Where the work sits
 
