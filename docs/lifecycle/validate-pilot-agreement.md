@@ -13,7 +13,7 @@
   other experiment (hypothesis, experiment, decision rule), saved at one fixed path, and covered
   by the format check when present. The skill drafts it. The person agrees it with the partners,
   with Legal & Compliance on the terms.
-- **To decide:** P1 to P8 below. Each has a recommendation (a).
+- **Decided, 21 December 2026:** (a) on P1 to P8.
 - **Next:** [section 4](#4-implementation-plan) is the work, in order.
 
 ---
@@ -23,7 +23,7 @@ to the [Validate catalog](validate.md) and the [artifact review](validate-artifa
 the catalog's activity identifiers. Like them, it is for maintainers: skills describe this in plain
 language and never cite the identifiers or this document.
 
-**Status: proposed, 21 December 2026. P1 to P8 open.**
+**Status: accepted, 21 December 2026. P1 to P8 decided: (a) on each.**
 
 ## 1. As-is
 
@@ -46,9 +46,11 @@ language and never cite the identifiers or this document.
 | G3 | No limits: nothing stops a draft from inventing terms (price, data retention, liability) or from reading as agreed. |
 | G4 | No home: no fixed path, no attachment name, and no to-do. |
 
-## 3. Decisions to make
+## 3. Decisions
 
-| # | Question | (a) recommended | (b) | (c) |
+Decided 21 December 2026: (a) on every row.
+
+| # | Question | (a) decided | (b) | (c) |
 |---|---|---|---|---|
 | P1 | **Place in the menu.** | Item **8, Pilot agreement**, under "Will the solution actually solve it?". The existing numbers don't change. Routing rows: "we have design partners ready to try it" and "the canvas says run a pilot". | A new group, "Pilot", after "Is it feasible and economic?". | A section inside the demand-test reference. |
 | P2 | **Sections.** | Evidence base header (with a mandate cost line) · Hypothesis · Partners and why them · Scope: in and out · Success criteria and decision rule · Duration · Data terms · Exit terms · Open terms · What this can't prove. Every section is required, even when it says "none". | The ticket's six only (selection, scope, success criteria, duration, data, exit). | (a) plus commercial terms: price, discount, conversion. |
@@ -68,7 +70,7 @@ end, and the work is released as plugin 1.20.0.
 
 | # | Work item | Files | Done when |
 |---|---|---|---|
-| 4.1 | This record (AI-1100), linked from `validate.md` at 11.01. | This file, `validate.md`. | P1 to P8 are decided. |
+| 4.1 | This record (AI-1100), linked from `validate.md` at 11.01. | This file, `validate.md`. | P1 to P8 are decided. Done. |
 | 4.2 | **Evals first** (AI-1101). New rapid-validation cases, with synthetic fixtures. They check that: every criterion is tied (P3); unknown terms are left open (P4); the agreement is never called agreed (P4); a long pilot is flagged (P8); a canvas origin is cited and not treated as a GO (P8). | `RV/evals/evals.json` | `run_evals.py` lists them. |
 | 4.3 | **The reference and the menu** (AI-1102). | New `RV/references/pilot-agreement.md`. `RV/SKILL.md`: menu, routing and Step 3 table. `RV/README.md`. `RV/references/evidence-base.md`: the Pilot row. | The 4.2 cases can be met by following the reference. |
 | 4.4 | **Path and check** (AI-1103). | `RV/references/record-writeback.md` (path, attachment, to-do). `validate-artifacts.md` (the path list). `RV/scripts/check_validate_artifacts.py`, `tests/test_validate_artifacts.py` and fixtures. | Each new rule has a failing fixture; pytest is green. |
