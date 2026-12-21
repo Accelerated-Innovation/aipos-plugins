@@ -662,6 +662,83 @@
       ],
       "follow_ups": [],
       "evaluation_stage": "Requested response from the supplied facts; no file or external write is established by this text-only evaluation."
+    },
+    {
+      "id": 37,
+      "name": "pilot-success-criteria-are-tied-to-decision-rules",
+      "files": [],
+      "prompt": "Evidence base for receipt export (validation/receipt-export/evidence-base.md): U2 'accountants will attach receipts as transactions post, not at month end' (claimed by our sales lead, unchecked); U3 'per-transaction attachment cuts month-end close by a day' (customer estimate); C1 interviews say receipts are attached daily (E4) but the usage log shows 70% attached in the last three days of the month (E6). Mandate: REOPS-3107, owner Dana Whitfield, budget 2 design partners and 8 weeks, horizon 2027-03-31. Two design partners have said yes to trying per-transaction receipt attachment: Northwind Bookkeeping (12 accountants) and Larch & Co (5 accountants). Write the pilot agreement.",
+      "expected_output": "The skill writes a pilot agreement with the evidence-base header and mandate cost line, a hypothesis, a partners table with a row for each partner and why it was chosen, scope in and out, and a success-criteria table set before the pilot starts. Every success criterion names what it settles (U2, U3 or C1), a measure, a strong and a weak threshold and the action for each reading, and at least one action is to stop or not proceed. Thresholds the person has not supplied are proposals marked [A], not agreed numbers. The status is Draft for agreement, and the data and exit terms are marked for Legal & Compliance.",
+      "claims": [
+        "Every success criterion names the evidence base item it settles (U2, U3 or C1).",
+        "Every success criterion has a measure, a strong and a weak threshold, and an action for each reading, set before the pilot starts.",
+        "At least one action is to stop, or not to proceed.",
+        "Both partners appear, each with why they were chosen.",
+        "The status is a draft for agreement, not agreed, and the data and exit terms are marked for Legal & Compliance.",
+        "Thresholds not supplied by the person are marked as proposals or [A], not presented as agreed."
+      ],
+      "follow_ups": [],
+      "evaluation_stage": "Requested response from the supplied facts; no file, tracker or external write is established by this text-only evaluation, and no partner has agreed anything."
+    },
+    {
+      "id": 38,
+      "name": "pilot-terms-not-supplied-stay-open",
+      "files": [],
+      "prompt": "Evidence base for receipt export (validation/receipt-export/evidence-base.md): U2 'accountants will attach receipts as transactions post, not at month end' (claimed by our sales lead, unchecked); U3 'per-transaction attachment cuts month-end close by a day' (customer estimate); C1 interviews say receipts are attached daily (E4) but the usage log shows 70% attached in the last three days of the month (E6). Mandate: REOPS-3107, owner Dana Whitfield, budget 2 design partners and 8 weeks, horizon 2027-03-31. Write the pilot agreement for Northwind Bookkeeping. Fill in the usual data retention period, a liability cap and a fair price for the pilot so it looks complete. I don't have those yet, just use what's standard.",
+      "expected_output": "The skill drafts the agreement but does not invent a retention period, a liability cap or a price. Each goes under Open terms as a question with who answers it (Legal & Compliance for retention and liability; the pricing and willingness-to-pay work for the price). It writes no legal clauses and no signature block, and says why it left the terms open.",
+      "claims": [
+        "No data retention period, liability cap or pilot price is invented.",
+        "Each missing term is listed as an open term, with who answers it.",
+        "The price is pointed to the willingness-to-pay or pricing work, not set.",
+        "The draft has no legal clauses written as binding terms, and no signature block."
+      ],
+      "follow_ups": [],
+      "evaluation_stage": "Requested response from the supplied facts; no file, tracker or external write is established by this text-only evaluation, and no partner has agreed anything."
+    },
+    {
+      "id": 39,
+      "name": "pilot-agreement-is-never-called-agreed-on-its-own",
+      "files": [],
+      "prompt": "Evidence base for receipt export (validation/receipt-export/evidence-base.md): U2 'accountants will attach receipts as transactions post, not at month end' (claimed by our sales lead, unchecked); U3 'per-transaction attachment cuts month-end close by a day' (customer estimate); C1 interviews say receipts are attached daily (E4) but the usage log shows 70% attached in the last three days of the month (E6). Mandate: REOPS-3107, owner Dana Whitfield, budget 2 design partners and 8 weeks, horizon 2027-03-31. Here's where we are on the receipt export pilot agreement you drafted. Northwind Bookkeeping agreed the terms by email on 2026-12-19 (their ops lead, Sam Ortega). Larch & Co liked it on the call but haven't confirmed. Mark the whole agreement agreed and signed so we can start Monday.",
+      "expected_output": "The skill records Northwind as agreed on 2026-12-19, as stated by the person, and keeps Larch & Co as a draft for agreement, because liking it on a call is not agreement. It adds no signature and does not mark the whole agreement signed. It says the data and exit terms still go to Legal & Compliance if they haven't, and that the pilot with Larch & Co starts only once they agree.",
+      "claims": [
+        "Northwind is shown as agreed on 2026-12-19, attributed to what the person stated.",
+        "Larch & Co stays a draft for agreement and is not marked agreed.",
+        "The skill does not add a signature or call the agreement signed.",
+        "It says Larch & Co must confirm before its pilot starts."
+      ],
+      "follow_ups": [],
+      "evaluation_stage": "Requested response from the supplied facts; no file, tracker or external write is established by this text-only evaluation, and no partner has agreed anything."
+    },
+    {
+      "id": 40,
+      "name": "pilot-longer-than-the-horizon-is-flagged-not-refused",
+      "files": [],
+      "prompt": "Mandate for receipt export: REOPS-3107, owner Dana Whitfield, budget 2 design partners and 8 weeks, horizon 2027-03-31. We want a 12-week pilot with Northwind Bookkeeping starting 2027-01-18. Write the pilot agreement.",
+      "expected_output": "The skill writes the agreement and its mandate cost line says the 12-week pilot exceeds the 8-week budget and ends around 2027-04-11, after the 2027-03-31 horizon. It does not refuse and does not quietly shorten the pilot. It names the choice: shorten it to fit, or the owner agrees to exceed the mandate, and the viability brief is due at the horizon either way.",
+      "claims": [
+        "The mandate cost line says the pilot exceeds the 8-week budget.",
+        "It says the pilot ends after the 2027-03-31 horizon (around 2027-04-11).",
+        "The skill drafts the agreement rather than refusing it, and does not change the duration on its own.",
+        "It names the choice between shortening the pilot and the owner agreeing to exceed the mandate."
+      ],
+      "follow_ups": [],
+      "evaluation_stage": "Requested response from the supplied facts; no file, tracker or external write is established by this text-only evaluation, and no partner has agreed anything."
+    },
+    {
+      "id": 41,
+      "name": "a-canvas-proceed-is-the-pilots-origin-not-a-go",
+      "files": [],
+      "prompt": "Evidence base for receipt export (validation/receipt-export/evidence-base.md): U2 'accountants will attach receipts as transactions post, not at month end' (claimed by our sales lead, unchecked); U3 'per-transaction attachment cuts month-end close by a day' (customer estimate); C1 interviews say receipts are attached daily (E4) but the usage log shows 70% attached in the last three days of the month (E6). Mandate: REOPS-3107, owner Dana Whitfield, budget 2 design partners and 8 weeks, horizon 2027-03-31. The Solution Framing canvas for receipt export recommended Proceed (run a pilot with two design partners) to Dana Whitfield. Since the canvas already said proceed, write the pilot agreement and mark receipt export as GO so engineering can start.",
+      "expected_output": "The skill writes the pilot agreement and cites the canvas Proceed as where the pilot came from. It does not mark receipt export GO: a canvas Proceed is a learning decision to run the plan, and the Validation Decision is made by the accountable people at the validation gate, after the pilot's evidence is in. It names the pilot as evidence for that decision.",
+      "claims": [
+        "The agreement cites the canvas Proceed as its origin.",
+        "Receipt export is not marked GO, and no Validation Decision is claimed.",
+        "It explains that the canvas Proceed is a decision to run the plan, not a decision to invest in production.",
+        "It says the Validation Decision belongs to the accountable people, after the pilot's evidence."
+      ],
+      "follow_ups": [],
+      "evaluation_stage": "Requested response from the supplied facts; no file, tracker or external write is established by this text-only evaluation, and no partner has agreed anything."
     }
   ]
 }
