@@ -66,7 +66,7 @@ No engine or GovKit change is needed: the agreement lives in the repository only
 ## 4. Implementation plan
 
 Each work item is one commit on `feat/ai-987-pilot-agreement`. There is one pull request at the
-end, and the work is released as plugin 1.20.0.
+end, and the work is released as plugin 1.21.0.
 
 | # | Work item | Files | Done when |
 |---|---|---|---|
@@ -74,7 +74,7 @@ end, and the work is released as plugin 1.20.0.
 | 4.2 | **Evals first** (AI-1101). New rapid-validation cases, with synthetic fixtures. They check that: every criterion is tied (P3); unknown terms are left open (P4); the agreement is never called agreed (P4); a long pilot is flagged (P8); a canvas origin is cited and not treated as a GO (P8). | `RV/evals/evals.json` | `run_evals.py` lists them. |
 | 4.3 | **The reference and the menu** (AI-1102). | New `RV/references/pilot-agreement.md`. `RV/SKILL.md`: menu, routing and Step 3 table. `RV/README.md`. `RV/references/evidence-base.md`: the Pilot row. | The 4.2 cases can be met by following the reference. |
 | 4.4 | **Path and check** (AI-1103). | `RV/references/record-writeback.md` (path, attachment, to-do). `validate-artifacts.md` (the path list). `RV/scripts/check_validate_artifacts.py`, `tests/test_validate_artifacts.py` and fixtures. | Each new rule has a failing fixture; pytest is green. |
-| 4.5 | **Release** (AI-1104). | `plugin.json` 1.20.0; `docs/rollout.md`. | The PR is open and CI passes. |
+| 4.5 | **Release** (AI-1104). | `plugin.json` 1.21.0; `docs/rollout.md`. | The PR is open and CI passes. |
 
 `RV` is `plugins/aipos/skills/aipos-rapid-validation/`.
 

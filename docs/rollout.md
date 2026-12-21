@@ -9,6 +9,31 @@ and listed on the [releases page](https://github.com/Accelerated-Innovation/aipo
 The sections below say what an existing user must do when updating to a
 version. The earlier [1.0.1 release record](release-check.md) is historical.
 
+## Updating to 1.21.0
+
+`aipos-rapid-validation` can now draft the agreement for a pilot with design partners (AI-987).
+Before, the pilot stage had no artifact and its terms lived in notes.
+
+- **Pilot agreement**: artifact 8, under "Will the solution actually solve it?", in a new
+  `references/pilot-agreement.md`. Every success criterion names what it settles (an unverified
+  claim or contradiction in the evidence base), a measure, a strong and a weak threshold and the
+  action at each, set before the pilot starts.
+- **Draft, not agreed**: the skill writes Draft for agreement and changes it for a partner only
+  when the person says that partner agreed. It writes no legal clauses or signature block, marks
+  the data and exit terms for Legal & Compliance, and leaves any term nobody supplied (price,
+  retention, liability) open.
+- **Mandate and origin**: a pilot longer than the horizon or budget is reported on the mandate
+  cost line, never refused. A Solution Framing canvas that recommends the pilot is cited as its
+  origin, never as a GO.
+- **Path and check**: saved at `validation/<opportunity>/pilot-agreement.md`, with a writeback
+  to-do. When present, `check_validate_artifacts.py` requires its sections and a tied, complete
+  row for every success criterion. The evidence base's "Validation work completed" table has a
+  Pilot row.
+
+Running the pilot and reviewing it with the partners are not covered yet.
+
+**Migration.** None. The pilot agreement is optional; folders without one are checked as before.
+
 ## Updating to 1.20.0
 
 `aipos-rapid-validation` can now record the decision at the validation gate in the Product
