@@ -97,6 +97,9 @@ The forum at 12.07 includes Finance, Marketing, and Legal & Compliance.
 The documents stage 12 hands on, and which one owns each section, are mapped in
 [Validate phase: the artifacts and who owns each section](validate-artifacts.md).
 
+How the selected feature packages reach the graph as a baseline before the decision at 12.07 is
+in [Validate phase: publishing the baseline to the graph](validate-baseline-publish.md).
+
 ## Go-to-market during Validate
 
 Three go-to-market activities run alongside Validate: G4 (test messaging, pitch and buying

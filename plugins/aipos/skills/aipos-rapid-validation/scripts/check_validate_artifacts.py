@@ -5,7 +5,11 @@ The Validate phase hands on up to four documents, at fixed paths under
 `validation/<opportunity>/`: the evidence base, the viability brief, the
 commitment package (on GO) and the Development handoff (after a recorded GO).
 The package binds the problem, decision thread and opportunity reference the
-decision is recorded against, copied from the evidence base.
+decision is recorded against, copied from the evidence base, and the baseline the
+selection is in: repository, baseline tag, commit and whether the graph holds it.
+When the folder sits in a git checkout of that repository, the check also reports a
+selected feature package whose `acceptance.feature` has changed since the bound commit:
+the decision would be made against text the baseline does not hold.
 Each section has exactly one home. The others point to it and cite its numbered
 items (E, C, U in the evidence base; R in the brief; Q in the package) instead
 of copying them.
@@ -21,6 +25,7 @@ Exit status: 0 when nothing is found, 1 when anything is, 2 on a usage error.
 """
 
 import re
+import subprocess
 import sys
 from pathlib import Path
 
@@ -87,8 +92,9 @@ QUARTER_SUFFIX_RE = re.compile(
     r"|goals?|budgets?|close|earnings|results|board|offsite|kick-?off|release|launch)\b)",
     re.IGNORECASE,
 )
+# The graph's identifier: the feature package's folder under `features/`, then the kind and slug.
 REF_RE = re.compile(
-    r"^(?P<source>[a-z0-9][a-z0-9._-]*)/(?P<feature>[A-Za-z0-9_][A-Za-z0-9._-]*)"
+    r"^(?P<package>[A-Za-z0-9_][A-Za-z0-9._-]*)"
     r"#(?P<kind>rule|scenario):(?P<slug>[a-z0-9]+(?:-[a-z0-9]+)*)$"
 )
 SHA_RE = re.compile(r"^(?:[0-9a-f]{40}|[0-9a-f]{64})$")
@@ -97,6 +103,10 @@ DECISION_RE = re.compile(r"^##\s+Validation Decision recommendation:?(.*)$", re.
 # The graph identifiers a commitment is recorded against. The package binds all three; the
 # evidence base header is where they are first written, and the package copies them from there.
 BINDINGS = ("Problem", "Decision thread", "Opportunity ref")
+# The baseline the selection is in. The graph registers repositories in lowercase `owner/name`,
+# and a Validate baseline is tagged `baseline/<opportunity>/<n>`.
+REPOSITORY_RE = re.compile(r"^[a-z0-9_.-]+/[a-z0-9_.-]+$")
+BASELINE_TAG_RE = re.compile(r"^baseline/[a-z0-9]+(?:-[a-z0-9]+)*/[1-9][0-9]*$")
 
 
 def _strip(value):
@@ -134,6 +144,35 @@ def binding(text, name):
 
 def _unknown(value):
     return value.lower().startswith("unknown")
+
+
+def _git(root, *args):
+    """Run git in `root`; the completed process, or None when git cannot run."""
+    try:
+        return subprocess.run(["git", "-C", str(root), *args], capture_output=True, text=True)
+    except OSError:
+        return None
+
+
+def repository_root(folder):
+    """The checkout `validation/<opportunity>/` sits in, or None when it is not the top of one."""
+    root = Path(folder).resolve().parent.parent
+    result = _git(root, "rev-parse", "--show-toplevel")
+    if result is None or result.returncode != 0:
+        return None
+    return root if Path(result.stdout.strip()).resolve() == root else None
+
+
+def selected_packages(text):
+    """The feature packages the selected Rules and scenarios are in, in order of first mention."""
+    packages = []
+    for heading in ("Selected Rules", "Selected scenarios"):
+        for line in section(text, heading):
+            item = line.strip()
+            match = REF_RE.match(_strip(item[2:])) if item.startswith(("- ", "* ")) else None
+            if match and match.group("package") not in packages:
+                packages.append(match.group("package"))
+    return packages
 
 
 def decision(brief_text):
@@ -215,7 +254,8 @@ def check(folder):
                 match = REF_RE.match(ref)
                 if not match or match.group("kind") != kind:
                     found(PACKAGE, "unqualified-reference",
-                          f'"{ref}" under {heading} is not <source-key>/<feature-key>#{kind}:<slug>')
+                          f'"{ref}" under {heading} is not <package>#{kind}:<slug>, '
+                          "with <package> the folder under features/")
         not_ready = "not ready" in text.lower()
         for name in (PACKAGE, HANDOFF):
             if name not in docs:
@@ -248,6 +288,49 @@ def check(folder):
             if recorded and not _unknown(recorded) and recorded != value:
                 found(PACKAGE, "binding-mismatch",
                       f'{name} "{value}" differs from the evidence base\'s "{recorded}"; copy it exactly')
+
+    # 9. The package names the baseline its selection is in, and says whether the graph holds
+    # it. Unknown, or not confirmed, is allowed only while the package says it is not ready.
+    if PACKAGE in docs:
+        text = docs[PACKAGE]
+        not_ready = "not ready" in text.lower()
+        for name, pattern, rule in (("Repository", REPOSITORY_RE, "repository-name"),
+                                    ("Baseline tag", BASELINE_TAG_RE, "baseline-tag-name")):
+            value = binding(text, name)
+            if not value:
+                found(PACKAGE, "missing-binding", f'no "**{name}:**" line under Bindings')
+            elif _unknown(value):
+                if not not_ready:
+                    found(PACKAGE, "missing-binding",
+                          f"{name} is unknown, but the package does not say it is not ready for commitment")
+            elif not pattern.match(value):
+                expected = "lowercase owner/name" if rule == "repository-name" else "baseline/<opportunity>/<n>"
+                found(PACKAGE, rule, f'{name} "{value}" is not {expected}')
+        indexed = binding(text, "Indexed")
+        if not indexed:
+            found(PACKAGE, "missing-binding", 'no "**Indexed:**" line under Bindings')
+        elif not indexed.lower().startswith("yes") and not not_ready:
+            found(PACKAGE, "not-indexed",
+                  "the graph is not confirmed to hold the baseline, but the package does not say it is not ready for commitment")
+
+    # 10. No selected package has changed since the bound commit. Checked only when the folder
+    # is in a checkout of the repository; a stale package must say it is not ready.
+    if PACKAGE in docs:
+        text = docs[PACKAGE]
+        revision = binding(text, "Immutable source revision") or ""
+        root = repository_root(folder) if SHA_RE.match(revision) else None
+        if root is not None and "not ready" not in text.lower():
+            held = _git(root, "cat-file", "-e", f"{revision}^{{commit}}")
+            if held.returncode != 0:
+                found(PACKAGE, "revision-not-found",
+                      f"commit {revision} is not in this checkout; fetch the baseline tag, or bind the commit it names")
+            else:
+                for package in selected_packages(text):
+                    path = f"features/{package}/acceptance.feature"
+                    if _git(root, "diff", "--quiet", revision, "--", path).returncode != 0:
+                        found(PACKAGE, "stale-baseline",
+                              f"{path} has changed since {revision[:12]}; the package is not ready for "
+                              "commitment until a new baseline tag is published and bound")
 
     # 6. Every cited item is defined in the document that owns it.
     for name, text in docs.items():
