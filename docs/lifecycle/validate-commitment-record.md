@@ -176,7 +176,7 @@ end. `RV` is `plugins/aipos/skills/aipos-rapid-validation`.
 | 5.5 | **Read back and keep the id** (C3, C6). (AI-1093) | `RV/SKILL.md`, `RV/references/commitment-record.md`; the format check if it reads `commitment.json`. | The read-back is in the skill; the id goes in `commitments/<opportunity>/commitment.json`. |
 | 5.6 | **Arguments from the package** (C4, C5, C7). (AI-1094) The skill writes `commitments/<key>/contract.json` from the package; GovKit computes the digest. | `RV/references/commitment-record.md`, `RV/references/commitment-package.md`, the contract format. | Every argument has one named source; a missing one is never filled in. |
 | 5.7 | **NO-GO and REVISE** (C8). (AI-1095) | `RV/SKILL.md`, `RV/evals/evals.json`. | The two cases from issue #75 are in and met. |
-| 5.8 | **Release.** (AI-1096) Minor bump to 1.19.0 and an *Updating to 1.19.0* section in `docs/rollout.md`. | `plugin.json`, `docs/rollout.md`. | CI is green; the engine owner is told the write evals pass. |
+| 5.8 | **Release.** (AI-1096) Minor bump to 1.20.0 (1.19.0 went to another change first) and an *Updating to 1.20.0* section in `docs/rollout.md`. | `plugin.json`, `docs/rollout.md`. | CI is green; the engine owner is told the write evals pass. |
 
 ## Keeping this document current
 
