@@ -24,6 +24,7 @@ in any order, and the tests run in parallel. This skill serves:
 - **Test** — testing value with customers, testing willingness to pay and securing commitments,
   and testing technical feasibility.
 - **Pilot** — agreeing a pilot with design partners, designed like any other experiment.
+  Running it and reviewing it with the partners are not this skill's.
 - **Define the scope and commit** — synthesizing the evidence and refreshing the business case
   (the viability brief), and assembling the commitment package and the handoff to Development.
 
@@ -123,6 +124,7 @@ If the PM named an artifact, select it and proceed. Otherwise open with the menu
 > 3. **Visual prototype** — prompt or build
 > 4. **Demand test** — measure demand
 > 6. **Eval stub & brief** — define success
+> 8. **Pilot agreement** — agree the pilot with design partners
 >
 > **Is it feasible and economic?**
 > 5. **Feasibility spike** — can we build it?
@@ -144,6 +146,7 @@ If the PM describes their situation instead of picking, route them:
 | "People say they want it, I'm not sure they'd use it" | 3 then 4 — prototype, then demand test |
 | "We don't know if it's buildable / the data may not exist" | 5 — Feasibility spike |
 | "It's a GenAI feature and 'good' is fuzzy" | 6 — Eval stub & brief |
+| "We have design partners ready to try it" / "the canvas says run a pilot" | 8 — Pilot agreement |
 | "We've done the work, I need to decide" | 7 — Viability brief |
 | "We've spent the budget" / "the horizon has passed" | 7 — Viability brief, with what exists; *revise* is a real answer |
 
@@ -201,6 +204,7 @@ Read the matching reference and follow it:
 | 5 | Feasibility spike | `references/feasibility-spike.md` |
 | 6 | Eval stub & brief | `references/eval-stub-brief.md` |
 | 7 | Viability brief | `references/viability-brief.md` |
+| 8 | Pilot agreement | `references/pilot-agreement.md` |
 
 Read only the one you need. Each reference carries its own interview steps, output
 template, and quality bar.
