@@ -377,6 +377,8 @@ Do not invent thresholds. Ask for them or mark gaps.
 
 #### Agentic behavior question and the `multi_agent` flag
 
+Review [shared evaluation criteria](../../references/evaluation-v2/README.md) for both ordinary and GenAI behavior. Preserve existing names, product IDs and rule and scenario links. Check each method, exact target, data source, evidence, owner, gate and execution class separately. Record unresolved decisions with owners. Validate draft structure offline with `--allow-draft`. Propose any conversion for explicit review. Before recommending handoff, validate the reviewed file again without the flag. A batch review can identify gaps but cannot supply missing decisions.
+
 Every review asks the explicit question **"Agentic behavior: yes or no?"** — normally at the Stage 1 checkpoint (Step 2). The team's answer sets the `multi_agent` field in the feature's `eval_criteria.yaml`:
 
 | Team's answer | `eval_criteria.yaml` |

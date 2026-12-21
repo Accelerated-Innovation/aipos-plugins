@@ -111,9 +111,11 @@ If a reference is unavailable, continue from the guidance in this file and say w
 
 ## Readiness process
 
+For version 2, follow the [offline readiness check](../../references/evaluation-v2/README.md) without `--allow-draft`. Block a draft, empty list, duplicate name or ID, missing target, unsupported comparator or unverified handoff. Check the reviewed bytes, owners, links and evidence requirements. Record unresolved items in the Development Token decision. Validation alone confers no approval. Review older packages in place and require fresh approval for changed behavior.
+
 1. **Confirm package completeness.** Verify `acceptance.feature` exists; verify `nfrs.md` and `eval_criteria.yaml` exist where relevant; confirm source traceability back to the approved generator/tracker record.
 2. **Validate the behavior contract.** Check Gherkin structure, behavior clarity, observable outcomes, and rule/edge-case coverage.
-3. **Validate quality constraints.** Check NFRs for measurable thresholds, evidence, and owners. Check evaluation criteria only where AI, decision-support, or data behavior is present.
+3. **Validate quality constraints.** Check NFRs for measurable thresholds, evidence, and owners. Check deterministic and probabilistic criteria wherever evaluation is present.
 4. **Validate repo fit.** Confirm the spec aligns with architecture, existing tests, conventions, and that target areas are identifiable.
 5. **Validate the evidence path, scenario by scenario.** For every scenario, establish a *credible* path — not a completed one. Fill the verification plan in the rubric's report format: what behavior and which rule it verifies; the existing tests and step definitions that relate to it and whose step language can be reused; the proposed additions; the right verification boundary (domain/service, API, UI, evaluation, or manual evidence with a stated justification for why automation is not appropriate); the fixtures, controlled time, isolation and dependency handling it needs; and the command and evidence artifact where those are known. Where something is not yet known, write "to be established" — a confident blank is worse than an admitted gap.
 

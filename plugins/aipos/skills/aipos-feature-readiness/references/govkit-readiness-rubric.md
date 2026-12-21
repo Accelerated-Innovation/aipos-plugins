@@ -116,6 +116,7 @@ Block AI-assisted coding when any item below is present:
 - A key business rule is missing.
 - A relevant permission, privacy, security, compliance, or safety path is missing.
 - Evaluation criteria lack pass/fail thresholds.
+- A version 2 handoff is still a draft or fails the [shared evaluation check](../../../references/evaluation-v2/README.md).
 - NFRs lack measurable thresholds where thresholds are needed.
 - The feature depends on unresolved product questions.
 - The feature asks the coding agent to infer business intent.
@@ -260,7 +261,7 @@ Review checks:
 
 ### 8. Evaluation criteria readiness
 
-Evaluation criteria provide a clear pass/fail standard.
+Evaluation criteria provide a clear pass/fail standard. Review each deterministic assertion and probabilistic score separately. For version 2, verify one top-level list, stable names, product references, exact targets and units. Confirm each owner, gate, execution class, data source and evidence artifact. Check for explicit resolution of open questions. An advisory failure must remain visible in delivery reports.
 
 | Score | Guidance |
 |---:|---|

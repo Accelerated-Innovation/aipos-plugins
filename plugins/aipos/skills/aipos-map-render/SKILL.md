@@ -28,6 +28,8 @@ refinement score also does not establish that a human review has taken place.
 
 ## Workflow
 
+Display each [shared criterion](../../references/evaluation-v2/README.md) once. Keep the product ID, name, rule, exact comparator, value, unit and gate. Surface missing targets for review.
+
 Run these in order. Steps 4 and 5 are the ones people are tempted to skip, and they are the ones that make the artifact trustworthy.
 
 ### 1. Establish the corpus and the question

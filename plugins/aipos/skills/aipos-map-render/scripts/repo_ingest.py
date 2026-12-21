@@ -326,6 +326,18 @@ def parse_nfrs(text):
     return rows
 
 
+def _pass_threshold(item):
+    target = item.get("target")
+    if not isinstance(target, dict):
+        return str(item.get("pass_threshold", item.get("threshold", "")))
+    if not {"value", "comparator", "unit"} <= target.keys():
+        return ""
+    value = str(target["value"])
+    if target["comparator"] == "between":
+        value += " and " + str(target.get("value_high", "?"))
+    return f"{target['comparator']} {value} {target['unit']}"
+
+
 def parse_evals(text):
     """Read eval criteria from YAML if available, otherwise fall back to a shallow
     parse so a missing PyYAML does not silently drop the whole evidence contract."""
@@ -336,10 +348,17 @@ def parse_evals(text):
         # A present key is the answer, even when it is an empty list: a package with no
         # criteria yet writes `evaluation_criteria: []`, and falling through to the whole
         # document would turn its other top-level keys into criteria.
-        if isinstance(data, dict) and "evaluation_criteria" in data:
+        if isinstance(data, dict) and data.get("version") == 2:
+            items = data.get("criteria", [])
+        elif isinstance(data, dict) and "evaluation_criteria" in data:
             items = data["evaluation_criteria"]
         elif isinstance(data, dict) and "evals" in data:
             items = data["evals"]
+        elif isinstance(data, dict) and ("criteria" in data or "llm_evaluation" in data):
+            llm = data.get("llm_evaluation") or {}
+            nested = llm.get("criteria") if isinstance(llm, dict) else None
+            top = data.get("criteria")
+            items = (nested if isinstance(nested, list) else []) + (top if isinstance(top, list) else [])
         else:
             items = data
         if isinstance(items, dict):
@@ -350,11 +369,12 @@ def parse_evals(text):
             if not isinstance(it, dict):
                 continue
             out.append({
-                "id": str(it.get("id", "")),
-                "type": str(it.get("type", "")),
+                "id": str(it.get("id", it.get("name", ""))),
+                "type": str(it.get("type", it.get("kind", ""))),
+                **{k: it[k] for k in ("name", "kind", "scenario_link", "target") if k in it},
                 "rule_link": str(it.get("rule_link", it.get("rule", ""))),
                 "method": str(it.get("method", "")),
-                "pass_threshold": str(it.get("pass_threshold", it.get("threshold", ""))),
+                "pass_threshold": _pass_threshold(it),
                 "gate": str(it.get("gate", "")),
             })
         return out
@@ -363,12 +383,13 @@ def parse_evals(text):
         out, cur = [], None
         # With an `evaluation_criteria:` key, read only its block; an inline empty list
         # means no criteria. Without the key, read the whole file as before.
-        scoped = re.search(r"^evaluation_criteria:", text, re.MULTILINE) is not None
+        collection = "criteria" if re.search(r"^criteria:", text, re.MULTILINE) else "evaluation_criteria"
+        scoped = re.search(r"^" + collection + ":", text, re.MULTILINE) is not None
         inside = not scoped
         for raw in text.splitlines():
             if scoped and raw and not raw[0].isspace() and not raw.lstrip().startswith("#"):
                 key, _, rest = raw.partition(":")
-                inside = key.strip() == "evaluation_criteria"
+                inside = key.strip() == collection
                 if inside and re.sub(r"&\S+", "", rest).strip() in ("[]", "~", "null"):
                     inside = False
                 continue
@@ -384,10 +405,13 @@ def parse_evals(text):
             if cur is not None and ":" in s:
                 k, v = s.split(":", 1)
                 k = k.strip().lower()
-                if k in cur:
+                if k in cur or k in {"name", "kind", "scenario_link"}:
                     cur[k] = v.strip().strip("'\"")
         if cur:
             out.append(cur)
+        for item in out:
+            item["id"] = item["id"] or item.get("name", "")
+            item["type"] = item["type"] or item.get("kind", "")
         return out
 
 
