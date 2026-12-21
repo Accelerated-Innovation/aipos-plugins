@@ -1,4 +1,4 @@
-"""The Validate documents keep one home per section, and the format check enforces it (AI-961, AI-962, AI-984, AI-1085).
+"""The Validate documents keep one home per section, and the format check enforces it (AI-961, AI-962, AI-984, AI-1085, AI-987).
 
 An opportunity's Validate documents live at fixed paths under `validation/<opportunity>/`:
 the evidence base, the viability brief, the commitment package (on GO) and the Development
@@ -399,6 +399,68 @@ def test_a_folder_outside_a_checkout_is_not_checked_for_staleness(checker, tmp_p
     folder = tmp_path / "validation" / "setup-blueprint"
     shutil.copytree(FIXTURES / "go", folder)
     _ready(folder)
+    assert checker.check(folder) == []
+
+
+# Rule 11 — a pilot agreement, when present, has its sections and ties every success criterion
+# to a decision rule (AI-987). It is optional: the passing sets above have none.
+
+CRITERION = ("| S1 | U1, C1 | Working days from start to a first complete configuration | 5 or fewer [A] "
+             "| more than 15 [A] | Carry into the viability brief as evidence for GO | Repeat with one more partner "
+             "| Stop: the blueprint does not change the time |")
+
+
+def _with_pilot(tmp_path, name="revise"):
+    folder = _copy(tmp_path, name)
+    shutil.copy(FIXTURES / "pilot-agreement.md", folder / "pilot-agreement.md")
+    return folder
+
+
+@pytest.mark.parametrize("name", ["go", "revise"])
+def test_a_pilot_agreement_beside_a_set_passes(checker, tmp_path, name):
+    assert checker.check(_with_pilot(tmp_path, name)) == []
+
+
+def test_a_pilot_agreement_without_criteria_fails(checker, tmp_path):
+    folder = _with_pilot(tmp_path)
+    _edit(folder, "pilot-agreement.md", CRITERION + "\n", "")
+    assert _rules(checker, folder) == ["no-success-criteria"]
+
+
+def test_a_criterion_that_settles_nothing_fails(checker, tmp_path):
+    folder = _with_pilot(tmp_path)
+    _edit(folder, "pilot-agreement.md", "| S1 | U1, C1 |", "| S1 | |")
+    assert _rules(checker, folder) == ["criterion-not-tied"]
+
+
+def test_a_criterion_without_an_action_at_weak_fails(checker, tmp_path):
+    folder = _with_pilot(tmp_path)
+    _edit(folder, "pilot-agreement.md", "| Stop: the blueprint does not change the time |", "| |")
+    assert _rules(checker, folder) == ["criterion-without-rule"]
+
+
+def test_a_criterion_without_a_threshold_fails(checker, tmp_path):
+    folder = _with_pilot(tmp_path)
+    _edit(folder, "pilot-agreement.md", "| 5 or fewer [A] |", "| |")
+    assert _rules(checker, folder) == ["criterion-without-rule"]
+
+
+def test_a_pilot_agreement_missing_a_section_fails(checker, tmp_path):
+    folder = _with_pilot(tmp_path)
+    _edit(folder, "pilot-agreement.md", "## Exit terms — for Legal & Compliance", "Exit terms:")
+    assert _rules(checker, folder) == ["missing-heading"]
+
+
+def test_a_pilot_agreement_citing_an_undefined_item_fails(checker, tmp_path):
+    folder = _with_pilot(tmp_path)
+    _edit(folder, "pilot-agreement.md", "| S1 | U1, C1 |", "| S1 | U9 |")
+    assert _rules(checker, folder) == ["undefined-item"]
+
+
+def test_another_document_may_use_a_pilot_section_name(checker, tmp_path):
+    folder = _with_pilot(tmp_path)
+    path = folder / "viability-brief.md"
+    path.write_text(path.read_text(encoding="utf-8") + "\n## Open terms\nNone.\n", encoding="utf-8")
     assert checker.check(folder) == []
 
 

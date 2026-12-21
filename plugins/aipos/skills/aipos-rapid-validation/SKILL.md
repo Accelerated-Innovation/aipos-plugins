@@ -231,14 +231,14 @@ End every artifact the same way:
    that step to the PM by filename. Before the first write to a repository, ask which one:
    `references/baseline-publish.md` says how to choose (the repository that will build the
    product, when it has GovKit, is the default) and never chooses for the person. In that
-   repository the evidence base, viability brief, commitment package and Development handoff
-   go at the fixed paths under `validation/<opportunity>/` that `record-writeback.md` names; use
+   repository the evidence base, viability brief, commitment package, Development handoff and any
+   pilot agreement go at the fixed paths under `validation/<opportunity>/` that `record-writeback.md` names; use
    exactly those names. After writing there, run
    `scripts/check_validate_artifacts.py validation/<opportunity>/` and report what it finds. It checks structure only: each document at its path with its sections, no
    section copied into another document, selected behavior in the graph's identifier form, a full
    SHA, the package's problem, decision-thread and opportunity identifiers matching the evidence
    base, the repository, baseline tag and indexed lines, and every cited item defined where it
-   belongs. In a checkout of the repository it also reports a selected feature package whose
+   belongs, and a pilot agreement's success criteria each tied to a decision rule. In a checkout of the repository it also reports a selected feature package whose
    `acceptance.feature` has changed since the bound commit (`stale-baseline`). Fix a finding in the document that owns the section; do not
    silence it by deleting the citation.
 

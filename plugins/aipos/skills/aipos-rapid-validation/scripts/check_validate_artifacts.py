@@ -4,6 +4,9 @@
 The Validate phase hands on up to four documents, at fixed paths under
 `validation/<opportunity>/`: the evidence base, the viability brief, the
 commitment package (on GO) and the Development handoff (after a recorded GO).
+A pilot agreement may sit beside them; when it does, it is checked too: its
+sections, and every success criterion naming what it settles, both thresholds
+and an action for each.
 The package binds the problem, decision thread and opportunity reference the
 decision is recorded against, copied from the evidence base, and the baseline the
 selection is in: repository, baseline tag, commit and whether the graph holds it.
@@ -33,6 +36,7 @@ EVIDENCE = "evidence-base.md"
 BRIEF = "viability-brief.md"
 PACKAGE = "commitment-package.md"
 HANDOFF = "development-handoff.md"
+PILOT = "pilot-agreement.md"
 
 # The second-level headings each document must have, in the words its template uses.
 # A heading matches when it starts with these words.
@@ -73,7 +77,26 @@ REQUIRED = {
         "Carried open questions",
         "Owners",
     ),
+    PILOT: (
+        "Evidence base",
+        "Hypothesis",
+        "Partners and why them",
+        "Scope",
+        "Success criteria and decision rule",
+        "Duration",
+        "Data terms",
+        "Exit terms",
+        "Open terms",
+        "What this can't prove",
+    ),
 }
+
+# Documents that may be absent at any stage and own no heading: another document may use their
+# section names (a brief's own "Hypothesis") without pointing to them.
+OPTIONAL = (PILOT,)
+# The columns of a success criterion that must be filled: what it settles, the strong and weak
+# thresholds, and the action at each.
+CRITERION_COLUMNS = ("Settles", "Strong", "Weak", "At strong", "At weak")
 
 # Which document defines each kind of numbered item.
 ITEM_OWNER = {"E": EVIDENCE, "C": EVIDENCE, "U": EVIDENCE, "R": BRIEF, "Q": PACKAGE}
@@ -140,6 +163,10 @@ def binding(text, name):
     """The value on the `**<name>:**` line, or None when there is no such line."""
     match = re.search(rf"^\*\*{re.escape(name)}:\*\*[ \t]*(.*)$", text, re.MULTILINE)
     return _strip(match.group(1)) if match else None
+
+
+def _cell(value):
+    return value.strip()
 
 
 def _unknown(value):
@@ -238,6 +265,8 @@ def check(folder):
                 found(name, "missing-heading", f'no "## {wanted}" section')
         for heading in present:
             for owner, owned in REQUIRED.items():
+                if owner in OPTIONAL:
+                    continue
                 if owner != name and any(_starts(heading, o) for o in owned) \
                         and not any(_starts(heading, w) for w in REQUIRED[name]):
                     found(name, "foreign-heading", f'"## {heading}" belongs to {owner}; point to it instead')
@@ -331,6 +360,23 @@ def check(folder):
                         found(PACKAGE, "stale-baseline",
                               f"{path} has changed since {revision[:12]}; the package is not ready for "
                               "commitment until a new baseline tag is published and bound")
+
+    # 11. A pilot agreement's success criteria are tied to a decision rule: each row names what it
+    # settles, both thresholds and the action at each.
+    if PILOT in docs:
+        rows = [line.strip() for line in section(docs[PILOT], "Success criteria and decision rule")
+                if line.strip().startswith("|")]
+        header = [_cell(c) for c in rows[0].strip("|").split("|")] if rows else []
+        criteria = [r for r in rows[1:] if not re.fullmatch(r"[|\s:-]+", r)]
+        if not criteria:
+            found(PILOT, "no-success-criteria", "the success criteria table has no criterion")
+        for row in criteria:
+            cells = dict(zip(header, (_cell(c) for c in row.strip("|").split("|"))))
+            label = cells.get("#") or row[:30]
+            for column in CRITERION_COLUMNS:
+                if not cells.get(column):
+                    rule = "criterion-not-tied" if column == "Settles" else "criterion-without-rule"
+                    found(PILOT, rule, f'success criterion {label} has no "{column}"')
 
     # 6. Every cited item is defined in the document that owns it.
     for name, text in docs.items():
