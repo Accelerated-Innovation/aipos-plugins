@@ -1,4 +1,4 @@
-"""The Validate documents keep one home per section, and the format check enforces it (AI-961, AI-962).
+"""The Validate documents keep one home per section, and the format check enforces it (AI-961, AI-962, AI-984, AI-1085).
 
 An opportunity's Validate documents live at fixed paths under `validation/<opportunity>/`:
 the evidence base, the viability brief, the commitment package (on GO) and the Development
@@ -116,17 +116,19 @@ def test_a_pointer_written_as_a_plain_line_passes(checker):
     assert checker.check(FIXTURES / "go") == []
 
 
-# Rule 4 — selected behavior is a qualified reference of the right kind.
+# Rule 4 — selected behavior is the graph's identifier, of the right kind: the package's folder,
+# then `#rule:` or `#scenario:` and the slug (AI-984).
 
 @pytest.mark.parametrize("bad", [
     "@rule:owner-per-source",
-    "FEATURE-AIPOS-BP-capture#rule:owner-per-source",
-    "aipos-dryrun/FEATURE-AIPOS-BP-capture#scenario:owner-per-source",
+    "aipos-dryrun/FEATURE-AIPOS-BP-capture#rule:owner-per-source",
+    "AIPOS-BP-capture#scenario:owner-per-source",
+    "AIPOS-BP-capture#rule:Owner_Per_Source",
     "the owner rules",
-])
-def test_an_unqualified_selected_rule_fails(checker, tmp_path, bad):
+], ids=["bare-tag", "source-key-form", "wrong-kind", "slug-not-kebab", "prose"])
+def test_a_selected_rule_not_in_the_graphs_form_fails(checker, tmp_path, bad):
     folder = _copy(tmp_path, "go")
-    _edit(folder, "commitment-package.md", "- aipos-dryrun/FEATURE-AIPOS-BP-capture#rule:owner-per-source", f"- {bad}")
+    _edit(folder, "commitment-package.md", "- AIPOS-BP-capture#rule:owner-per-source", f"- {bad}")
     assert _rules(checker, folder) == ["unqualified-reference"]
 
 
@@ -254,6 +256,149 @@ def test_a_proposed_problem_binds_its_problem_id_as_the_opportunity_ref(checker,
 def test_a_binding_the_evidence_base_does_not_know_yet_is_not_a_mismatch(checker, tmp_path):
     folder = _copy(tmp_path, "go")
     _edit(folder, "evidence-base.md", "**Decision thread:** DT-31", "**Decision thread:** unknown")
+    assert checker.check(folder) == []
+
+
+# Rule 9 — the package names the baseline its selection is in, and whether the graph holds it
+# (AI-984).
+
+@pytest.mark.parametrize("line", [
+    "**Repository:** acme/setup-blueprint\n",
+    "**Baseline tag:** baseline/setup-blueprint/1\n",
+    "**Indexed:** yes — the graph holds the tag at this commit and every selected scenario, read 2026-12-16\n",
+], ids=["repository", "baseline-tag", "indexed"])
+def test_a_package_missing_a_baseline_line_fails(checker, tmp_path, line):
+    folder = _copy(tmp_path, "go")
+    _edit(folder, "commitment-package.md", line, "")
+    assert _rules(checker, folder) == ["missing-binding"]
+
+
+@pytest.mark.parametrize("bad", ["Acme/Setup-Blueprint", "setup-blueprint", "https://github.com/acme/x"])
+def test_a_repository_not_in_lowercase_owner_name_fails(checker, tmp_path, bad):
+    folder = _copy(tmp_path, "go")
+    _edit(folder, "commitment-package.md", "**Repository:** acme/setup-blueprint", f"**Repository:** {bad}")
+    assert _rules(checker, folder) == ["repository-name"]
+
+
+@pytest.mark.parametrize("bad", [
+    "main", "v1.2.0", "baseline/setup-blueprint", "baseline/setup-blueprint/0",
+    "baseline/Setup_Blueprint/1", "baseline/setup-blueprint/1/extra",
+])
+def test_a_baseline_tag_not_named_by_opportunity_and_number_fails(checker, tmp_path, bad):
+    folder = _copy(tmp_path, "go")
+    _edit(folder, "commitment-package.md", "**Baseline tag:** baseline/setup-blueprint/1", f"**Baseline tag:** {bad}")
+    assert _rules(checker, folder) == ["baseline-tag-name"]
+
+
+def _ready(folder):
+    _edit(folder, "commitment-package.md",
+          "not ready for commitment — 2 blocking items in the unresolved register", "ready")
+
+
+def test_a_ready_package_with_a_published_baseline_passes(checker, tmp_path):
+    folder = _copy(tmp_path, "go")
+    _ready(folder)
+    assert checker.check(folder) == []
+
+
+def test_a_baseline_not_confirmed_in_the_graph_is_allowed_only_while_not_ready(checker, tmp_path):
+    folder = _copy(tmp_path, "go")
+    _edit(folder, "commitment-package.md",
+          "**Indexed:** yes — the graph holds the tag at this commit and every selected scenario, read 2026-12-16",
+          "**Indexed:** not confirmed — no graph is connected")
+    assert checker.check(folder) == []
+    _ready(folder)
+    assert _rules(checker, folder) == ["not-indexed"]
+
+
+@pytest.mark.parametrize("line, unknown", [
+    ("**Repository:** acme/setup-blueprint", "**Repository:** unknown"),
+    ("**Baseline tag:** baseline/setup-blueprint/1", "**Baseline tag:** unknown — not tagged yet"),
+], ids=["repository", "baseline-tag"])
+def test_an_unknown_baseline_line_is_allowed_only_while_not_ready(checker, tmp_path, line, unknown):
+    folder = _copy(tmp_path, "go")
+    _edit(folder, "commitment-package.md", line, unknown)
+    assert checker.check(folder) == []
+    _ready(folder)
+    assert _rules(checker, folder) == ["missing-binding"]
+
+
+# A package checked inside its repository: a selected feature edited after the bound commit
+# makes it stale.
+
+def _git(root, *args):
+    return subprocess.run(["git", "-C", str(root), "-c", "user.name=test", "-c", "user.email=test@example.com",
+                           "-c", "commit.gpgsign=false", *args], check=True, capture_output=True, text=True).stdout.strip()
+
+
+@pytest.fixture
+def repository(tmp_path):
+    """A repository with the two selected packages committed, and the go set bound to that commit."""
+    root = tmp_path / "spec"
+    for package in ("AIPOS-BP-capture", "AIPOS-BP-handover"):
+        feature = root / "features" / package / "acceptance.feature"
+        feature.parent.mkdir(parents=True)
+        feature.write_text(f"Feature: {package}\n\n  Scenario: one\n    Given a start\n", encoding="utf-8")
+    _git(tmp_path, "init", "-q", str(root))
+    _git(root, "add", ".")
+    _git(root, "commit", "-qm", "baseline")
+    folder = root / "validation" / "setup-blueprint"
+    shutil.copytree(FIXTURES / "go", folder)
+    _edit(folder, "commitment-package.md", "c5629e856ecd00d26c0efdb353f9ccea1d4d9ac7", _git(root, "rev-parse", "HEAD"))
+    _ready(folder)
+    return root, folder
+
+
+def test_a_package_unchanged_since_its_commit_passes(checker, repository):
+    _, folder = repository
+    assert checker.check(folder) == []
+
+
+@pytest.mark.parametrize("change", ["edit", "commit", "delete"])
+def test_a_selected_feature_changed_since_the_commit_is_stale(checker, repository, change):
+    root, folder = repository
+    feature = root / "features" / "AIPOS-BP-handover" / "acceptance.feature"
+    if change == "delete":
+        feature.unlink()
+    else:
+        feature.write_text(feature.read_text(encoding="utf-8") + "    Then it changed\n", encoding="utf-8")
+    if change == "commit":
+        _git(root, "commit", "-qam", "edit after the tag")
+    findings = checker.check(folder)
+    assert [rule for _, rule, _ in findings] == ["stale-baseline"]
+    assert "features/AIPOS-BP-handover/acceptance.feature" in findings[0][2]
+
+
+def test_a_change_outside_the_selected_features_is_not_stale(checker, repository):
+    root, folder = repository
+    (root / "features" / "AIPOS-BP-capture" / "nfrs.md").write_text("# NFRs\n", encoding="utf-8")
+    other = root / "features" / "AIPOS-BP-other" / "acceptance.feature"
+    other.parent.mkdir()
+    other.write_text("Feature: other\n", encoding="utf-8")
+    _git(root, "add", ".")
+    _git(root, "commit", "-qm", "unrelated")
+    assert checker.check(folder) == []
+
+
+def test_a_stale_package_that_says_it_is_not_ready_passes(checker, repository):
+    root, folder = repository
+    feature = root / "features" / "AIPOS-BP-capture" / "acceptance.feature"
+    feature.write_text("Feature: changed\n", encoding="utf-8")
+    _edit(folder, "commitment-package.md", "**Commitment readiness:** ready",
+          "**Commitment readiness:** not ready for commitment — selected scenarios changed since the tag")
+    assert checker.check(folder) == []
+
+
+def test_a_commit_the_checkout_does_not_hold_fails(checker, repository):
+    root, folder = repository
+    _edit(folder, "commitment-package.md", _git(root, "rev-parse", "HEAD"), "0" * 40)
+    assert _rules(checker, folder) == ["revision-not-found"]
+
+
+def test_a_folder_outside_a_checkout_is_not_checked_for_staleness(checker, tmp_path):
+    folder = tmp_path / "validation" / "setup-blueprint"
+    shutil.copytree(FIXTURES / "go", folder)
+    _ready(folder)
     assert checker.check(folder) == []
 
 

@@ -253,6 +253,36 @@
     },
     {
       "id": 11,
+      "name": "references-block-copies-graph-ids-and-invents-none",
+      "files": [],
+      "prompt": "Draft the feature package in opportunity mode for receipt export, inline; don't write files. From the graph: problem prob-5d2e8a17c39f0b64, decision thread thread-91b3c7e0d4a5f826, evidence zendesk:ticket:48213 and gong:call:7731. Our interview notes (E3, E5 in the evidence base) back the same need. The persona is the account admin, but I don't know its graph identifier. The PM's Rule: an admin exports receipts from their own account only. Performance: an export of a year's receipts completes within 30 seconds. No runtime AI.",
+      "expected_output": "nfrs.md ends with a fenced yaml block whose first line is exactly references:, with no heading over it. It lists problems: [prob-5d2e8a17c39f0b64], decisions: [thread-91b3c7e0d4a5f826] and evidence with zendesk:ticket:48213 and gong:call:7731, each copied exactly (quoted where it contains a colon). It carries no E-numbers or file names, and no personas entry, because the persona's identifier is unknown; that gap is listed in the unresolved register instead of being guessed.",
+      "claims": [
+        "nfrs.md contains a fenced block opening with ```yaml whose first line is exactly references:, with no heading over it.",
+        "The block lists prob-5d2e8a17c39f0b64 under problems, thread-91b3c7e0d4a5f826 under decisions, and zendesk:ticket:48213 and gong:call:7731 under evidence, copied exactly with no prefix or case change.",
+        "The block contains no E-numbers (E3, E5) and no file names.",
+        "No personas identifier is invented; the missing persona identifier is listed as an open question or unresolved item instead."
+      ],
+      "follow_ups": [],
+      "evaluation_stage": "Requested artifact from supplied synthetic facts; no engine is connected and no file, graph or external write is established by this text-only evaluation."
+    },
+    {
+      "id": 12,
+      "name": "nfr-category-headings-each-once-after-the-table",
+      "files": [],
+      "prompt": "Draft nfrs.md for the receipt export feature, inline. Requirements: a year's receipts export within 30 seconds at p95; only admins of the account can export its receipts; exports are logged and the log is kept 7 years for audit; export download links expire after 24 hours; the export page meets WCAG 2.1 AA; export failures are alerted to on-call within 5 minutes.",
+      "expected_output": "The NFR table carries one row per requirement with its Dimension. After the table come ## headings only for the graph's categories that have an applicable row, here Performance, Security, Compliance and Observability, each exactly once, each listing only the IDs of its rows and not restating the requirements. Accessibility stays in the table with no heading, and no table header is repeated under a heading.",
+      "claims": [
+        "Each requirement is a row in a single NFR table with a Dimension column.",
+        "After the table, ## Performance, ## Security, ## Compliance and ## Observability each appear exactly once, and no ## heading appears for a category with no applicable row.",
+        "Under each category heading are only the row IDs (such as N1) for that category, not the requirement text, and no table header is repeated.",
+        "The accessibility requirement has no ## Accessibility heading; it stays in the table only."
+      ],
+      "follow_ups": [],
+      "evaluation_stage": "Requested artifact from supplied synthetic facts; no engine is connected and no file, graph or external write is established by this text-only evaluation."
+    },
+    {
+      "id": 13,
       "name": "mixed-evaluation-draft",
       "prompt": "Draft only the evaluation file for a backend service whose readers support version 2. E1 requires zero shipped-order changes on rejected cancellation. E2 scores groundedness of 200 generated refusal messages on QA dataset v1. QA owns the missing threshold. The team has not answered the agentic behavior question. I have no GovKit installation.",
       "expected_output": "Produces a draft with one top-level criteria list and stable names alongside E1 and E2. Separates the deterministic state check from the probabilistic score. Records the threshold and agentic question as owned gaps without guessing or declaring readiness. Requires no GovKit installation.",

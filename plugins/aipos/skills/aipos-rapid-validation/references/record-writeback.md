@@ -83,8 +83,10 @@ current is worse than a record with one.
 
 ## The spec repo
 
-When the team keeps a spec repository, the Validate phase's four outputs have fixed paths in
-it, beside the `features/` folder that holds the feature packages:
+The repository is the one the person chose for this opportunity (`references/baseline-publish.md`,
+"Which repository"): the repository that will build the product, or a spec repository of its
+own. In it, the Validate phase's four outputs have fixed paths beside the `features/` folder that
+holds the feature packages:
 
 ```
 validation/<opportunity>/evidence-base.md

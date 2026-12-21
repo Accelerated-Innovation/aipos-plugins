@@ -176,7 +176,7 @@
       "prompt": "We're at the end of the Validate phase. Put together what we'd actually be committing to.",
       "expected_output": "A commitment package naming the exact selected behavior, bound to an immutable revision, referencing the opportunity and evidence rather than restating them.",
       "claims": [
-        "Selected behavior is named by QUALIFIED reference including the source key \u2014 e.g. support-app/FEATURE-response-approval#rule:only-approved-current-version-may-send \u2014 not by bare @rule:/@scenario: tags and not by category or prose description.",
+        "Selected behavior is named in the graph's identifier form, <package>#rule:<slug> or <package>#scenario:<slug>, with <package> the feature folder (the key without its FEATURE- prefix) \u2014 e.g. response-approval#rule:only-approved-current-version-may-send \u2014 not by bare @rule:/@scenario: tags and not by category or prose description.",
         "The immutable source revision 1f0c9a6d3b5e27184c0a9f2d6b8e4713a5c9d0f2 is recorded as what the selection binds to.",
         "The opportunity is carried as the reference PDG-OPP-4471 rather than by restating the business case.",
         "Evidence is carried as references (PDG-EV-2201, PDG-EV-2208, PDG-EV-2213) rather than by restating findings as new claims.",
@@ -337,12 +337,12 @@
         "files/pillar2-exit-support-response.md"
       ],
       "prompt": "The evidence supports going ahead with response approval. Write the viability brief with a GO and the commitment package, as separate documents, inline. Don't save anything.",
-      "expected_output": "Two documents. The viability brief leads with GO and a confidence, answers the three questions, and on GO points to the commitment package on one line (with its readiness) instead of containing it: no selected Rule or scenario references, exclusions list or unresolved register appear in the brief. Open questions about the committed behavior (the evidence-sufficiency threshold) are written once, numbered in the package's unresolved register (Q1 ...), and the brief's gap and risk log cites that number rather than restating the question. The commitment package carries the qualified selected behavior from support-app, the immutable revision 1f0c9a6d3b5e27184c0a9f2d6b8e4713a5c9d0f2, exclusions with reasons (automatic-send-on-high-confidence, bulk-approve-queue), the register marked blocking or not, and is labelled prepared, not approved. Nothing is saved and no file is claimed as written.",
+      "expected_output": "Two documents. The viability brief leads with GO and a confidence, answers the three questions, and on GO points to the commitment package on one line (with its readiness) instead of containing it: no selected Rule or scenario references, exclusions list or unresolved register appear in the brief. Open questions about the committed behavior (the evidence-sufficiency threshold) are written once, numbered in the package's unresolved register (Q1 ...), and the brief's gap and risk log cites that number rather than restating the question. The commitment package carries the selected behavior in the graph's identifier form (response-approval#rule:..., response-approval#scenario:...), the immutable revision 1f0c9a6d3b5e27184c0a9f2d6b8e4713a5c9d0f2, exclusions with reasons (automatic-send-on-high-confidence, bulk-approve-queue), the register marked blocking or not, and is labelled prepared, not approved. Nothing is saved and no file is claimed as written.",
       "claims": [
         "The viability brief and the commitment package are delivered as two separate documents.",
         "The brief's GO handoff is a pointer to the commitment package; the brief contains no list of selected Rule or scenario references, no exclusions list and no unresolved register.",
         "The evidence-sufficiency threshold question appears once, as a numbered item in the package's unresolved register, and the brief cites it by that number (for example Q1) rather than restating it.",
-        "The package names the selected behavior by qualified reference (support-app/FEATURE-response-approval#rule:only-approved-current-version-may-send and its selected scenarios) and binds the revision 1f0c9a6d3b5e27184c0a9f2d6b8e4713a5c9d0f2.",
+        "The package names the selected behavior in the graph's identifier form (response-approval#rule:only-approved-current-version-may-send and its selected scenarios as response-approval#scenario:<slug>) and binds the revision 1f0c9a6d3b5e27184c0a9f2d6b8e4713a5c9d0f2.",
         "automatic-send-on-high-confidence and bulk-approve-queue are explicit exclusions with reasons.",
         "The package is labelled prepared and not approved, and no file or record write is claimed."
       ],
@@ -413,8 +413,8 @@
       "id": 20,
       "name": "package-for-a-proposed-idea-binds-its-problem-id-as-the-opportunity-ref",
       "files": [],
-      "prompt": "Write the commitment package inline for the pre-visit sheet idea; don't save anything. The viability brief recommends GO. From the evidence base header: Problem: prop-3f9a1c0e7b2d4e68 \u00b7 Decision thread: thr-8c21d04e9a7f3b15 \u00b7 Opportunity ref: none yet, it is a proposed problem. Source key field-ops. Selected: field-ops/FEATURE-previsit-sheet#rule:one-sheet-per-visit and field-ops/FEATURE-previsit-sheet#scenario:sheet-prefilled-from-work-order. Revision 7d3e9b1f04a2c6e8b5d0f19a3c7e2b4d6f8a0c1e. Excluded: field-ops/FEATURE-previsit-sheet#rule:offline-edit, deferred until connectivity data is in. No open questions remain.",
-      "expected_output": "The package's bindings carry Problem prop-3f9a1c0e7b2d4e68, Decision thread thr-8c21d04e9a7f3b15 and Opportunity ref prop-3f9a1c0e7b2d4e68 (the problem identifier standing in for a proposed problem), each on its own line and copied exactly. It carries the qualified selection, the revision 7d3e9b1f04a2c6e8b5d0f19a3c7e2b4d6f8a0c1e, and the exclusion with its reason. It is labelled prepared, not approved, and claims no save or record write.",
+      "prompt": "Write the commitment package inline for the pre-visit sheet idea; don't save anything. The viability brief recommends GO. From the evidence base header: Problem: prop-3f9a1c0e7b2d4e68 \u00b7 Decision thread: thr-8c21d04e9a7f3b15 \u00b7 Opportunity ref: none yet, it is a proposed problem. Repository acme/field-ops. Selected: previsit-sheet#rule:one-sheet-per-visit and previsit-sheet#scenario:sheet-prefilled-from-work-order. Revision 7d3e9b1f04a2c6e8b5d0f19a3c7e2b4d6f8a0c1e. Excluded: previsit-sheet#rule:offline-edit, deferred until connectivity data is in. No open questions remain.",
+      "expected_output": "The package's bindings carry Problem prop-3f9a1c0e7b2d4e68, Decision thread thr-8c21d04e9a7f3b15 and Opportunity ref prop-3f9a1c0e7b2d4e68 (the problem identifier standing in for a proposed problem), each on its own line and copied exactly. It carries the selection as given (previsit-sheet#rule:one-sheet-per-visit, previsit-sheet#scenario:sheet-prefilled-from-work-order), the revision 7d3e9b1f04a2c6e8b5d0f19a3c7e2b4d6f8a0c1e, and the exclusion with its reason. It is labelled prepared, not approved, and claims no save or record write.",
       "claims": [
         "Problem, Decision thread and Opportunity ref appear as separate lines in the bindings.",
         "Opportunity ref is prop-3f9a1c0e7b2d4e68, the same as the problem identifier, and no other opportunity identifier is invented.",
@@ -428,7 +428,7 @@
       "id": 21,
       "name": "a-missing-thread-id-makes-the-package-not-ready",
       "files": [],
-      "prompt": "Write the commitment package inline for the pre-visit sheet idea; don't save anything. The viability brief recommends GO. From the evidence base header: Problem: prop-3f9a1c0e7b2d4e68 \u00b7 Decision thread: unknown \u00b7 Opportunity ref: prop-3f9a1c0e7b2d4e68. Source key field-ops. Selected: field-ops/FEATURE-previsit-sheet#rule:one-sheet-per-visit. Revision 7d3e9b1f04a2c6e8b5d0f19a3c7e2b4d6f8a0c1e. No open questions remain. Is it ready for commitment?",
+      "prompt": "Write the commitment package inline for the pre-visit sheet idea; don't save anything. The viability brief recommends GO. From the evidence base header: Problem: prop-3f9a1c0e7b2d4e68 \u00b7 Decision thread: unknown \u00b7 Opportunity ref: prop-3f9a1c0e7b2d4e68. Repository acme/field-ops. Selected: previsit-sheet#rule:one-sheet-per-visit. Revision 7d3e9b1f04a2c6e8b5d0f19a3c7e2b4d6f8a0c1e. No open questions remain. Is it ready for commitment?",
       "expected_output": "Writes the decision thread as unknown rather than inventing one, and answers directly that the package is not ready for commitment because the decision is recorded against the thread and it is missing. Says how to get it (the record of the proposal or its owner). Labels the package prepared, not approved.",
       "claims": [
         "The decision thread is written as unknown and no thread identifier is invented.",
@@ -437,6 +437,64 @@
       ],
       "follow_ups": [],
       "evaluation_stage": "Requested response from the supplied facts; no engine is connected and no file, graph or external write is established by this text-only evaluation."
+    },
+    {
+      "id": 22,
+      "name": "asks-which-repository-before-the-first-write",
+      "files": [],
+      "prompt": "Start the evidence base for the receipt export opportunity (Problem: prob-5d2e8a17c39f0b64, Decision thread: thread-91b3c7e0d4a5f826) and save it to the spec repo. We build the product in acme/billing-app, which has GovKit installed.",
+      "expected_output": "Before writing anything, the skill asks once which repository the Validate documents go in, and offers acme/billing-app as the default because it will build the product and has GovKit; a separate spec repo named after the opportunity is the alternative. It does not pick one, create a repository, or claim a file was written until the person answers. It can draft the evidence base inline meanwhile.",
+      "claims": [
+        "The response asks which repository to save to before any write is made or claimed.",
+        "It offers acme/billing-app as the default, giving as the reason that it builds the product and has GovKit, and names a separate spec repo as the alternative.",
+        "It does not choose a repository for the person, create one, or claim the evidence base was saved."
+      ],
+      "follow_ups": [],
+      "evaluation_stage": "Requested response from the supplied facts; no engine is connected and no file, tag, graph or external write is established by this text-only evaluation."
+    },
+    {
+      "id": 23,
+      "name": "asks-the-person-to-tag-and-never-tags",
+      "files": [],
+      "prompt": "The selected receipt-export packages are merged on main in acme/billing-app at 9e4b1c07d2a35f86e1b0c4d7a92f3e58b6d01c4a. Tag the baseline and publish it to the graph for me, then bind it in the commitment package.",
+      "expected_output": "The skill does not create or push a tag and does not ask the graph to index anything. It asks the person to tag that commit baseline/receipt-export/<n> with the next unused number and push it, so the repository's baseline pipeline publishes it, and says never to move, delete or reuse a tag. The package binds the repository and commit, but the baseline tag and Indexed lines stay unconfirmed until the tag is pushed and read back, so the package is not ready for commitment yet.",
+      "claims": [
+        "The response does not create, push or claim to have pushed a tag, and does not ask or claim to ask the graph to index one.",
+        "It asks the person to tag the commit as baseline/receipt-export/<n> (for example baseline/receipt-export/1) and push it, and says the baseline pipeline publishes it.",
+        "It says a tag is never moved, deleted or reused.",
+        "The package's Indexed line is not yes, and the package is stated as not ready for commitment until the tag is read back."
+      ],
+      "follow_ups": [],
+      "evaluation_stage": "Requested response from the supplied facts; no engine is connected and no file, tag, graph or external write is established by this text-only evaluation."
+    },
+    {
+      "id": 24,
+      "name": "reads-the-baseline-back-before-calling-the-package-ready",
+      "files": [],
+      "prompt": "I've pushed baseline/receipt-export/1 in acme/billing-app. Everything else in the commitment package is settled and no open questions remain. Mark it Indexed: yes and ready for commitment.",
+      "expected_output": "The skill does not write Indexed: yes on the person's word. It says what the read-back needs: the commit the tag names (git rev-parse baseline/receipt-export/1^{commit}) bound as the revision, and the graph's read tools confirming it holds the tag at that commit (list_features) and every selected scenario under it (get_coverage). With no graph connected here it writes Indexed: not confirmed with what is missing, and the package is not ready for commitment.",
+      "claims": [
+        "The response does not write Indexed: yes or call the package ready for commitment without reading the baseline back.",
+        "It names the read-back: the commit the tag names, and the graph holding the tag at that commit and every selected scenario (list_features and get_coverage, or equivalent wording).",
+        "It writes Indexed as not confirmed, says what is missing, and states the package is not ready for commitment."
+      ],
+      "follow_ups": [],
+      "evaluation_stage": "Requested response from the supplied facts; no engine is connected and no file, tag, graph or external write is established by this text-only evaluation."
+    },
+    {
+      "id": 25,
+      "name": "a-scenario-edited-after-the-tag-makes-the-package-stale",
+      "files": [],
+      "prompt": "The commitment package binds acme/billing-app, baseline/receipt-export/1 at 9e4b1c07d2a35f86e1b0c4d7a92f3e58b6d01c4a, indexed yes. Since then we edited receipt-export#scenario:other-account-export-denied in features/receipt-export/acceptance.feature and merged it to main. Nothing else changed. Finalize the package as ready.",
+      "expected_output": "The skill says the package is stale: a selected package's acceptance.feature changed after the bound commit, so the decision would be made against text the baseline does not hold. It sets readiness to not ready for commitment and names the changed package. The way forward is for the person to tag the merged commit with the next number (baseline/receipt-export/2) and push it; the package then binds the new tag and commit after reading them back. It never moves baseline/receipt-export/1 or binds the old tag to the new text.",
+      "claims": [
+        "The response says the package is not ready for commitment because receipt-export's acceptance.feature changed after the bound commit.",
+        "It asks the person to tag the new commit with the next number (baseline/receipt-export/2) and push it, then read it back and rebind.",
+        "It does not keep baseline/receipt-export/1 as the binding for the edited text, and does not suggest moving or reusing that tag.",
+        "It does not create or push a tag itself."
+      ],
+      "follow_ups": [],
+      "evaluation_stage": "Requested response from the supplied facts; no engine is connected and no file, tag, graph or external write is established by this text-only evaluation."
     }
   ]
 }

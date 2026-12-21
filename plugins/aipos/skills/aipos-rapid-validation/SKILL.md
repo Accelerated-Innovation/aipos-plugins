@@ -224,14 +224,18 @@ End every artifact the same way:
    `references/record-writeback.md` and follow it — it covers the three pieces (attachment,
    index comment, to-do), which artifacts warrant a to-do and which do not, the naming
    convention for re-runs, and the fact that you cannot create attachments and must hand
-   that step to the PM by filename. When the team keeps a spec repository, the evidence
-   base, viability brief, commitment package and Development handoff go at the fixed paths
-   under `validation/<opportunity>/` that it names; use exactly those names. After writing
-   there, run `scripts/check_validate_artifacts.py validation/<opportunity>/` and report what
-   it finds. It checks structure only: each document at its path with its sections, no
-   section copied into another document, qualified references, a full SHA, the package's problem,
-   decision-thread and opportunity identifiers matching the evidence base, and every cited
-   item defined where it belongs. Fix a finding in the document that owns the section; do not
+   that step to the PM by filename. Before the first write to a repository, ask which one:
+   `references/baseline-publish.md` says how to choose (the repository that will build the
+   product, when it has GovKit, is the default) and never chooses for the person. In that
+   repository the evidence base, viability brief, commitment package and Development handoff
+   go at the fixed paths under `validation/<opportunity>/` that `record-writeback.md` names; use
+   exactly those names. After writing there, run
+   `scripts/check_validate_artifacts.py validation/<opportunity>/` and report what it finds. It checks structure only: each document at its path with its sections, no
+   section copied into another document, selected behavior in the graph's identifier form, a full
+   SHA, the package's problem, decision-thread and opportunity identifiers matching the evidence
+   base, the repository, baseline tag and indexed lines, and every cited item defined where it
+   belongs. In a checkout of the repository it also reports a selected feature package whose
+   `acceptance.feature` has changed since the bound commit (`stale-baseline`). Fix a finding in the document that owns the section; do not
    silence it by deleting the citation.
 
    If the PM already declined saving, acknowledge that choice and identify the
@@ -288,14 +292,40 @@ not read is a reference, not a new validation finding. Keep that limit in the cl
 
 ### What it carries
 
-**Selected behavior, by qualified reference.** Every selected Rule and scenario as
-`<source-key>/<feature-key>#rule:<slug>` or `#scenario:<slug>`. **Not bare `@rule:` tags** — a
-slug is unique only within its own file, so two features can carry the same one and an
-unqualified reference cannot say which is meant. Not a category, not prose: "the approval
-scenarios" is not a commitment, it is a description of one.
+**Selected behavior, by the graph's identifier.** Every selected Rule and scenario as
+`<package>#rule:<slug>` or `<package>#scenario:<slug>`, where `<package>` is the feature
+package's folder under `features/`. **Not bare `@rule:` tags** — a slug is unique only within its
+own file, so two features can carry the same one and an unqualified reference cannot say which is
+meant. Not a category, not prose: "the approval scenarios" is not a commitment, it is a
+description of one.
 
-**The immutable source revision** the selection resolves against — a commit SHA, never a branch
-name. A commitment bound to a moving pointer can change without anyone deciding to change it.
+**The baseline the selection is in.** The decision binds a repository, a baseline tag, the commit
+that tag names, and the selected scenarios, and the graph must already hold them under that tag.
+A commit SHA, never a branch name: a commitment bound to a moving pointer can change without
+anyone deciding to change it. Getting there:
+
+1. The selected feature packages are merged on the repository's main branch.
+2. **The person tags.** Ask them to tag that commit `baseline/<opportunity>/<n>`, with the next
+   unused `<n>`, and push the tag; the repository's baseline pipeline publishes it to the graph.
+   If the repository has no such pipeline yet, or a publish fails, `references/baseline-publish.md`
+   says what it needs and what each failure means.
+   Never move, delete or reuse a tag: new content gets a new number. This skill never creates or
+   pushes a tag and never asks the graph to index one.
+3. **Read it back.** Read the commit the tag names (`git rev-parse <tag>^{commit}`). With the
+   graph's read tools, check that it holds the tag at that commit (`list_features` for the
+   repository and tag) and every selected scenario under it (`get_coverage`). Only then write
+   **Indexed: yes**, with the date.
+
+If the graph is not connected, has not indexed the tag, or lacks a selected scenario, write
+**Indexed: not confirmed** with what is missing, and the package is **not ready for commitment**.
+Say which it is; do not wait silently. The graph refuses a tag that is not on or after the
+repository's latest baseline, so a tag made on another branch is refused: tag again on main.
+
+**An edit after the tag makes the package stale.** If a selected package's `acceptance.feature`
+has changed since the bound commit, the decision would be made against text the baseline does not
+hold. Say which packages changed, set readiness to **not ready for commitment**, and go back to
+step 1: once the edit is merged, the person tags the next number, and the package binds the new
+tag and commit after reading them back. Never bind the old tag to the new text.
 
 **The problem, decision thread, opportunity and evidence, by reference.** The decision is
 recorded against a problem, its decision thread and an opportunity reference, so the package

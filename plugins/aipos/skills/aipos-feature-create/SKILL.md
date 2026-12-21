@@ -103,7 +103,7 @@ Do not use it for:
 Everything is optional. Accept any of:
 
 - An opportunity or problem reference from the Product Definition Graph, with its evidence links
-- An approved commitment baseline (`commitments/<key>/baseline.json`)
+- An approved commitment contract (`commitments/<key>/contract.json`)
 - An epic record (pasted, from a file, or fetched via a tracker MCP) — legacy route
 - A feature record or stub to flesh out
 - A rough description in the PM's own words, with no record anywhere
@@ -181,7 +181,7 @@ describe, or a request to "turn this into a spec" with no tracker record anywher
 > Working from the opportunity. I'll draft the Rules and scenarios the evidence supports, mark
 > what we don't know yet, and reference the PDG rather than restating the business case.
 
-**Baseline signals** — an approved commitment, a `baseline.json`, or a request to "materialize",
+**Baseline signals** — an approved commitment, a `contract.json`, or a request to "materialize",
 "materialize the approved specification", or "set up the package for this commitment". Say:
 
 > That behavior is already approved. I'll materialize exactly what the baseline selected —
@@ -267,6 +267,12 @@ Record the opportunity and decision-thread identifiers and move on. The problem,
 and the rationale live in the PDG and have an owner there. Copying the business case into a
 feature package creates a second editable copy that drifts from the first, and the drift is
 invisible because both look authoritative.
+
+The identifiers are what the package keeps instead. The problem's, the decision thread's and
+the graph's evidence references go in the references block at the end of `nfrs.md`
+(`references/feature-template.md`, "The references block"), copied exactly: that is how the
+graph links the package back to its problem when it is indexed. A missing one is left out and
+named in the unresolved register, never guessed.
 
 Pull through only what the *behavior* needs: a feature-local observable outcome,
 the affected parties, and the constraints the evidence implies. Reference the
@@ -616,6 +622,10 @@ Before presenting the assembled package, reconcile the final NFR table against
 all ten categories. Keep an applicable row, an explicit not-applicable entry,
 or an unresolved gap for each; an earlier draft's row does not count if it was
 dropped from the final artifact. Do not claim “ten areas covered” without that check.
+
+After the table, add the category headings the graph indexes, each once, with the row IDs under
+it (`references/feature-template.md`, "The category headings"). They point to the table; they
+do not restate it.
 
 Every NFR row carries an **owner** — the person or role who will produce its evidence. The gates score on it, and an unowned NFR is never measured.
 

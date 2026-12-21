@@ -7,21 +7,23 @@
 **Decision thread:** DT-31
 **Opportunity ref:** OPP-31
 **Evidence:** evidence-base.md
-**Source key:** aipos-dryrun
+**Repository:** acme/setup-blueprint
+**Baseline tag:** baseline/setup-blueprint/1
 **Immutable source revision:** c5629e856ecd00d26c0efdb353f9ccea1d4d9ac7
+**Indexed:** yes — the graph holds the tag at this commit and every selected scenario, read 2026-12-16
 
 ## Selected Rules
-- aipos-dryrun/FEATURE-AIPOS-BP-capture#rule:blueprint-minimum
-- aipos-dryrun/FEATURE-AIPOS-BP-capture#rule:owner-per-source
+- AIPOS-BP-capture#rule:blueprint-minimum
+- AIPOS-BP-capture#rule:owner-per-source
 
 ## Selected scenarios
-- aipos-dryrun/FEATURE-AIPOS-BP-capture#scenario:complete-blueprint
-- aipos-dryrun/FEATURE-AIPOS-BP-handover#scenario:brief-lists-choices
+- AIPOS-BP-capture#scenario:complete-blueprint
+- AIPOS-BP-handover#scenario:brief-lists-choices
 
 ## Exclusions and reasons
 | Excluded | Reason |
 |---|---|
-| aipos-dryrun/FEATURE-AIPOS-BP-capture#rule:save-and-resume | Tagged for a later release; most completed in one sitting |
+| AIPOS-BP-capture#rule:save-and-resume | Tagged for a later release; most completed in one sitting |
 | Configuring the engine | No endpoint exists to receive it |
 
 ## Unresolved register

@@ -33,18 +33,23 @@ It has four parts:
 
 **Status: accepted, 15 December 2026. Ready to build.** Engine behaviour below was read from the
 engine's published contract (`docs/backend/api-contract/`, in the engine repository) and its
-source, at engine commit `0bbcbcc`. Where the engine changes, section 1 is updated in the same
-pull request as the skill change that depends on it.
+source, at engine commit `0bbcbcc`; the commitment's bindings were re-read at `3b02307` on
+16 December 2026. Where the engine changes, section 1 is updated in the same pull request as the
+skill change that depends on it.
 
 ## 1. As-is: what the engine and the skills do today
 
 ### The commitment needs three identifiers
 
 Recording a commitment (`POST /v1/commitments`) requires `problem_id`, `thread_id` and
-`opportunity_ref`, besides the baseline digest, source scope, immutable revision and selected
-behavior references. The engine checks the digest, that the revision is immutable, and that
-something is selected. It does not check that the problem exists or what state it is in, and
-`opportunity_ref` is a free string.
+`opportunity_ref`, besides GovKit's baseline digest and, for each repository it touches, the
+baseline tag, the commit that tag names and the selected requirement identifiers. (Engine package
+41 replaced the single source scope, revision and selection with these per-repository bindings;
+how a Validate package gets its baseline is in
+[publishing the baseline to the graph](validate-baseline-publish.md).) The engine refuses an
+unregistered repository and, when the baseline is already indexed, a selected identifier it does
+not hold or another commit. It does not check that the problem exists or what state it is in,
+and `opportunity_ref` is a free string.
 
 An opportunity is a scored problem: a ranked opportunity carries one `problem_id` and there is no
 separate opportunity identifier. An idea that never went through intake and clustering has no
