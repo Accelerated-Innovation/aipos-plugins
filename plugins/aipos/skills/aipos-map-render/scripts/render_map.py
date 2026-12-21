@@ -586,9 +586,10 @@ def card(f, scores, sizing, central):
     ev = "".join(
         '<tr><td><code>{}</code></td><td>{}</td><td class="{}">{}</td>'
         '<td><span class="gate g{}">{}</span></td></tr>'.format(
-            e(x.get("id")), e(x.get("type")),
-            "tbd" if "TBD" in (x.get("pass_threshold") or "").upper() else "",
-            e(x.get("pass_threshold")), e(x.get("gate")), e(x.get("gate")))
+            e(" · ".join(dict.fromkeys(str(v) for v in (x.get("id"), x.get("name")) if v))),
+            e(x.get("type")),
+            "tbd" if "TBD" in (x.get("pass_threshold") or "TBD").upper() else "",
+            e(x.get("pass_threshold") or "TBD"), e(x.get("gate")), e(x.get("gate")))
         for x in f.get("evals") or [])
     evb = (f'<details class="sub"><summary>Evaluation criteria'
            f'<span class="ct">{len(f.get("evals") or [])}</span></summary>'

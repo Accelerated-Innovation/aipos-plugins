@@ -139,6 +139,21 @@ def read_eval_criteria(path: Path):
     return data if isinstance(data, dict) else None
 
 
+def criteria_items(document):
+    """Count each expectation once, including historical AIPOS alias documents."""
+    doc = document or {}
+    if doc.get("version") == 2:
+        items = doc.get("criteria")
+    elif "evaluation_criteria" in doc or "evals" in doc:
+        items = doc.get("evaluation_criteria", doc.get("evals"))
+    else:
+        nested = doc.get("llm_evaluation")
+        items = nested.get("criteria") if isinstance(nested, dict) else []
+        top = doc.get("criteria")
+        items = (items if isinstance(items, list) else []) + (top if isinstance(top, list) else [])
+    return [entry for entry in items if isinstance(entry, dict)] if isinstance(items, list) else []
+
+
 def completeness(feature_dir: Path, pred, criteria, marker_level) -> dict:
     """Spec completeness rubric — tier1_metrics_catalog pair-4 (0-100)."""
     pred = pred if isinstance(pred, dict) else None
@@ -169,11 +184,13 @@ def completeness(feature_dir: Path, pred, criteria, marker_level) -> dict:
         and fa >= 4.0 and va >= 4.0
     add("score_minima", 15, ok_scores, f"first.average={fa}, virtues.average={va}")
 
-    crit_list = (criteria or {}).get("llm_evaluation", {}).get("criteria", []) \
-        if isinstance((criteria or {}).get("llm_evaluation"), dict) else []
+    crit_list = criteria_items(criteria)
     mode = (criteria or {}).get("mode")
     ok_crit = bool(criteria) and mode in ("llm", "deterministic", "none") and \
         (mode != "llm" or len(crit_list) >= 1)
+    if (criteria or {}).get("version") == 2:
+        ok_crit = (criteria.get("status") == "ready" and mode in ("llm", "deterministic")
+                   and bool(crit_list) and all(c.get("target") for c in crit_list))
     add("eval_criteria", 15, ok_crit,
         f"mode={mode}, criteria={len(crit_list)}" if criteria
         else "eval_criteria.yaml missing or invalid")
@@ -214,8 +231,7 @@ def snapshot_events(repo: Path, marker: dict):
             "plan.md": pred is not None,
             "eval_criteria.yaml": criteria is not None,
         }
-        crit_list = (criteria or {}).get("llm_evaluation", {}).get("criteria", []) \
-            if isinstance((criteria or {}).get("llm_evaluation"), dict) else []
+        crit_list = criteria_items(criteria)
         yield envelope("feature.package.snapshot", {
             "feature_id": fdir.name,
             "commit_sha": sha,

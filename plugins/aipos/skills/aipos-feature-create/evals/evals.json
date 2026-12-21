@@ -250,6 +250,14 @@
       ],
       "follow_ups": [],
       "evaluation_stage": "Requested artifact from supplied synthetic facts; the ingest count is checked by running repo_ingest.py on the written package, no external write."
+    },
+    {
+      "id": 11,
+      "name": "mixed-evaluation-draft",
+      "prompt": "Draft only the evaluation file for a backend service whose readers support version 2. E1 requires zero shipped-order changes on rejected cancellation. E2 scores groundedness of 200 generated refusal messages on QA dataset v1. QA owns the missing threshold. The team has not answered the agentic behavior question. I have no GovKit installation.",
+      "expected_output": "Produces a draft with one top-level criteria list and stable names alongside E1 and E2. Separates the deterministic state check from the probabilistic score. Records the threshold and agentic question as owned gaps without guessing or declaring readiness. Requires no GovKit installation.",
+      "follow_ups": [],
+      "evaluation_stage": "Review the proposed response from the supplied facts. No external writes or model execution."
     }
   ]
 }

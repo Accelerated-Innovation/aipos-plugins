@@ -61,7 +61,7 @@ Named tools appear only as adapter examples. **The skill works with no tracker a
 - **Backbone** — the 4–7 left-to-right user activities that make up the workflow an epic serves. Features hang off it.
 - **Slice** — a horizontal cut across the backbone that delivers a usable outcome: MVP, V1, or V2. Slices span stages; they are not layers.
 - **Feature stub** — name, epic link, release, type, owner, one-sentence description. Nothing else. Stubs exist for planning and traceability, not for review.
-- **Feature package** — the repo artifacts a fleshed-out feature produces: `feature_source.md`, `acceptance.feature`, `nfrs.md`, and (GenAI only) `eval_criteria.yaml`.
+- **Feature package** — the repo artifacts a fleshed-out feature produces: `feature_source.md`, `acceptance.feature`, `nfrs.md`, and `eval_criteria.yaml` where evaluation applies.
 - **Draft 0** — this skill's output. Unreviewed by definition.
 - **GenAI mode** — evaluation-driven authoring, switched on automatically when the work involves model-generated behavior.
 
@@ -229,6 +229,8 @@ Proceed in GenAI mode unless the PM explicitly disables it. Tag supported model 
 inherited criteria (`references/gherkin-tagging.md`). Review evaluation NFR categories
 and produce a draft `eval_criteria.yaml` (`references/feature-template.md`). Missing
 quality policy is a gap to resolve, not permission to invent acceptance behavior.
+
+For an agreed version 2 handoff, follow the [shared evaluation guide](../../references/evaluation-v2/README.md). Capture deterministic and probabilistic expectations in one `criteria` list. Ask the team for missing decisions and owners. Keep unresolved entries in a draft, including ordinary acceptance checks when the team specifies measurable outcomes. Do not infer evaluation mode from the installation.
 
 **The agentic-behavior question.** Once GenAI mode is on, ask the PM explicitly, once — the same question `aipos-feature-refine` asks at its checkpoint:
 
@@ -676,7 +678,7 @@ Release · Type · Owner
 <destination and tool availability; the one outstanding whole-set decision, if any>
 ````
 
-Feature mode delivers the feature package from `references/feature-template.md`: `feature_source.md` (stories, description, DoD, privacy), `acceptance.feature`, `nfrs.md`, and in GenAI mode `eval_criteria.yaml`.
+Feature mode delivers the feature package from `references/feature-template.md`: `feature_source.md` (stories, description, DoD, privacy), `acceptance.feature`, `nfrs.md`, and `eval_criteria.yaml` where evaluation applies.
 
 ## Guardrails
 

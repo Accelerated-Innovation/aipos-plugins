@@ -42,6 +42,8 @@ Without any optional inputs the script still emits `feature.package.snapshot`
 (one per feature, from the working tree + git history) and `rework.observed`
 (from git history alone). That is the minimum useful run.
 
+Count the [version 2 criteria](../../references/evaluation-v2/README.md) once across both kinds. A draft earns no evaluation completeness points. A count or completeness score cannot establish readiness.
+
 ## Event vocabulary (catalog v1)
 
 Five events: `feature.package.snapshot`, `pr.merged`, `gate.run.completed`,

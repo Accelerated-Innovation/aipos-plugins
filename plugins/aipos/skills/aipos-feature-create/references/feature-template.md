@@ -22,7 +22,7 @@ features/<key>/
   feature_source.md      # stories, description, DoD, privacy — always
   acceptance.feature     # tagged Gherkin — always
   nfrs.md                # measurable constraints — always
-  eval_criteria.yaml     # GenAI mode only
+  eval_criteria.yaml     # where evaluation applies
 ```
 
 These filenames are not arbitrary. `aipos-map-render`'s repo ingester and `aipos-feature-readiness`'s gate both look for exactly these names — writing them means the feature is readable by every downstream skill with no conversion step.
@@ -254,92 +254,44 @@ Where a Data Protection Impact Assessment is required, say so and name it as a d
 
 ## eval_criteria.yaml
 
-GenAI mode only. Three consumers read this one file, and a single shape satisfies all of them:
+Follow the [shared evaluation guide](../../../references/evaluation-v2/README.md) for backend and CLI handoffs. Confirm reader compatibility before adopting version 2. Keep legacy packages readable and propose any conversion separately for review. Preserve the UI and data team's own schema.
 
-- `aipos-map-render`'s repo ingester reads the top-level `evaluation_criteria:` list; each item's `id`, `type`, `rule_link`, `method`, `pass_threshold`, and `gate` land on the feature card.
-- `aipos-feature-readiness` checks the same list for thresholds, data, evidence, and owner.
-- `aipos-metrics-emit` reads `mode` (must be `llm`, `deterministic`, or `none`), counts `llm_evaluation.criteria` when mode is `llm`, collects each criterion's optional `tool`, and reads `unit_tests.enforce_FIRST` and `code_quality.enforce_virtues` — two separate top-level blocks; it does not look for `enforce_virtues` under `unit_tests`. A file without a valid `mode` scores zero on the emitter's `eval_criteria` completeness component.
+Start with [an owned draft](../../../references/evaluation-v2/draft.yaml) when a decision is open. A draft may have an empty `criteria` list. Never invent a threshold, scorer, quality setting or multi-agent answer. A feature may need deterministic checks, probabilistic evaluations or both. Use one entry per expectation and preserve product references.
 
-`llm_evaluation.criteria` is a YAML alias of `evaluation_criteria`, so the ingester's list and the emitter's mirror can never drift. Never write the mirror out by hand.
+This reviewed mixed example illustrates the shape. Its targets, tools, owners and quality settings apply only to this example.
 
 ```yaml
-mode: llm                 # llm | deterministic | none — the mode aipos-metrics-emit reports
-multi_agent: false        # the PM's explicit answer to the agentic-behavior question — never inferred
-
-evaluation_criteria: &criteria
-  - id: E1
-    type: groundedness
-    rule_link: "Summaries reflect only the uploaded claim documents"
-    method: "LLM-as-judge over the labelled eval set"
-    tool: promptfoo
-    data_source: "200-item labelled claim-summary eval set"
-    pass_threshold: ">= 0.95"
-    evidence: "Eval report attached to the PR"
-    owner: "QA / evaluation owner"
+version: 2
+status: ready
+feature: cancel-order
+mode: llm
+multi_agent: false
+unit_tests: {enforce_FIRST: true, minimum_FIRST_average: 4}
+code_quality: {enforce_virtues: true, minimum_virtue_average: 4}
+criteria:
+  - name: shipped-order-protection
+    id: E1
+    kind: deterministic
+    rule_link: Shipped orders cannot be cancelled
+    scenario_link: reject-shipped-order
+    method: Count state changes after a rejected cancellation
+    data_source: Shipped orders regression suite
+    target: {metric: forbidden_changes, comparator: "==", value: 0, unit: count}
+    owner: Orders team
+    evidence: State assertion results
     gate: blocking
-
-  - id: E2
-    type: latency
-    rule_link: "Summary returns within the adjuster's review flow"
-    method: "p95 over the eval set, measured end to end"
-    data_source: "The same eval set, run against the staging endpoint"
-    pass_threshold: "< 3s"
-    evidence: "Latency report in CI artifacts"
-    owner: "Eng lead"
+    execution_class: free
+  - name: explanation-grounding
+    id: E2
+    kind: probabilistic
+    rule_link: Explain the refusal using only the order record
+    method: Score factual support across 200 reviewed explanations
+    data_source: cancellation-explanations-v1
+    target: {metric: groundedness, comparator: ">=", value: 0.95, unit: ratio}
+    owner: QA
+    evidence: Evaluation report with dataset revision and sample count
     gate: blocking
-
-  - id: E3
-    type: safety
-    rule_link: "No claimant PII appears in a summary shown to an external partner"
-    method: "PII detector over eval set outputs"
-    data_source: "Eval set outputs, full run"
-    pass_threshold: "0 detections"
-    evidence: "Detector report attached to the PR"
-    owner: "QA / evaluation owner"
-    gate: blocking
-
-# Mirror for aipos-metrics-emit (mode: llm requires llm_evaluation.criteria >= 1).
-llm_evaluation:
-  criteria: *criteria
-
-unit_tests:
-  enforce_FIRST: true
-
-code_quality:
-  enforce_virtues: true
+    execution_class: paid
 ```
 
-| Field | Meaning |
-|---|---|
-| `mode` | `llm`, `deterministic`, or `none` — how the feature's evaluation evidence is produced. GenAI features are `llm`. `aipos-metrics-emit` rejects any other value |
-| `multi_agent` | `true` / `false`, from the PM's explicit yes/no answer to the agentic-behavior question. Omit the field entirely if unanswered — never guess. `aipos-feature-refine` requires it and will otherwise carry it as an open question |
-| `id` | Stable identifier, referenced from `@evaluation` scenarios |
-| `type` | What is being measured — groundedness, accuracy, latency, cost, safety, toxicity, refusal rate |
-| `rule_link` | The business rule this evaluates, in the feature's own words |
-| `method` | How it is measured, specifically enough that someone else could run it |
-| `tool` | Optional — the evaluation tool that runs it (`promptfoo`, `ragas`, a named harness). `aipos-metrics-emit` aggregates these per package |
-| `data_source` | The dataset, prompt set, or trace set that drives the evaluation |
-| `pass_threshold` | The number, with its comparator |
-| `evidence` | The artifact that lands in the PR or release review |
-| `owner` | Who produces the evidence |
-| `gate` | `blocking` or `advisory` — whether a failure stops the release |
-| `llm_evaluation.criteria` | The alias `*criteria` and nothing else. `aipos-metrics-emit` counts this list when `mode: llm`; the alias keeps it identical to `evaluation_criteria` |
-| `unit_tests.enforce_FIRST` | `true` — the package expects FIRST-principle unit tests. Read by `aipos-metrics-emit` as `enforce_first` |
-| `code_quality.enforce_virtues` | `true` — the package expects the code virtues review. Read by `aipos-metrics-emit` as `enforce_virtues`. This lives in its own `code_quality` block, not under `unit_tests` |
-
-`method`/`data_source`/`evidence`/`owner` are the fields both gates check (`aipos-feature-refine` Step 8; `aipos-feature-readiness` dimension 8 — "thresholds, data, evidence, and owner"). Filling them at authoring costs one question each; leaving them lands as a 0.5 at the gate.
-
-Every criterion needs a supporting stated Rule or applicable inherited criterion.
-The YAML example's policies, datasets, methods, thresholds, owners and gates are
-illustrative, not defaults. When no quality policy exists, keep
-`evaluation_criteria: &criteria []` (and its alias) empty and list the missing policy
-in `feature_source.md`; do not populate it to improve a completeness score.
-
-For a supported criterion, unknown `method`, `pass_threshold`, data or owner stays
-`TBD` with the gap listed in `feature_source.md`. Such a draft is not ready; an
-invented threshold is worse than a visible gap. Preserve a supplied measurable
-quality Rule and its evaluation coverage even when unrelated fields remain unknown.
-
-Keep this draft narrow. Full evaluation design belongs to refinement and to the team's eval tooling — this file's job is to make sure the feature arrives at refinement with the evaluation question already asked.
-
-Non-GenAI features normally ship without this file. If the team tracks the metrics emitter's completeness score, a minimal `mode: deterministic` file — one `evaluation_criteria` entry pointing at the automated acceptance tests, no `llm_evaluation` block, and the two enforce blocks — is enough to score the component.
+Validate without `--allow-draft` before handoff. Share the reviewed file unchanged with Engineering. A ready definition still needs evidence and the team's approval.

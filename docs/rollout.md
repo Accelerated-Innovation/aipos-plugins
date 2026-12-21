@@ -9,6 +9,10 @@ and listed on the [releases page](https://github.com/Accelerated-Innovation/aipo
 The sections below say what an existing user must do when updating to a
 version. The earlier [1.0.1 release record](release-check.md) is historical.
 
+## Updating to 1.18.0
+
+Feature creation, refinement and readiness can use the [version 2 evaluation handoff](../plugins/aipos/references/evaluation-v2/README.md) with compatible backend and CLI consumers. Install the validator dependencies before offline review. The map and metrics also accept older packages. No installed package is converted automatically.
+
 ## Updating to 1.17.0
 
 An idea that started inside the team can now enter the Validate phase and be committed (AI-962).

@@ -43,7 +43,7 @@ features/<key>/
   feature_source.md
   acceptance.feature
   nfrs.md
-  eval_criteria.yaml      # GenAI mode only
+  eval_criteria.yaml      # where evaluation applies
 ```
 
 `<key>` is the tracker key when one exists (`AI-124`), otherwise a slug from the feature name (`route-high-value-claims`). When stubs are created before keys exist, use slugs and rename later — or better, create the tracker records first and use their keys, which keeps repo and tracker traceable to each other.
