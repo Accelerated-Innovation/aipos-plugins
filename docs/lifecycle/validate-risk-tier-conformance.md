@@ -69,7 +69,7 @@ Decided 22 December 2026: (a) on every row.
 ## 4. Implementation plan
 
 Each work item is one commit on `feat/ai-989-risk-tier-conformance`. There is one pull request at
-the end. The release version is set when the open pull requests ahead of it have merged.
+the end. It is released as plugin 1.22.0, after the pilot agreement's 1.21.0.
 
 | # | Work item | Files | Done when |
 |---|---|---|---|
@@ -79,7 +79,7 @@ the end. The release version is set when the open pull requests ahead of it have
 | 4.4 | **The evaluation and the red-team set.** From the stub and the tier to an evaluation (version 2) draft that the pinned validator accepts; the red-team set. | `AA/references/eval-run.md`, `AA/references/red-team.md`, eval-stub hand-off line in rapid-validation | A fixture draft passes `validate.py --allow-draft`; the R5 to R7 cases can be met. |
 | 4.5 | **The conformance check.** Its sections, what makes it met or not met, and the sign-offs. | `AA/references/conformance-check.md` | The R8 cases can be met. |
 | 4.6 | **Path and format check.** | `record-writeback.md`, `validate-artifacts.md`, the format check script, tests and fixtures | Each new rule has a failing fixture; pytest is green. |
-| 4.7 | **Release.** | `plugin.json`, `docs/rollout.md` | The pull request is open and CI passes. |
+| 4.7 | **Release.** | `plugin.json` 1.22.0, `docs/rollout.md` | The pull request is open and CI passes. |
 
 `AA` is `plugins/aipos/skills/aipos-ai-assurance/`.
 

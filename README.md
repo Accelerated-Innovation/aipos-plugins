@@ -42,6 +42,7 @@ Describe the action and provide the relevant evidence or artifacts:
 | “Review the live opportunity graph for next quarter's research choices.” | `aipos-exploration-planning` |
 | “Run a solution design canvas for this opportunity with the team.” | `aipos-solution-framing` |
 | “Design a demand test for this opportunity.” | `aipos-rapid-validation` |
+| “Check our AI product against its risk tier before the validation gate.” | `aipos-ai-assurance` |
 | “Draft acceptance criteria from these findings.” | `aipos-feature-create` |
 | “Review these existing criteria with Product, QA, and Engineering.” | `aipos-feature-refine` |
 | “Select the smallest useful release from these scenarios.” | `aipos-feature-slice` |
