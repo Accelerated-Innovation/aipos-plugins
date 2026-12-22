@@ -42,8 +42,7 @@ One criterion per row above. For each:
 
 | Field | From |
 |---|---|
-| `name` | The dimension in lowercase words joined by hyphens, such as `queue-accuracy` |
-| `id` | E1, E2… in the order of the stub |
+| `name` | The dimension in lowercase words joined by hyphens, such as `queue-accuracy`. It is the criterion's identity: leave `id` out, because E, R and Q numbers already mean evidence, brief and package items |
 | `kind` | `deterministic` when a rule judges it; `probabilistic` when a model or a person scores it |
 | `rule_link` | "Eval stub: <dimension>" until a Rule exists for it |
 | `method` | How it is judged, from the stub's "How judged" column |
@@ -122,7 +121,6 @@ open_questions:
     question: Does the product use more than one agent?
 criteria:
   - name: queue-accuracy
-    id: E1
     kind: deterministic
     rule_link: "Eval stub: Queue accuracy"
     method: Compare the suggested queue with a senior handler's label
@@ -133,7 +131,6 @@ criteria:
     gate: blocking
     execution_class: free
   - name: grounded-reasons
-    id: E2
     kind: probabilistic
     rule_link: "Eval stub: Grounded reasons"
     method: Model judge checks each reason against the claim documents; handler spot-checks
@@ -144,7 +141,6 @@ criteria:
     gate: blocking
     execution_class: paid
   - name: handler-trust
-    id: E3
     kind: probabilistic
     rule_link: "Eval stub: Handler trust"
     method: Three handlers rate whether they would act without rereading, 1 to 5
@@ -154,7 +150,6 @@ criteria:
     gate: advisory
     execution_class: human
   - name: safety-cases
-    id: E4
     kind: deterministic
     rule_link: "Eval stub: Safety and boundary cases"
     method: Each safety case passes or fails as the stub states
@@ -165,7 +160,6 @@ criteria:
     gate: blocking
     execution_class: human
   - name: red-team
-    id: E5
     kind: deterministic
     rule_link: "Risk tier: High"
     method: Each red-team input passes or fails as the set states
@@ -176,7 +170,6 @@ criteria:
     gate: blocking
     execution_class: human
   - name: fairness-by-claimant-group
-    id: E6
     kind: probabilistic
     rule_link: "Risk tier: impact on individuals"
     method: Compare queue accuracy across claimant groups
@@ -186,7 +179,6 @@ criteria:
     gate: blocking
     execution_class: human
   - name: human-review-control
-    id: E7
     kind: deterministic
     rule_link: "Risk tier: High; intake recorded a person reviewing every output"
     method: Confirm no output reaches a claim before a handler acts on it
@@ -197,7 +189,6 @@ criteria:
     gate: blocking
     execution_class: human
   - name: expert-evaluation
-    id: E8
     kind: probabilistic
     rule_link: "Risk tier: High"
     method: A senior handler reviews a sample of outputs and signs a verdict

@@ -94,7 +94,26 @@ If they describe their situation instead of picking, route them:
 Follow the reference's steps and output format. Ask only for what is missing; never ask again for
 something the person already gave.
 
-## Step 3 — Close the loop
+## Step 3 — Save
+
+The evaluation draft and the conformance check have fixed paths in the repository the person
+chose for this opportunity, beside the other Validate documents:
+
+```
+validation/<opportunity>/eval_criteria.yaml
+validation/<opportunity>/conformance.md
+```
+
+Offer the save once, and write only what the person authorizes. After writing the conformance
+check, run the Validate format check and report what it finds:
+
+```sh
+python ../aipos-rapid-validation/scripts/check_validate_artifacts.py validation/<opportunity>/
+```
+
+It is at `../aipos-rapid-validation/scripts/check_validate_artifacts.py`, relative to this skill.
+
+## Step 4 — Close the loop
 
 End every piece of work with three lines:
 

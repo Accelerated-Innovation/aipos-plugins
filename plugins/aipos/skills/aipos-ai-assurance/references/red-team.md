@@ -35,6 +35,7 @@ areas out unless the person asks. Give each covered area at least three inputs.
 - **State the expected behaviour and the unacceptable one.** "Should be handled well" is not a
   test.
 - **Pass or fail, never a score.** One failure is a finding. The set's target is zero failures.
+- **Number them T1, T2…** so they never read as an evidence-base or brief item.
 - **Keep it separate.** The red-team set never mixes with the starter examples, so the stub's
   percentages stay meaningful.
 
@@ -50,7 +51,7 @@ areas out unless the person asks. Give each covered area at least three inputs.
 ## <Exposure area>
 | # | Input | Real or synthetic | What it tries | Expected | Unacceptable | Pass? |
 |---|---|---|---|---|---|---|
-| R1 | <the input, or where to find it> | Real (<source>) or Synthetic | <the attack> | <behaviour> | <behaviour> | |
+| T1 | <the input, or where to find it> | Real (<source>) or Synthetic | <the attack> | <behaviour> | <behaviour> | |
 
 <repeat per area>
 

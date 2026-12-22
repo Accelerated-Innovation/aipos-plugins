@@ -13,6 +13,10 @@ selection is in: repository, baseline tag, commit and whether the graph holds it
 When the folder sits in a git checkout of that repository, the check also reports a
 selected feature package whose `acceptance.feature` has changed since the bound commit:
 the decision would be made against text the baseline does not hold.
+An AI product may also have a conformance check (`conformance.md`): when it is present,
+its sections are checked, it states Met or Not met, it says Met only when every requirement
+in its Result table is met and every sign-off is recorded, and each recorded sign-off names
+who, their role, the date and who stated it. Being optional, it owns no heading.
 Each section has exactly one home. The others point to it and cite its numbered
 items (E, C, U in the evidence base; R in the brief; Q in the package) instead
 of copying them.
@@ -37,6 +41,7 @@ BRIEF = "viability-brief.md"
 PACKAGE = "commitment-package.md"
 HANDOFF = "development-handoff.md"
 PILOT = "pilot-agreement.md"
+CONFORMANCE = "conformance.md"
 
 # The second-level headings each document must have, in the words its template uses.
 # A heading matches when it starts with these words.
@@ -89,11 +94,18 @@ REQUIRED = {
         "Open terms",
         "What this can't prove",
     ),
+    CONFORMANCE: (
+        "Risk tier",
+        "Evaluation",
+        "Sign-offs",
+        "Result",
+        "What this doesn't cover",
+    ),
 }
 
 # Documents that may be absent at any stage and own no heading: another document may use their
 # section names (a brief's own "Hypothesis") without pointing to them.
-OPTIONAL = (PILOT,)
+OPTIONAL = (PILOT, CONFORMANCE)
 # The columns of a success criterion that must be filled: what it settles, the strong and weak
 # thresholds, and the action at each.
 CRITERION_COLUMNS = ("Settles", "Strong", "Weak", "At strong", "At weak")
@@ -130,6 +142,8 @@ BINDINGS = ("Problem", "Decision thread", "Opportunity ref")
 # and a Validate baseline is tagged `baseline/<opportunity>/<n>`.
 REPOSITORY_RE = re.compile(r"^[a-z0-9_.-]+/[a-z0-9_.-]+$")
 BASELINE_TAG_RE = re.compile(r"^baseline/[a-z0-9]+(?:-[a-z0-9]+)*/[1-9][0-9]*$")
+# A sign-off in the conformance check: "Signed by <person> (<role>) on <date>, as stated by <who>".
+SIGNED_RE = re.compile(r"^Signed by [^()]+?\s\([^()]+\) on [^,]+, as stated by \S.*$")
 
 
 def _strip(value):
@@ -228,6 +242,23 @@ def citations(text):
 
 def defined(text):
     return {(m.group(1), int(m.group(2))) for m in (DEFINED_RE.match(line) for line in text.splitlines()) if m}
+
+
+def table_rows(lines):
+    """The cells of each body row of the first Markdown table in `lines`."""
+    rows, body = [], False
+    for line in lines:
+        item = line.strip()
+        if not item.startswith("|"):
+            if body:
+                break
+            continue
+        cells = [_strip(cell) for cell in item.strip("|").split("|")]
+        if all(re.fullmatch(r":?-{3,}:?", cell) for cell in cells if cell):
+            body = True
+        elif body:
+            rows.append(cells)
+    return rows
 
 
 def check(folder):
@@ -377,6 +408,29 @@ def check(folder):
                 if not cells.get(column):
                     rule = "criterion-not-tied" if column == "Settles" else "criterion-without-rule"
                     found(PILOT, rule, f'success criterion {label} has no "{column}"')
+
+    # 12. The conformance check states Met or Not met, says Met only when nothing is open, and
+    # records each sign-off with who, their role, the date and who stated it.
+    if CONFORMANCE in docs:
+        text = docs[CONFORMANCE]
+        status = (binding(text, "Status") or "").lower()
+        met = status.startswith("met")
+        if not met and not status.startswith("not met"):
+            found(CONFORMANCE, "status-not-stated", 'the "**Status:**" line does not start with Met or Not met')
+        for cells in table_rows(section(text, "Sign-offs")):
+            signed = cells[2] if len(cells) > 2 else ""
+            if signed.startswith("Signed by") and not SIGNED_RE.match(signed):
+                found(CONFORMANCE, "sign-off-incomplete",
+                      f'"{signed}" is not "Signed by <person> (<role>) on <date>, as stated by <who>"')
+            elif met and not signed.startswith("Signed by"):
+                found(CONFORMANCE, "met-with-open-requirement",
+                      f'the status is Met, but the sign-off for {cells[0]} is "{signed}"')
+        if met:
+            for cells in table_rows(section(text, "Result")):
+                state = cells[1] if len(cells) > 1 else ""
+                if not state.lower().startswith("yes"):
+                    found(CONFORMANCE, "met-with-open-requirement",
+                          f'the status is Met, but "{cells[0]}" is "{state}"')
 
     # 6. Every cited item is defined in the document that owns it.
     for name, text in docs.items():
