@@ -16,8 +16,8 @@
 - **The fix:** an MVP slice of a new skill, ai-assurance. It reads the intake outcome, turns the
   eval stub into a GovKit evaluation (version 2) whose blocking criteria follow the tier, reads
   back the results, and writes the conformance check for the named people to sign.
-- **To decide:** R1 to R9 below. Each has a recommendation (a). Four need someone else first:
-  see [section 5](#5-questions-for-others).
+- **Decided, 22 December 2026:** (a) on R1 to R9. Four questions still go to others, each
+  with a working answer: see [section 5](#5-questions-for-others).
 - **Next:** [section 4](#4-implementation-plan) is the work, in order.
 
 ---
@@ -28,7 +28,7 @@ The maintainers' record for activities 10.05 (evaluate AI behavior and safety) a
 catalog's activity identifiers. Like them, it is for maintainers: skills describe this in plain
 language and never cite the identifiers or this document.
 
-**Status: proposed, 22 December 2026. R1 to R9 open.**
+**Status: accepted, 22 December 2026. R1 to R9 decided: (a) on each.**
 
 ## 1. As-is
 
@@ -50,9 +50,11 @@ language and never cite the identifiers or this document.
 | G4 | No check: nothing compares what was run and who signed against what the tier requires, before the gate. |
 | G5 | Two tier models: product-vision's `tier_1` to `tier_3` and the intake outcome can be mistaken for each other. |
 
-## 3. Decisions to make
+## 3. Decisions
 
-| # | Question | (a) recommended | (b) | (c) |
+Decided 22 December 2026: (a) on every row.
+
+| # | Question | (a) decided | (b) | (c) |
 |---|---|---|---|---|
 | R1 | **Where the tier comes from.** | The recorded intake outcome: the intake case id, the rule set id and version, risk, materiality, evidence depth, specialists and route. The person gives it, or the skill reads it from the graph once the engine holds it. The skill never asks the intake questions itself. | The skill asks the six exposure questions and works out a tier. | Use product-vision's `tier_1` to `tier_3`. |
 | R2 | **What of the intake tool goes in this repository.** | Its outcome fields and their values only. No questions, scores, rules, engine code, client names or test vectors: this repository is public, and the rule set is each client's own. | (a) plus a generic example rule set as data. | Port the engine. |
@@ -71,7 +73,7 @@ the end. The release version is set when the open pull requests ahead of it have
 
 | # | Work item | Files | Done when |
 |---|---|---|---|
-| 4.1 | This record, linked from `validate.md` at 10.05. | This file, `validate.md`. | R1 to R9 are decided. |
+| 4.1 | This record (AI-1106), linked from `validate.md` at 10.05. | This file, `validate.md`. | R1 to R9 are decided. Done. |
 | 4.2 | **Evals first.** Cases with synthetic fixtures. They check that: the tier is read, never worked out (R1); no tier, or a held one, leaves the check not met (R3); a product that changed goes back to intake (R4); blocking criteria follow the tier (R5); no run is claimed that was not seen (R7); a signature is written only when stated (R8). | `AA/evals/evals.json`, `AA/evals/files/` | `run_evals.py` lists them. |
 | 4.3 | **The skill and the tier.** The skill, its menu, and the reference for reading an intake outcome. | `AA/SKILL.md`, `AA/README.md`, `AA/references/risk-tier.md` | The R1 to R4 cases can be met by following them. |
 | 4.4 | **The evaluation and the red-team set.** From the stub and the tier to an evaluation (version 2) draft that the pinned validator accepts; the red-team set. | `AA/references/eval-run.md`, `AA/references/red-team.md`, eval-stub hand-off line in rapid-validation | A fixture draft passes `validate.py --allow-draft`; the R5 to R7 cases can be met. |
@@ -94,5 +96,5 @@ These do not block 4.1 to 4.5: each has a working answer above that can change.
 
 ## Keeping this document current
 
-Update the status line when R1 to R9 are decided, and section 5 as answers arrive. Update
+Update section 5 as answers arrive, and section 3 if an answer changes a decision. Update
 section 1 in the same pull request as any change to the files it describes.
