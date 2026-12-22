@@ -29,7 +29,8 @@ aipos-ai-assurance/
 ├── references/
 │   ├── risk-tier.md      1, and the check for a product that changed since intake
 │   ├── eval-run.md       2, the evaluation draft and reading back the results
-│   └── red-team.md       3
+│   ├── red-team.md       3
+│   └── conformance-check.md  4, met or not met, and who signs
 └── evals/
     ├── evals.json        model-graded cases
     └── files/            synthetic intake outcomes, an eval stub and results

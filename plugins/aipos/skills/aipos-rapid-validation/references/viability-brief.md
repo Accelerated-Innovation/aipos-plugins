@@ -112,7 +112,9 @@ package Q2") so it is held in one place.>
 
 ## Output quality summary
 <Where the eval stub landed, on which dimensions, and how the safety cases went. If no
-stub was run and the feature is model-based, say so — it is a material gap in a go.>
+stub was run and the feature is model-based, say so — it is a material gap in a go.
+For an AI product, cite the conformance check from `aipos-ai-assurance` (risk tier, met or
+not met, and what is missing). If there is none, say so — that is also a material gap.>
 
 ## Recommended MVP scope
 **In:** <the capabilities that deliver the validated value>
