@@ -24,6 +24,7 @@ in any order, and the tests run in parallel. This skill serves:
 - **Test** — testing value with customers, testing willingness to pay and securing commitments,
   and testing technical feasibility.
 - **Pilot** — agreeing a pilot with design partners, designed like any other experiment.
+  Running it and reviewing it with the partners are not this skill's.
 - **Define the scope and commit** — synthesizing the evidence and refreshing the business case
   (the viability brief), and assembling the commitment package and the handoff to Development.
 
@@ -123,6 +124,7 @@ If the PM named an artifact, select it and proceed. Otherwise open with the menu
 > 3. **Visual prototype** — prompt or build
 > 4. **Demand test** — measure demand
 > 6. **Eval stub & brief** — define success
+> 8. **Pilot agreement** — agree the pilot with design partners
 >
 > **Is it feasible and economic?**
 > 5. **Feasibility spike** — can we build it?
@@ -144,6 +146,7 @@ If the PM describes their situation instead of picking, route them:
 | "People say they want it, I'm not sure they'd use it" | 3 then 4 — prototype, then demand test |
 | "We don't know if it's buildable / the data may not exist" | 5 — Feasibility spike |
 | "It's a GenAI feature and 'good' is fuzzy" | 6 — Eval stub & brief |
+| "We have design partners ready to try it" / "the canvas says run a pilot" | 8 — Pilot agreement |
 | "We've done the work, I need to decide" | 7 — Viability brief |
 | "We've spent the budget" / "the horizon has passed" | 7 — Viability brief, with what exists; *revise* is a real answer |
 
@@ -201,6 +204,7 @@ Read the matching reference and follow it:
 | 5 | Feasibility spike | `references/feasibility-spike.md` |
 | 6 | Eval stub & brief | `references/eval-stub-brief.md` |
 | 7 | Viability brief | `references/viability-brief.md` |
+| 8 | Pilot agreement | `references/pilot-agreement.md` |
 
 Read only the one you need. Each reference carries its own interview steps, output
 template, and quality bar.
@@ -227,14 +231,14 @@ End every artifact the same way:
    that step to the PM by filename. Before the first write to a repository, ask which one:
    `references/baseline-publish.md` says how to choose (the repository that will build the
    product, when it has GovKit, is the default) and never chooses for the person. In that
-   repository the evidence base, viability brief, commitment package and Development handoff
-   go at the fixed paths under `validation/<opportunity>/` that `record-writeback.md` names; use
+   repository the evidence base, viability brief, commitment package, Development handoff and any
+   pilot agreement go at the fixed paths under `validation/<opportunity>/` that `record-writeback.md` names; use
    exactly those names. After writing there, run
    `scripts/check_validate_artifacts.py validation/<opportunity>/` and report what it finds. It checks structure only: each document at its path with its sections, no
    section copied into another document, selected behavior in the graph's identifier form, a full
    SHA, the package's problem, decision-thread and opportunity identifiers matching the evidence
    base, the repository, baseline tag and indexed lines, and every cited item defined where it
-   belongs. In a checkout of the repository it also reports a selected feature package whose
+   belongs, and a pilot agreement's success criteria each tied to a decision rule. In a checkout of the repository it also reports a selected feature package whose
    `acceptance.feature` has changed since the bound commit (`stale-baseline`). Fix a finding in the document that owns the section; do not
    silence it by deleting the citation.
 

@@ -77,6 +77,8 @@ Agree, run and review a pilot, when the opportunity needs one.
 | 11.02 | Run the pilot | User; the system tracks | Onboarding and support · usage, outcomes and issues · mid-pilot review | pilot-management (planned) | 53 |
 | 11.03 | Review the pilot with partners and decide: extend, proceed or stop | User | | pilot-management (planned) | 54 |
 
+What the agreement at 11.01 holds is in [Validate phase: agreeing the pilot](validate-pilot-agreement.md).
+
 ### 12 Define the scope and commit
 
 Draft the behavior, slice it to a validated MVP, complete the Final Build Spec and refresh the

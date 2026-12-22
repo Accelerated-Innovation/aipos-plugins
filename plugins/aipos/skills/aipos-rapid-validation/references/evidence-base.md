@@ -59,6 +59,7 @@ Claims below are marked [E] evidence-backed, [I] inferred, [A] assumption.
 | Demand test | | | | |
 | Feasibility spike | | | | |
 | Eval stub | | | | |
+| Pilot | | | | |
 
 ## Results and evidence log
 | # | Finding | Mark | Source | From |

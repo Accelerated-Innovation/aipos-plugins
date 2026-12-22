@@ -11,7 +11,7 @@ revise. Every artifact here is evidence feeding that call.
 | | Question | Artifacts |
 |---|---|---|
 | 1 | Is the problem real and worth solving? | Interview guide · Problem sizing |
-| 2 | Will the solution actually solve it? | Visual prototype · Demand test · Eval stub & brief |
+| 2 | Will the solution actually solve it? | Visual prototype · Demand test · Eval stub & brief · Pilot agreement |
 | 3 | Is it feasible and economic? | Feasibility spike |
 | — | Make the call | Viability brief |
 
@@ -32,6 +32,7 @@ aipos-rapid-validation/
 │   ├── feasibility-spike.md        5
 │   ├── eval-stub-brief.md          6
 │   ├── viability-brief.md          7
+│   ├── pilot-agreement.md          8
 │   ├── commitment-package.md       the proposed commitment, written on a GO
 │   ├── baseline-publish.md         which repository, and what it needs to publish a baseline
 │   └── commitment-record.md        recording the person's GO in the graph, preview first

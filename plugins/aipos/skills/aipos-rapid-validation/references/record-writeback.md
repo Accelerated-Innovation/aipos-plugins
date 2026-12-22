@@ -63,6 +63,7 @@ The test: *does this artifact end with someone needing to do something specific?
 | 5 Feasibility spike | Yes | The spike itself, timeboxed |
 | 6 Eval stub & brief | Usually not | It is a definition others consume |
 | 7 Viability brief | No by default | It records the recommendation for an accountable decision; do not imply that drafting it records approval |
+| 8 Pilot agreement | Yes | Agree the terms with each partner, and the data and exit terms with Legal & Compliance, by a date |
 
 Write the to-do body as the actions themselves, ordered by how much each moves the result,
 not as a description of the artifact.
@@ -85,7 +86,7 @@ current is worse than a record with one.
 
 The repository is the one the person chose for this opportunity (`references/baseline-publish.md`,
 "Which repository"): the repository that will build the product, or a spec repository of its
-own. In it, the Validate phase's four outputs have fixed paths beside the `features/` folder that
+own. In it, the Validate phase's four outputs, and a pilot agreement when there is one, have fixed paths beside the `features/` folder that
 holds the feature packages:
 
 ```
@@ -93,6 +94,7 @@ validation/<opportunity>/evidence-base.md
 validation/<opportunity>/viability-brief.md
 validation/<opportunity>/commitment-package.md      only on GO
 validation/<opportunity>/development-handoff.md     only after a recorded GO
+validation/<opportunity>/pilot-agreement.md         only when the opportunity has a pilot
 ```
 
 A recorded commitment adds one more, at the path GovKit's gates read (see
