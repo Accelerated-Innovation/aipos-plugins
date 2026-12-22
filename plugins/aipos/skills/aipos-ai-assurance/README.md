@@ -27,7 +27,9 @@ reads that outcome. It never works out a tier, and it never copies the company's
 aipos-ai-assurance/
 ├── SKILL.md              entry point: menu, routing, the rules that hold everywhere
 ├── references/
-│   └── risk-tier.md      1, and the check for a product that changed since intake
+│   ├── risk-tier.md      1, and the check for a product that changed since intake
+│   ├── eval-run.md       2, the evaluation draft and reading back the results
+│   └── red-team.md       3
 └── evals/
     ├── evals.json        model-graded cases
     └── files/            synthetic intake outcomes, an eval stub and results

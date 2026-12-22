@@ -87,6 +87,8 @@ If they describe their situation instead of picking, route them:
 | Work | Reference |
 |---|---|
 | 1 Read the risk tier, and the change check | `references/risk-tier.md` |
+| 2 Draft the evaluation, and read back the results | `references/eval-run.md` |
+| 3 Build the red-team set | `references/red-team.md` |
 
 Follow the reference's steps and output format. Ask only for what is missing; never ask again for
 something the person already gave.
