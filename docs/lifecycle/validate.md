@@ -100,6 +100,9 @@ The documents stage 12 hands on, and which one owns each section, are mapped in
 How the selected feature packages reach the graph as a baseline before the decision at 12.07 is
 in [Validate phase: publishing the baseline to the graph](validate-baseline-publish.md).
 
+How the decision at 12.07 is recorded against that baseline is in
+[Validate phase: recording the Validation Decision](validate-commitment-record.md).
+
 ## Go-to-market during Validate
 
 Three go-to-market activities run alongside Validate: G4 (test messaging, pitch and buying

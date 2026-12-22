@@ -131,6 +131,10 @@ to `aipos-feature-create` opportunity mode, then `aipos-feature-refine`.
 NO-GO or REVISE: complete the section below; there is no package.>
 
 ## If NO-GO or REVISE
+**NO-GO — the assumption that failed:** <the one belief the evidence disproved, with its evidence-base numbers>
+**REVISE — what must change:** <the one or two things, each with the evidence that calls for it>
+**REVISE — where it goes back to:** <the validation question it reopens and the next artifact: re-test the problem (interviews, sizing), the solution (prototype, demand test, eval stub) or feasibility (spike)>
+**Recorded in the graph:** <no — the graph cannot record a NO-GO or REVISE yet; handed to <role> to record when it can>
 **What we learned that was worth the cost:** <...>
 **What would have to be true to revisit:** <...>
 **Where the evidence goes:** <the evidence base, by filename, so the next person doesn't redo this>

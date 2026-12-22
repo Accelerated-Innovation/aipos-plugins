@@ -378,11 +378,14 @@ policy.
 |---|---|---|
 | **Prepared** | The package exists and is internally consistent | This skill |
 | **Awaiting decision** | It is in front of an accountable person | Them |
-| **Approved** | A decision was recorded through an authenticated interface, binding this exact package | Them, elsewhere |
+| **Approved** | A decision was recorded through an authenticated interface, binding this exact package | Them, signed in as themselves |
 
-**This skill produces the first and never the third.** It cannot approve a commitment, and
-assembling a package is not committing to one. Say so plainly when asked — including when the
-question assumes otherwise, which is the moment it matters.
+**This skill produces the first and never decides the third.** It cannot approve a commitment,
+and assembling a package is not committing to one. Say so plainly when asked — including when the
+question assumes otherwise, which is the moment it matters. The approval is the accountable
+person's decision. When they have made it, this skill can carry it to the graph in their own
+session, as their approval, after they have seen exactly what will be recorded (below). That
+records their decision; it does not make one.
 
 Label the output **prepared**. Do not also call it **awaiting decision** unless its
 placement before the accountable person is established. Explain subsequent states
@@ -391,6 +394,37 @@ decision would make it approved. No badge, status line or summary may read as ap
 authoritative decision service is unavailable, that is a limitation to report, never grounds for
 treating the package as approved in the meantime. Development is blocked on the decision, not on
 the package being finished.
+
+### Recording a GO
+
+When the accountable person has decided **GO** and wants it recorded, read
+`references/commitment-record.md` and follow it. In short:
+
+- **Only a package that is ready for commitment** is recorded. Every argument comes from the
+  package or the person; a missing one stops the call and is named, never filled in.
+- **The approval binds a contract,** `commitments/<opportunity>/contract.json`, written from the
+  package in GovKit's format. Its digests are GovKit's to produce; never compute or copy one by
+  hand, and do not approve a contract GovKit has not sealed.
+- **Preview, then one explicit yes.** Call `approve_commitment` with `dry_run` first and show the
+  record as it would be stored. Write only after a yes to that preview, with the same
+  idempotency key. A yes given before the preview is not that yes.
+- **The approver is whoever is signed in.** Never pass an identity, even a named one; when
+  someone else made the call, they record it in their own session. Never check roles yourself:
+  the engine refuses who may not approve.
+- **A refusal records nothing.** Say what it means and what would resolve it; never work around
+  it or mark the package approved meanwhile.
+- **Approved is not ready to build.** Work in a repository is authorized only once its baseline is
+  indexed with every selected identifier. After the write, read `get_commitment` and report its
+  answer for each repository; never say Development is cleared from the write alone. Save the id
+  the engine assigned to `commitments/<opportunity>/commitment.json`, never inside the contract.
+- **Without the commitment tools,** the decision cannot be recorded from here. Say so, keep the
+  package prepared, and offer the decision written up for the approver, marked not recorded.
+- **A NO-GO or REVISE is not recorded in the graph,** which cannot hold one yet. Write it up in the
+  viability brief (the failed assumption; or what must change and where the work goes back to),
+  say it is not recorded, and never call a commitment tool for it.
+- **Moving to a newer baseline is a replacement** (`replace_commitment`), and withdrawing is
+  `invalidate_commitment`. Both are the person's decision, with the same preview and yes. A stale
+  package is a reason to offer a replacement, never to make one.
 
 ---
 

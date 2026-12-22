@@ -32,7 +32,9 @@ aipos-rapid-validation/
 │   ├── feasibility-spike.md        5
 │   ├── eval-stub-brief.md          6
 │   ├── viability-brief.md          7
-│   └── commitment-package.md       the proposed commitment, written on a GO
+│   ├── commitment-package.md       the proposed commitment, written on a GO
+│   ├── baseline-publish.md         which repository, and what it needs to publish a baseline
+│   └── commitment-record.md        recording the person's GO in the graph, preview first
 └── scripts/
     └── check_validate_artifacts.py structure check for validation/<opportunity>/ in a spec repo
 ```

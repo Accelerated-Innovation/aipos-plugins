@@ -9,6 +9,38 @@ and listed on the [releases page](https://github.com/Accelerated-Innovation/aipo
 The sections below say what an existing user must do when updating to a
 version. The earlier [1.0.1 release record](release-check.md) is historical.
 
+## Updating to 1.20.0
+
+`aipos-rapid-validation` can now record the decision at the validation gate in the Product
+Definition Graph (AI-985). Before, a GO was a line in the viability brief and nothing recorded it.
+
+- **Recording a GO**: a new `references/commitment-record.md`. The skill writes the contract the
+  approval binds, `commitments/<opportunity>/contract.json`, from the commitment package in
+  GovKit's behavior-contract format, and calls `approve_commitment` with `dry_run` first. It
+  shows the record as it would be stored and writes only on the person's explicit yes to that
+  preview, with the same idempotency key. The approver is whoever is signed in: no identity is
+  ever passed, and the skill checks no role. Each refusal is explained and nothing is claimed.
+- **Read back**: after a write the skill reads `get_commitment` and reports, for each repository,
+  whether the commitment authorizes work. It never calls an approval ready to build on its own.
+  The engine's id is saved to `commitments/<opportunity>/commitment.json`, with the contract.
+- **Replace and withdraw**: moving to a newer baseline is `replace_commitment`, with a contract
+  of its own under `commitments/<opportunity>-<n>/`; withdrawing is `invalidate_commitment`.
+  Both are previewed and need the same yes.
+- **NO-GO and REVISE**: the graph cannot record them yet. The viability brief names the failed
+  assumption, or what must change and where the work goes back to, and says the decision is not
+  recorded in the graph.
+- **The three states**: the skill still never decides an approval. It can carry the accountable
+  person's decision, in their own session, after they have seen what will be recorded.
+
+**What it needs.** The engine's commitment tools are switched off until these evals pass, so
+until the engine's owner turns them on the skill says the decision cannot be recorded. The
+contract's digests come from GovKit; until GovKit can produce them from the command line, the
+skill says the contract is not sealed and does not approve.
+
+**Migration.** None. Commitment packages from 1.18 and 1.19 are what the contract is written from. A GO
+recorded some other way before 1.20 has no `commitment.json`; add one with the id the engine
+assigned.
+
 ## Updating to 1.19.0
 
 Feature creation, refinement and readiness can use the [version 2 evaluation handoff](../plugins/aipos/references/evaluation-v2/README.md) with compatible backend and CLI consumers. Install the validator dependencies before offline review. The map and metrics also accept older packages. No installed package is converted automatically.
