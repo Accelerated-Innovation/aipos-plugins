@@ -1,0 +1,295 @@
+{
+  "contract": "persona-set.v1",
+  "product": "Support response assistant",
+  "source": {
+    "mode": "supplied",
+    "synthetic": true,
+    "captured_at": "2026-12-24T10:00:00+00:00",
+    "note": "Five interview notes, made up for this example."
+  },
+  "personas": [
+    {
+      "id": "support-team-lead",
+      "type": "user",
+      "primary": true,
+      "role": "Support team lead",
+      "status": "draft",
+      "summary": {
+        "text": "Runs a shift of support agents and answers for reply times. Needs to see which tickets can't wait.",
+        "basis": "E",
+        "refs": [
+          "interview-01",
+          "interview-02"
+        ]
+      },
+      "quote": {
+        "text": "I triage by scrolling.",
+        "ref": "interview-02"
+      },
+      "snapshot": [
+        {
+          "label": "Team",
+          "text": "8 to 12 agents",
+          "basis": "E",
+          "refs": [
+            "interview-01"
+          ]
+        },
+        {
+          "label": "Industry",
+          "text": "Business software",
+          "basis": "E",
+          "refs": [
+            "interview-02"
+          ]
+        },
+        {
+          "label": "Experience",
+          "text": "Promoted from agent",
+          "basis": "I",
+          "refs": [
+            "interview-01"
+          ]
+        },
+        {
+          "label": "Company size",
+          "text": "200 to 1,000 people",
+          "basis": "A",
+          "refs": []
+        }
+      ],
+      "sections": {
+        "job": [
+          {
+            "text": "Get the most urgent tickets answered before the reply deadline",
+            "basis": "E",
+            "refs": [
+              "interview-01"
+            ]
+          }
+        ],
+        "goals": [
+          {
+            "text": "Meet the four-hour reply target every shift",
+            "basis": "E",
+            "refs": [
+              "interview-01"
+            ]
+          },
+          {
+            "text": "Give new agents easier tickets first",
+            "basis": "E",
+            "refs": [
+              "interview-03"
+            ]
+          }
+        ],
+        "frustrations": [
+          {
+            "text": "The shared inbox shows no order of urgency",
+            "basis": "E",
+            "refs": [
+              "interview-02"
+            ]
+          },
+          {
+            "text": "Finds out about missed deadlines the next morning",
+            "basis": "E",
+            "refs": [
+              "interview-01"
+            ]
+          },
+          {
+            "text": "Spends the first hour of a shift sorting by hand",
+            "basis": "I",
+            "refs": [
+              "interview-02"
+            ]
+          }
+        ],
+        "today": [
+          {
+            "text": "Sorts tickets by hand in a shared inbox",
+            "basis": "E",
+            "refs": [
+              "interview-02"
+            ]
+          },
+          {
+            "text": "Keeps a spreadsheet of overdue tickets",
+            "basis": "E",
+            "refs": [
+              "interview-03"
+            ]
+          }
+        ],
+        "success": [
+          {
+            "text": "No ticket passes its deadline without someone deciding to let it",
+            "basis": "I",
+            "refs": [
+              "interview-01"
+            ]
+          }
+        ],
+        "scenario": [
+          {
+            "text": "Monday morning, 90 new tickets and two agents out sick",
+            "basis": "E",
+            "refs": [
+              "interview-03"
+            ]
+          }
+        ],
+        "information": [
+          {
+            "text": "Asks other team leads in a chat group",
+            "basis": "E",
+            "refs": [
+              "interview-03"
+            ]
+          }
+        ],
+        "channels": [
+          {
+            "text": "In-app messages during a shift, email outside it",
+            "basis": "A",
+            "refs": []
+          }
+        ]
+      },
+      "traits": [
+        {
+          "low": "New to software",
+          "high": "Expert",
+          "value": 4,
+          "basis": "I",
+          "refs": [
+            "interview-03"
+          ]
+        },
+        {
+          "low": "Improvises",
+          "high": "Plans ahead",
+          "value": 2,
+          "basis": "I",
+          "refs": [
+            "interview-02"
+          ]
+        }
+      ],
+      "open_questions": [
+        {
+          "text": "How does the job change for teams that cover weekends?",
+          "owner": "Product Manager"
+        }
+      ]
+    },
+    {
+      "id": "head-of-support",
+      "type": "buyer",
+      "primary": false,
+      "role": "Head of Support",
+      "status": "draft",
+      "summary": {
+        "text": "Owns the support budget and reports reply times to the leadership team.",
+        "basis": "E",
+        "refs": [
+          "interview-04"
+        ]
+      },
+      "snapshot": [
+        {
+          "label": "Reports to",
+          "text": "Chief Operating Officer",
+          "basis": "E",
+          "refs": [
+            "interview-04"
+          ]
+        },
+        {
+          "label": "Budget",
+          "text": "Approves tools without Finance up to a limit",
+          "basis": "A",
+          "refs": []
+        }
+      ],
+      "sections": {
+        "job": [
+          {
+            "text": "Hold reply times steady while ticket volume grows",
+            "basis": "E",
+            "refs": [
+              "interview-04"
+            ]
+          }
+        ],
+        "goals": [
+          {
+            "text": "Grow without hiring at the same rate",
+            "basis": "E",
+            "refs": [
+              "interview-04"
+            ]
+          }
+        ],
+        "frustrations": [
+          {
+            "text": "Can't explain why some weeks go badly",
+            "basis": "E",
+            "refs": [
+              "interview-05"
+            ]
+          }
+        ],
+        "today": [
+          {
+            "text": "Reads a weekly report built by hand",
+            "basis": "E",
+            "refs": [
+              "interview-05"
+            ]
+          }
+        ],
+        "criteria": [
+          {
+            "text": "Works with the ticket system they already have",
+            "basis": "E",
+            "refs": [
+              "interview-04"
+            ]
+          },
+          {
+            "text": "Shows results within one quarter",
+            "basis": "A",
+            "refs": []
+          }
+        ],
+        "objections": [
+          {
+            "text": "Agents may not trust an AI's order of priority",
+            "basis": "E",
+            "refs": [
+              "interview-05"
+            ]
+          }
+        ],
+        "influencers": [
+          {
+            "text": "Security team reviews any tool that reads customer messages",
+            "basis": "E",
+            "refs": [
+              "interview-04"
+            ]
+          }
+        ]
+      },
+      "open_questions": [
+        {
+          "text": "What is the approval limit before Finance is involved?",
+          "owner": "Go-to-market Lead"
+        }
+      ]
+    }
+  ]
+}
