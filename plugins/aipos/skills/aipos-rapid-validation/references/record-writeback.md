@@ -104,6 +104,13 @@ A recorded commitment adds one more, at the path GovKit's gates read (see
 commitments/<opportunity>/commitment.json          the id the engine assigned, after a recorded GO
 ```
 
+An AI product checked against its risk tier by `aipos-ai-assurance` adds two more, in `validation/<opportunity>/`:
+
+```
+validation/<opportunity>/eval_criteria.yaml         the evaluation draft
+validation/<opportunity>/conformance.md             the conformance check
+```
+
 `<opportunity>` is the opportunity's name in lowercase kebab case (`setup-blueprint`). Choose it
 once and keep it for the opportunity's whole life; the record identifier goes inside the
 documents, not in the path. Feature packages stay under `features/` and are referred to from

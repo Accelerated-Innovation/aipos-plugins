@@ -486,3 +486,69 @@ def test_the_command_exits_one_and_names_each_finding(tmp_path):
 def test_the_command_exits_two_without_a_folder(tmp_path):
     assert _run(str(tmp_path / "absent")).returncode == 2
     assert _run().returncode == 2
+
+
+# Rule 12 — the conformance check, when present.
+def _conforming(tmp_path):
+    folder = _copy(tmp_path, "go")
+    shutil.copy(FIXTURES / "conformance.md", folder)
+    return folder
+
+
+def test_a_set_with_a_conformance_check_passes(checker, tmp_path):
+    assert checker.check(_conforming(tmp_path)) == []
+
+
+def test_another_document_may_use_a_conformance_section_name(checker, tmp_path):
+    folder = _conforming(tmp_path)
+    _edit(folder, "viability-brief.md", "## Next", "## Evaluation notes\nSee the conformance check.\n\n## Next")
+    assert checker.check(folder) == []
+
+
+def test_a_conformance_check_missing_a_section_fails(checker, tmp_path):
+    folder = _conforming(tmp_path)
+    _edit(folder, "conformance.md", "## Sign-offs", "## Approvals")
+    assert "missing-heading" in _rules(checker, folder)
+
+
+@pytest.mark.parametrize("bad", ["**Status:** Ready, 2026-12-04", "**Status:** 2026-12-04"])
+def test_a_conformance_status_that_is_not_met_or_not_met_fails(checker, tmp_path, bad):
+    folder = _conforming(tmp_path)
+    _edit(folder, "conformance.md", "**Status:** Met, 2026-12-04", bad)
+    assert _rules(checker, folder) == ["status-not-stated"]
+
+
+@pytest.mark.parametrize("old, new", [
+    ("| Every blocking criterion passes | yes |", "| Every blocking criterion passes | not met: red-team not run |"),
+    ("Signed by Sam Okafor (Security lead) on 2026-12-04, as stated by Sam Okafor", "Not signed"),
+])
+def test_met_with_an_open_requirement_fails(checker, tmp_path, old, new):
+    folder = _conforming(tmp_path)
+    _edit(folder, "conformance.md", old, new)
+    assert _rules(checker, folder) == ["met-with-open-requirement"]
+
+
+def test_not_met_with_open_requirements_passes(checker, tmp_path):
+    folder = _conforming(tmp_path)
+    _edit(folder, "conformance.md", "**Status:** Met, 2026-12-04", "**Status:** Not met, 2026-12-04")
+    _edit(folder, "conformance.md", "| Every required sign-off recorded | yes |", "| Every required sign-off recorded | not met: Security |")
+    _edit(folder, "conformance.md", "Signed by Sam Okafor (Security lead) on 2026-12-04, as stated by Sam Okafor", "Not signed")
+    assert checker.check(folder) == []
+
+
+@pytest.mark.parametrize("bad", [
+    "Signed by Sam Okafor on 2026-12-04, as stated by Sam Okafor",
+    "Signed by Sam Okafor (Security lead), as stated by Sam Okafor",
+    "Signed by Sam Okafor (Security lead) on 2026-12-04",
+    "Signed by Security",
+])
+def test_a_sign_off_without_who_role_date_and_source_fails(checker, tmp_path, bad):
+    folder = _conforming(tmp_path)
+    _edit(folder, "conformance.md", "Signed by Sam Okafor (Security lead) on 2026-12-04, as stated by Sam Okafor", bad)
+    assert _rules(checker, folder) == ["sign-off-incomplete"]
+
+
+def test_a_conformance_citation_with_no_definition_fails(checker, tmp_path):
+    folder = _conforming(tmp_path)
+    _edit(folder, "conformance.md", "areas the intake rated low.", "areas the intake rated low; see U99.")
+    assert "undefined-item" in _rules(checker, folder)

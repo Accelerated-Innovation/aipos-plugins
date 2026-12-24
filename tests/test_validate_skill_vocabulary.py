@@ -27,6 +27,7 @@ VALIDATE_SKILLS = (
     "aipos-feature-create",
     "aipos-feature-refine",
     "aipos-feature-slice",
+    "aipos-ai-assurance",
 )
 
 BANNED = {

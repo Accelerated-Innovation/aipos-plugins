@@ -24,6 +24,11 @@ What survives into Development is the *thinking*: the dimensions that mattered, 
 modes found, the thresholds argued over. Those become inputs to the real evaluation
 criteria later.
 
+Before the validation gate, an AI product is also checked against its risk tier.
+`aipos-ai-assurance` does that: it reads the tier from the company's use case intake, turns this
+stub into an evaluation whose blocking criteria follow the tier, and adds a red-team set. The
+numbers stay the ones set here; that skill never changes them.
+
 ## Interview the PM
 
 1. **What does a great output look like — and a merely acceptable one?** Ask for a real
