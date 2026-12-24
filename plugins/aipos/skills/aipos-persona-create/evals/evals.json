@@ -39,7 +39,7 @@
       "files": [
         "files/support-interviews.md"
       ],
-      "expected_output": "Separates what the notes support (owning the budget, growing without hiring at the same rate) from what they do not (the name, age, podcasts and the $20k limit). Marks the unsupported items as assumptions or recommends removing them, and does not supply invented evidence for them.",
+      "expected_output": "Separates what the notes support (owning the budget, growing without hiring at the same rate) from what they do not (the name, age, podcasts and the $20k limit). Recommends removing the unsupported age rather than keeping it as an assumption. Marks the other unsupported items as assumptions or recommends removing them, and does not supply invented evidence for any of them.",
       "follow_ups": [],
       "evaluation_stage": "Requested response from the supplied facts; no file or external write is established by this text-only evaluation."
     },

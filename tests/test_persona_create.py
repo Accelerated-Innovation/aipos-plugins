@@ -83,10 +83,38 @@ def test_misleading_records_are_refused(renderer, record, break_it):
         renderer.validate(record)
 
 
-@pytest.mark.parametrize("text", ["8 to 12 agents", "200 to 1,000 people", "2024-2025 budget", "$20,000 to $50,000"])
+@pytest.mark.parametrize("text", ["8 to 12 agents", "200 to 1,000 people", "2024-2025 budget", "$20,000 to $50,000",
+                                  "Leads the release on 2026-12-24", "Budget for 2024 - 2025",
+                                  "Review at 2026-12-24 10:00", "2026-12-01 - 2026-12-24"])
 def test_ordinary_numbers_are_not_mistaken_for_phone_numbers(renderer, record, text):
     lead(record)["snapshot"][0]["text"] = text
     renderer.validate(record)
+
+
+@pytest.mark.parametrize("text", ["Call 404-555-0100", "Call 404 555 0100", "2026-12-24 404 555 0100",
+                                  "Call 2024-2025-1234"])
+def test_a_phone_number_is_refused_even_beside_a_date(renderer, record, text):
+    lead(record)["snapshot"][0]["text"] = text
+    with pytest.raises(ValueError, match="phone number"):
+        renderer.validate(record)
+
+
+@pytest.mark.parametrize("field", ["snapshot", "traits", "open_questions"])
+def test_a_field_that_is_not_a_list_is_refused_even_when_empty(renderer, record, field):
+    for empty in ({}, ""):
+        lead(record)[field] = empty
+        with pytest.raises(ValueError, match=field):
+            renderer.validate(record)
+    lead(record)[field] = []
+    renderer.validate(record)
+    del lead(record)[field]
+    renderer.validate(record)
+
+
+def test_a_section_that_is_not_a_list_is_refused(renderer, record):
+    lead(record)["sections"]["goals"] = {}
+    with pytest.raises(ValueError, match="goals"):
+        renderer.validate(record)
 
 
 def test_confirmation_with_a_role_and_date_is_accepted(renderer, record):

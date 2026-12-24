@@ -52,7 +52,11 @@ TYPES = {
 SENSITIVE = re.compile(r"\b(gender|sex|race|ethnicity|religion|health|disability|sexual orientation|"
                        r"politic\w*|nationality)\b", re.I)
 NEEDS_EVIDENCE = re.compile(r"\b(age|education|location|marital status|family|children)\b", re.I)
-CONTACT = re.compile(r"[\w.+-]+@[\w-]+\.\w+|(?<![\w-])\+?\d[\d ().-]{8,}\d(?![\w-])")
+# ISO dates and year ranges have the shape of a phone number, so they are let through by name.
+_DAY = r"(?:19|20)\d\d(?:-(?:0[1-9]|1[0-2])-(?:0[1-9]|[12]\d|3[01]))?"
+CONTACT = re.compile(r"[\w.+-]+@[\w-]+\.\w+|(?<![\w-])(?!" + _DAY + r"(?: ?- ?" + _DAY + r")*(?![\w-]))"
+                     r"\+?\d[\d ().-]{8,}\d(?![\w-])")
+GENERIC_ROLES = ["user", "users", "customer", "customers"]
 
 
 def layout(kind: str) -> list:
@@ -64,6 +68,15 @@ def _text(value: object, where: str) -> str:
         raise ValueError(f"{where}: needs text")
     if CONTACT.search(value):
         raise ValueError(f"{where}: looks like it holds an email address or phone number; remove it")
+    return value
+
+
+def _list(value: object, where: str) -> list:
+    """A missing field is an empty list. Anything else that is not a list would break the page."""
+    if value is None:
+        return []
+    if not isinstance(value, list):
+        raise ValueError(f"{where}: must be a list")
     return value
 
 
@@ -116,7 +129,7 @@ def validate(record: dict) -> dict:
         who = p["id"]
         if p.get("type") not in TYPES:
             raise ValueError(f"{who}: type must be one of {sorted(TYPES)}")
-        if _text(p.get("role"), f"{who}.role").strip().lower() in {"user", "users", "customer", "customers"}:
+        if _text(p.get("role"), f"{who}.role").strip().lower() in GENERIC_ROLES:
             raise ValueError(f"{who}: name a specific role, not {p['role']!r}")
         if p.get("illustrative_name") is not None:
             _text(p["illustrative_name"], f"{who}.illustrative_name")
@@ -126,7 +139,7 @@ def validate(record: dict) -> dict:
             _text(quote.get("text"), f"{who}.quote")
             if mode == "described" or not str(quote.get("ref") or "").strip():
                 raise ValueError(f"{who}.quote: a quote needs the source that contains it")
-        for i, fact in enumerate(p.get("snapshot") or []):
+        for i, fact in enumerate(_list(p.get("snapshot"), f"{who}.snapshot")):
             where = f"{who}.snapshot[{i}]"
             _claim(fact, where, mode)
             label = _text(fact.get("label"), f"{where}.label")
@@ -139,9 +152,9 @@ def validate(record: dict) -> dict:
         if unknown:
             raise ValueError(f"{who}: sections not used for a {p['type']} persona: {sorted(unknown)}")
         for key, claims in sections.items():
-            for i, claim in enumerate(claims):
+            for i, claim in enumerate(_list(claims, f"{who}.{key}")):
                 _claim(claim, f"{who}.{key}[{i}]", mode)
-        traits = p.get("traits") or []
+        traits = _list(p.get("traits"), f"{who}.traits")
         if len(traits) > 5:
             raise ValueError(f"{who}: at most five scales")
         for i, trait in enumerate(traits):
@@ -151,7 +164,7 @@ def validate(record: dict) -> dict:
             if isinstance(trait.get("value"), bool) or trait.get("value") not in (1, 2, 3, 4, 5):
                 raise ValueError(f"{where}: value must be a whole number from 1 to 5")
             _basis(trait, where, mode)
-        for i, question in enumerate(p.get("open_questions") or []):
+        for i, question in enumerate(_list(p.get("open_questions"), f"{who}.open_questions")):
             _text(question.get("text"), f"{who}.open_questions[{i}]")
             _text(question.get("owner"), f"{who}.open_questions[{i}].owner")
         if p.get("status") not in {"draft", "confirmed"}:
@@ -203,7 +216,10 @@ def markdown(record: dict) -> str:
 
 def render(record: dict) -> str:
     view = {"record": record, "layout": {k: [[key, title] for key, title in layout(k)] for k in TYPES},
-            "types": {k: v[0] for k, v in TYPES.items()}}
+            "types": {k: v[0] for k, v in TYPES.items()},
+            # The page applies these to edits, so it never saves a line this script would refuse.
+            "rules": {"contact": CONTACT.pattern, "needs_evidence": NEEDS_EVIDENCE.pattern,
+                      "generic_roles": GENERIC_ROLES}}
     # "<" is escaped so no text in the record can close the script element.
     data = json.dumps(view, ensure_ascii=False).replace("<", "\\u003c")
     page = (ASSETS / "template.html").read_text(encoding="utf-8")

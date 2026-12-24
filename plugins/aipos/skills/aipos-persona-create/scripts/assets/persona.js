@@ -15,8 +15,18 @@ const mark = (claim) => {
   const node = el("b", `mark ${claim.basis}`, claim.basis);
   node.title = MEANING[claim.basis] + (claim.refs?.length ? `: ${claim.refs.join(", ")}` : "");
   node.setAttribute("aria-label", node.title);
+  if (claim.refs?.length) node.dataset.refs = claim.refs.join(", "); // printed beside the mark
   return node;
 };
+const CONTACT = new RegExp(view.rules.contact), NEEDS_EVIDENCE = new RegExp(view.rules.needs_evidence, "i");
+// Why the renderer would refuse this edit, or null.
+const refusal = (claim, key, value) => {
+  if (CONTACT.test(value)) return "That looks like it holds an email address or phone number.";
+  if (key === "role" && view.rules.generic_roles.includes(value.toLowerCase())) return `Name a specific role, not "${value}".`;
+  if (NEEDS_EVIDENCE.test(claim.label || "")) return `"${claim.label}" is included only when a source supports it. Change it in the record, with its source.`;
+  return null;
+};
+const notice = (text) => { $("notice").textContent = text; $("notice").hidden = !text; };
 // An edited line no longer says what its source said, so its mark drops to an assumption.
 const editable = (p, claim, key = "text") => {
   const node = el("span", "", claim[key]);
@@ -26,6 +36,9 @@ const editable = (p, claim, key = "text") => {
     const value = node.textContent.trim();
     if (!value) { node.textContent = claim[key]; return; }
     if (value === claim[key]) return;
+    const why = refusal(claim, key, value);
+    if (why) { node.textContent = claim[key]; notice(`Edit not kept. ${why}`); return; }
+    notice("");
     claim[key] = value;
     if ("basis" in claim) { claim.basis = "A"; claim.refs = []; }
     p.status = "draft"; delete p.confirmed_by; // whoever confirmed it did not confirm this wording
@@ -101,7 +114,9 @@ function card(p, index) {
 function draw() {
   $("product").textContent = `Personas for ${record.product}`;
   const s = record.source;
-  $("provenance").textContent = `${{ connected: "From graph reads", supplied: "From supplied evidence", described: "From a description only" }[s.mode]}${s.synthetic ? ", synthetic" : ""}. Captured ${s.captured_at.slice(0, 10)}.${s.note ? ` ${s.note}` : ""}`;
+  const fresh = Date.now() - Date.parse(s.captured_at) <= 24 * 60 * 60 * 1000;
+  const stale = fresh ? "" : ` This capture is more than 24 hours old: ${s.mode === "connected" ? "re-read the graph" : "check the source again"} before relying on it.`;
+  $("provenance").textContent = `${{ connected: "From graph reads", supplied: "From supplied evidence", described: "From a description only" }[s.mode]}${s.synthetic ? ", synthetic" : ""}. Captured ${s.captured_at.slice(0, 10)}.${s.note ? ` ${s.note}` : ""}${stale}`;
   $("tabs").replaceChildren(...(record.personas.length < 2 ? [] : record.personas.map((p, i) => {
     const tab = el("button", "", p.role + (p.primary ? " (primary)" : ""));
     tab.setAttribute("aria-current", String(i === current));

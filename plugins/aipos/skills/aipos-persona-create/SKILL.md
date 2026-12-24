@@ -53,8 +53,8 @@ way to save a persona to the graph, so a confirmed persona is a document the tea
    order in `references/persona-record.md`. When the session can write files and run Python, also
    save the record and run `python3 scripts/render_persona.py <personas.json> -o <personas.html>`
    (resolve `scripts/` against this skill's own folder). The page is an **offline HTML file** to
-   open in a browser, under `../../references/panel-contract.md`: the user can edit any line,
-   save it as a PDF, or download Markdown or the edited record. If the renderer refuses the
+   open in a browser, under `../../references/panel-contract.md`: the user can edit any line (an
+   edit the renderer would refuse is not kept, and the page says why), save it as a PDF, or download Markdown or the edited record. If the renderer refuses the
    record, fix what it names.
 7. **Take edits back.** A line the user rewrites becomes `[A]` unless they give a source for it.
    Tell them which lines changed marks. Re-render from the updated record.
