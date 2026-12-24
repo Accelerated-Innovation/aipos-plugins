@@ -47,6 +47,7 @@ import json
 import pathlib
 import random
 import re
+import statistics
 import sys
 import time
 
@@ -404,6 +405,24 @@ def join_turns(turns: list[str], follow_ups: list[str] | None = None) -> str:
     if len(turns) == 1:
         return turns[0]
     return json.dumps(conversation, ensure_ascii=False)
+
+
+def turn_words(answers: list[str]) -> list[int]:
+    """Words in each assistant turn.
+
+    Recorded, never graded: a judge is a poor counter, and how long a coaching
+    reply should be is a judgement for whoever reads the comparison.
+    """
+    return [len(answer.split()) for answer in answers]
+
+
+def reply_length_summary(rows: list[dict]) -> str | None:
+    """Median and longest assistant turn, or None when no row recorded lengths."""
+    counts = [n for r in rows for n in r.get("turn_words") or []]
+    if not counts:
+        return None
+    return (f"reply length: median {statistics.median(counts):.0f} words, "
+            f"longest {max(counts)} ({len(counts)} turns)")
 
 
 def case_key(case: dict, rep: int) -> str:
@@ -766,6 +785,7 @@ async def run_case(client, skill_dir, case, rep, args, sem, paths) -> None:
         "missed": verdict["missed"],
         "latency_s": round(time.monotonic() - started, 2),
         "turns": len(answers),
+        "turn_words": turn_words(answers),
         "follow_ups": follow_ups,
         "evaluation_stage": case.get("evaluation_stage"),
         "subject_max_tokens": subject_max_tokens,
@@ -913,6 +933,8 @@ async def main_async(args) -> int:
     print(f"\n{passed}/{len(rows)} passed"
           + (f", {len(skipped)} skipped" if skipped else "")
           + (f", {len(unresolved)} unresolved error(s) — see errors.jsonl" if unresolved else ""))
+    if summary := reply_length_summary(rows):
+        print(summary)
     print(f"traces: {paths['traces']}")
     if skipped:
         print("Skipped cases were not graded. Do not read this as a pass for them.")

@@ -66,6 +66,10 @@ Both budgets are recorded, and budget changes invalidate cached comparisons.
 2. **Judge call** — a second model reads the prompt, the response and the `expected_output`
    rubric, and returns a structured verdict: `passed`, `score`, `met`, `missed`, `reasoning`.
 
+Each result also records `turn_words`, the length of every assistant turn, and the run prints
+the median and the longest. It is reported, not graded: compare it between variants when a
+change is meant to make coaching shorter.
+
 Structured outputs, not "reply with only JSON" — free-text JSON fails on unescaped quotes in
 reasoning often enough to matter.
 
