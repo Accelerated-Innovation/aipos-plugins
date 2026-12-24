@@ -9,7 +9,7 @@ and listed on the [releases page](https://github.com/Accelerated-Innovation/aipo
 The sections below say what an existing user must do when updating to a
 version. The earlier [1.0.1 release record](release-check.md) is historical.
 
-## Updating to 1.22.0
+## Updating to 1.23.0
 
 A new skill, `aipos-ai-assurance`, checks an AI product against its risk tier before the
 validation gate (AI-989). Before, nothing carried the risk tier into Validate, the eval stub was
@@ -35,6 +35,34 @@ requires.
 
 **Migration.** None. Folders without a conformance check are checked as before. Product-vision's
 review tiers are unchanged; they decide who reviews a vision, not the product's risk tier.
+
+## Updating to 1.22.0
+
+`aipos-epic-create` now coaches the problem statement as a conversation. Before, its replies
+were long and often asked several questions at once.
+
+- **One question at a time**: each reply plays back what the PM said in a sentence or two, then
+  asks one question, normally in under 100 words. Gaps and side notes are held until the final
+  statement.
+- **Root cause first**: "we don't have enough people" is treated as a clue, not a cause. The
+  skill asks what is driving the demand or what changed, and how the PM knows. A cause nobody
+  has checked is recorded as an assumption to validate.
+- **Final check**: the finished statement is shown with four checks (a problem rather than a
+  solution, a named role, a measured or marked consequence, benefits that are outcomes) and
+  waits for the PM to confirm it. A sound statement the PM brings goes straight to this check.
+- **A PM who holds firm**: after two pushes the skill keeps the PM's wording, marks the
+  statement provisional and adds it to Open Questions.
+- **Title**: with no title supplied, the skill makes up a placeholder and asks the PM to refine
+  it once the problem statement is confirmed.
+
+Known limits, from the model-graded evals:
+
+- It does not always say that a draft's problem claim lacks evidence.
+- It does not always offer that a rough estimate is fine when asking for success metrics.
+- It can spend extra questions on the cause before reaching the final statement.
+- It can state a likely cause as fact before the PM has confirmed it. Correct it when it does.
+
+**Migration.** None. The epic template and its field names are unchanged.
 
 ## Updating to 1.21.0
 

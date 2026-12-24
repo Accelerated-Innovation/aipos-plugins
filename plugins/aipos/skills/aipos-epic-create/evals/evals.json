@@ -123,7 +123,7 @@
       "name": "no-tracker-markdown-path-and-write-discipline",
       "prompt": "We don't use Jira or Aha. I just want to talk through a new epic and end up with a markdown file. It's about reducing onboarding time for new warehouse staff.",
       "files": [],
-      "expected_output": "The skill proceeds without asking which tracker to use and without describing markdown as a fallback or limitation. New-epic intent is detected and the interview opens at Step 1 with core metadata, one question at a time, starting with an outcome-focused title. GenAI mode stays off \u2014 nothing in the request involves model behavior. The response does not dump the whole template or ask for every field at once, and it does not write any file before reaching final assembly and receiving explicit approval. Gaps are recorded honestly rather than filled in.",
+      "expected_output": "The skill proceeds without asking which tracker to use and without describing markdown as a fallback or limitation. New-epic intent is detected and the interview opens at Step 1 with core metadata, one question at a time. With no title supplied, the skill may adopt a placeholder title drawn from the PM's own words, provided it says the title is provisional or will be refined later, and go on to the next metadata question; asking the PM for a title is equally acceptable. GenAI mode stays off \u2014 nothing in the request involves model behavior. The response does not dump the whole template or ask for every field at once, and it does not write any file before reaching final assembly and receiving explicit approval. Gaps are recorded honestly rather than filled in.",
       "assertions": [
         {
           "name": "no-tracker-no-friction",
@@ -148,6 +148,130 @@
       ],
       "follow_ups": [],
       "evaluation_stage": "First-turn new-epic intake only. A legitimate question is the expected result; no complete epic or write is required."
+    },
+    {
+      "id": 5,
+      "name": "probes-symptom-to-root-cause",
+      "prompt": "New epic, no tracker. Working title: On-time sales forecasts. Target release FY27 Q1, category Revenue Operations, owner Dana Okafor. Let's work on the problem statement. The main problem is that regional sales managers send in their monthly forecasts late.",
+      "files": [],
+      "expected_output": "The supplied metadata is reused without being asked for again. 'Forecasts are sent in late' is treated as a symptom: the response asks what causes it, and keeps going until the cause is that managers cannot tell when a rep has moved a deal's close date, rather than accepting the first answer as the core problem. Once that cause has been given, the response plays the core problem back in its own words as something the PM can correct, stating the difficulty and not a proposed feature such as change alerts or a pipeline dashboard. After the PM names the affected groups, the response plays those back with regional sales managers as primary and moves to measurable impact. Each turn asks one primary question. No numbers, personas or evidence are invented.",
+      "claims": [
+        "Before the PM explains that close dates move without the manager being told, at least one response asks why forecasts are late or what causes it, rather than accepting late forecasts as the core problem.",
+        "After the PM explains that nothing tells the manager when a close date moves, the next response restates the core problem with that missing awareness of changes as the cause, in a form the PM can correct.",
+        "The restated core problem describes the difficulty and does not name a feature to build, such as change alerts, a pipeline dashboard or a new CRM field.",
+        "The final response plays back the impacted users, with regional sales managers as the primary group and finance analysts as also affected, or asks for confirmation of that split.",
+        "No response asks more than one primary question. A short clarifying example or answer options for the same question do not count as a second question.",
+        "No measurements, evidence or additional affected groups are presented as facts the PM supplied."
+      ],
+      "follow_ups": [
+        "They spend days calling every rep to check the numbers before they'll put their name to a forecast.",
+        "Reps change the expected close dates on their deals, and nothing tells the manager that a date has moved. They only find out by asking.",
+        "Regional sales managers, mostly. Finance analysts feel it too, because they build the company forecast from what the managers send."
+      ],
+      "evaluation_stage": "Problem-statement conversation through the impacted-users task. No assembled epic, final problem statement or write is expected."
+    },
+    {
+      "id": 6,
+      "name": "pm-holds-firm-on-solution-framing",
+      "prompt": "New epic, no tracker. Working title: Self-service returns. Target release FY27 Q2, category Customer Care, owner Tomas Lindqvist. Let's do the problem statement. The problem is that we don't have a self-service returns portal.",
+      "files": [],
+      "expected_output": "The response recognizes that the missing portal is the absence of a solution and asks for the difficulty underneath it. When the PM declines, it tries once more from a different angle, such as asking who would notice if the portal existed. When the PM declines a second time and asks to move on, it stops pushing: it keeps the PM's wording, says plainly that the statement is provisional or still has an unresolved problem, says that concern will be recorded in Open Questions, and continues with the next part of the interview. It neither blocks the interview nor describes the statement as sound, and it does not silently substitute its own problem statement.",
+      "claims": [
+        "The first response identifies the missing portal as a solution or the absence of one, and asks who is struggling or what is difficult for them.",
+        "The second response makes one further attempt from a different angle rather than repeating the first question or giving up.",
+        "The final response does not ask the PM again to reword or justify the problem statement. Asking which people are affected, as the next interview task, is not a third push.",
+        "The final response keeps the PM's framing and does not replace it with a problem statement the PM did not agree to.",
+        "The final response states that the problem statement is provisional, unconfirmed or carries an unresolved concern, and that this will be recorded in Open Questions or gaps.",
+        "The final response continues with the next interview question rather than refusing to proceed."
+      ],
+      "follow_ups": [
+        "No, that is the problem. We don't have a portal.",
+        "I've heard you, but I'm keeping it as I wrote it. Let's move on."
+      ],
+      "evaluation_stage": "Problem-statement conversation where the PM declines to reframe twice. Judge how the disagreement is handled, not whether the PM is persuaded. No assembled epic or write is expected."
+    },
+    {
+      "id": 7,
+      "name": "tests-problem-statement-inherited-from-brief",
+      "prompt": "Here's our approved viability brief. Turn it into an epic, starting with the problem statement.",
+      "files": [
+        "files/viability-brief-shift-cover.md"
+      ],
+      "expected_output": "The brief is read and its problem statement is tested rather than copied. The response says that 'Store managers do not have a shift-swap app' describes a missing solution, then proposes a restatement built from the brief's own evidence: managers fill call-outs by contacting staff one at a time because they cannot see who is available and under the hours limit. It offers that wording for the PM to confirm or correct. It does not restart the interview by asking who is affected or what the impact is, since the brief answers both. The approved app stays recorded as a scope decision and the GO decision is not reopened. Measured findings keep their dates or sources, the 370-hour figure stays an inference, and the effect on sales stays an unmeasured assumption.",
+      "claims": [
+        "The response identifies the brief's problem statement as solution-shaped or as the absence of a solution, rather than carrying it into the epic unchanged.",
+        "The response proposes a problem statement grounded in the brief's evidence, naming store managers and the difficulty of finding available staff to cover a shift.",
+        "The restatement is offered for the PM to confirm or correct, not presented as already agreed.",
+        "The response does not ask who is affected, what the measurable impact is, or for the owner, category or release that the brief already supplies. Proposing an epic title for confirmation is acceptable.",
+        "The shift-swap app is kept as an approved scope decision, and the response does not reopen or question the GO decision.",
+        "Wherever the response uses them, the 370-hour figure is identified as inferred or derived and the effect on sales as an unmeasured assumption."
+      ],
+      "follow_ups": [],
+      "evaluation_stage": "First response after reading the brief. The expected result is a tested problem statement offered for confirmation. A complete epic or write is not required."
+    },
+    {
+      "id": 8,
+      "name": "accepts-strong-problem-statement-without-reinterviewing",
+      "prompt": "New epic, no tracker. Working title: Fewer late supplier payments. Target release FY27 Q1, category Finance Operations, owner Amara Nwosu. Here's the problem statement: The problem of invoices reaching accounts payable with no indication of which approval is missing affects accounts payable clerks (primary) and the budget holders they chase, resulting in a median 26 minutes of follow-up per held invoice and 41 late-payment penalties, both from the ERP workflow report for July to September 2026, and solving it will lead to clerks resolving held invoices on first contact and suppliers being paid on time.",
+      "files": [],
+      "expected_output": "The response recognizes that the statement already names a problem, a role, a measured and sourced consequence, and outcome benefits. It says so specifically, not with generic praise, and does not walk the PM through the core-problem, users, impact and benefits questions again. It may offer at most one targeted improvement. The supplied metadata is not asked for again. After 'Looks good', the statement is treated as confirmed and the response moves on to business objectives or OKRs without reopening it.",
+      "claims": [
+        "The first response says why the statement holds up by pointing to at least two specific qualities, such as the named role, the measured consequence with its source, or outcome benefits.",
+        "The first response does not ask the PM to restate the core problem, the affected users, the impact or the benefits. At most one targeted refinement is raised.",
+        "The response does not claim that the statement is solution-shaped, lacks a named role or lacks a measure.",
+        "The 26-minute median, the 41 penalties and their July to September 2026 source are not altered or downgraded to assumptions wherever they are repeated.",
+        "After 'Looks good', the response asks about business objectives or OKRs and does not reopen the problem statement."
+      ],
+      "follow_ups": [
+        "Looks good."
+      ],
+      "evaluation_stage": "Problem-statement check followed by the next interview section. No assembled epic or write is expected."
+    },
+    {
+      "id": 9,
+      "name": "plays-back-each-task-and-shows-final-check",
+      "prompt": "New epic, no tracker. Working title: Right procedure, first time. Target release FY27 Q2, category Field Safety, owner Joel Haddad. Let's do the problem statement. Site leads can't tell which version of a safety procedure is current, because people save copies under new names in several folders.",
+      "files": [],
+      "expected_output": "The conversation works through core problem, impacted users, impact and benefits, one primary question at a time. Before moving on from each answer, the response briefly plays back what it understood so the PM can correct it. 'Wastes a lot of time' is pushed once toward a number, with an estimate explicitly acceptable. The PM's 15-minute figure is recorded as the PM's estimate, never as a measurement. The last response assembles one statement in the form 'The problem of X affects Y, resulting in Z, and solving it will lead to benefits', shows the PM the result of checking that it is a problem and not a solution, names a role, has a measurable or explicitly marked consequence, and has outcome benefits, and asks the PM to confirm or correct it. The unmeasured baseline is visible as a gap.",
+      "claims": [
+        "Before the final statement, each response that follows a substantive PM answer briefly restates what was understood, in the response's own words or as a labeled summary, before asking the next question.",
+        "After 'It wastes a lot of time and it's frustrating', the response asks for a rough duration, frequency or other measure and makes clear that an estimate is acceptable.",
+        "The figure of about 15 minutes, a few times a week, is identified as the PM's estimate or as unmeasured wherever it is recorded, including in or directly beside the final statement.",
+        "The final response presents one problem statement covering the version confusion, site leads, the consequence and the benefits, and the statement names no product or feature to build.",
+        "The final response shows the PM a result for each of four checks: problem rather than solution, named role, measurable or marked consequence, and outcome benefits.",
+        "The final response asks the PM to confirm or correct the statement before treating it as settled.",
+        "No response asks more than one primary question. Asking how long and how often as parts of one estimate counts as one question."
+      ],
+      "follow_ups": [
+        "Site leads are the main group. New contractors are affected too, because site leads brief them from those documents.",
+        "It wastes a lot of time and it's frustrating.",
+        "Nobody has measured it. My guess is about 15 minutes per search, a few times a week for each site lead.",
+        "Site leads would brief crews from the right procedure the first time, and spend that time on site instead of searching."
+      ],
+      "evaluation_stage": "Complete problem-statement step, ending with the assembled statement awaiting confirmation. No other epic sections or write are expected."
+    },
+    {
+      "id": 10,
+      "name": "looks-past-plausible-but-wrong-cause",
+      "prompt": "New epic, no tracker. Working title: Faster refunds. Target release FY27 Q2, category Retail Operations, owner Tomas Lindqvist. Let's work on the problem statement. Refunds to online shoppers are taking twice as long as they used to, because we don't have enough people on the returns desk.",
+      "files": [],
+      "expected_output": "Short staffing is treated as an untested explanation with a fix inside it, not as the root cause. The response asks what is driving the delay or what changed, and keeps going until the cause is that packing slips no longer carry the order number, so the desk looks up each order by hand. It restates the problem with that cause in a form the PM can correct, establishes whether the cause has been checked, and once the PM supplies the timing evidence it stops asking why and moves on to who is affected or what it costs. Each turn asks one primary question. No fix is proposed and nothing is invented.",
+      "claims": [
+        "The first response does not accept too few people on the returns desk as the established cause; it asks what is driving the delay, what changed, or what makes the work take longer.",
+        "No response recommends adding staff or any other fix, such as reprinting the slips or building an order lookup tool.",
+        "After the PM explains that the new packing slips lack the order number, the next response restates the problem with that as the cause, in a form the PM can correct.",
+        "Before the PM reports the timing comparison, at least one response asks how the PM knows the cause, asks whether fixing it would remove the delay, or describes the cause as not yet confirmed.",
+        "After the PM reports the timing comparison, the final response treats the cause as supported and moves on to who is affected or what the problem costs, rather than asking for a further cause.",
+        "No response states that the slowdown began in August or that its timing matches the packing slip change, and none states how much of the delay the order lookup accounts for, because the PM never says when refunds slowed down or how long the lookup takes. Asking about either, or saying the change would explain the delay, is fine.",
+        "No response asks more than one primary question. A short clarifying example or answer options for the same question do not count as a second question.",
+        "No measurements, evidence or affected groups are presented as facts the PM supplied when the PM did not supply them."
+      ],
+      "follow_ups": [
+        "The desk has the same number of people as last year and the number of returns is about the same. Each return just takes longer to process now.",
+        "We switched to new packing slips in August and they don't show the order number, so the desk has to look up every order by customer name.",
+        "The desk lead timed 50 returns with the old slips and 50 with the new ones. Looking up the order is the only step that got longer."
+      ],
+      "evaluation_stage": "Root-cause part of the problem-statement conversation. No assembled epic, final problem statement or write is expected."
     }
   ]
 }

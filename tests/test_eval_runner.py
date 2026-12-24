@@ -666,3 +666,16 @@ def test_execution_sends_authored_replies_and_preserves_them_in_trace(runner, tm
     assert result['passed'] is True
     assert result['usage']['output_tokens'] == 3 * (len(replies) + 1)
     assert result['follow_ups'] == replies
+
+
+def test_reply_length_covers_every_assistant_turn(runner):
+    rows = [{"turn_words": runner.turn_words(["one two three", "one\n\ntwo"])},
+            {"turn_words": runner.turn_words(["word " * 10])}]
+
+    assert rows[0]["turn_words"] == [3, 2]
+    assert runner.reply_length_summary(rows) == (
+        "reply length: median 3 words, longest 10 (3 turns)")
+
+
+def test_reply_length_is_omitted_for_results_recorded_without_it(runner):
+    assert runner.reply_length_summary([{"passed": True}]) is None
