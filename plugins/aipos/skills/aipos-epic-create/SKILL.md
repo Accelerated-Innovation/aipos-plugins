@@ -62,7 +62,7 @@ here and does not require a brief first.
 
 Three rules follow, and they are the reason this skill exists rather than a template file:
 
-1. **Ask one primary question at a time.** Summarize after each major section, then default forward.
+1. **Ask one primary question at a time.** Summarize after each major section, then default forward. During the problem statement, a one-line playback replaces the section summary until the final statement.
 2. **Never write into a record without explicit approval.** For updates, modify only the sections the PM asked for — an "improve the metrics" request is not permission to rewrite the problem statement.
 3. **Never let a solution into the User Problem(s) section.** This is the single most common epic defect and the hardest to reverse: once the solution is in the problem statement, every downstream feature inherits an unexamined assumption, and nobody ever revisits it. See `../../references/problem-framing.md`.
 
@@ -180,34 +180,112 @@ For updates, **touch only the named sections.** Read the rest for context, and i
 Read the supplied brief first and reuse its title, owner, dates, category, and other
 answered fields. Ask only for missing decisions, in sequence and one at a time:
 
-1. A short, outcome-focused working title
+1. A short working title
 2. The target release or timeframe
 3. The category or product area
 4. The primary owner
 
-Titles are worth one push: *"Claims triage improvements"* names an area, not an outcome. *"Cut adjuster time-to-first-action from 9 hours to under 2"* names one. Offer a reframe once, accept the PM's answer.
+Accept the working title as given and do not critique it yet: a title can only name the outcome once the problem is known. If the PM has not given one, make up a placeholder from their own words, say you will refine it together once the problem is clear, and ask the next metadata question. Step 2 ends by coming back to it.
 
-Ask only the current metadata question; do not append separate baseline/target questions to the title question. Summarize the four once available, then proceed unless corrected.
+Ask only the current metadata question. Once the four are available, confirm them in one line and proceed unless corrected.
 
 ## Step 2 — The problem statement
 
-The core of the epic, worked through in five tasks per `../../references/problem-framing.md`:
+The core of the epic. This is a conversation, not a form: the PM should feel listened to and gently challenged, and should never have to search a reply for the question. Apply the tests in `../../references/problem-framing.md` silently and speak in plain words.
+
+### How each turn works
+
+For Tasks 1–4, every reply has two parts:
+
+1. **Play it back.** One or two sentences, in your own words, saying what you now understand. State it so the PM can correct it ("Correct me if that's off") rather than asking whether it is right, which would be a second question.
+2. **Ask one question,** and end there.
+
+Keep these replies to a short paragraph or two, normally under 100 words. No headings, tables, status lists, or explanation of the method. If the PM asks why you pushed back, show them the test.
+
+**One question means one thing to answer.** These are all two questions:
+
+- "Which roles are affected, and is there anyone I've missed?"
+- "How long does it take? And has it ever caused an incident?"
+- A question, followed by a separate decision for the PM to make in the same reply
+
+"Roughly how long, and how often?" is one estimate, so it counts as one. Offer an example or a few possible answers only when the PM seems stuck.
+
+**Hold side notes.** Missing numbers, possible extra personas, scope thoughts, and risks go on a private list. Show them once, with the final statement. Speak up sooner only when the answer just given has a structural problem, and make that your one question.
+
+An example of the rhythm:
+
+> **PM:** Technicians keep having to make second visits.
+>
+> **You:** So a job that should take one trip is taking two. What usually stops them finishing the first time?
+>
+> **PM:** They get there and don't have the right part.
+>
+> **You:** They're finding out which part they need only once they're on site; correct me if that's off. What do they know about the fault before they leave?
+
+### The five tasks
 
 | Task | Question | Watch for |
 |---|---|---|
-| **1. Core problem** | What's the main issue we're trying to solve? | A solution in problem's clothing — apply the reframing script |
-| **2. Impacted users** | Which personas experience this? | Offer workspace personas if they exist; capture new groups descriptively without creating persona records |
-| **3. Quantified impact** | What measurable impact does this have — time, cost, errors, risk, satisfaction? | Adjectives standing in for numbers |
-| **4. Benefits of solving** | What positive outcomes do you expect? | Benefits that restate the solution instead of the outcome |
-| **5. Final statement** | — | Assemble and confirm |
+| **1. Core problem** | What's the main issue we're trying to solve? | A solution in problem's clothing: use the reframing script. A symptom: find the root cause first, as described below |
+| **2. Impacted users** | Who feels this most? | "Users" or "the business" is not a role: ask which group. Offer workspace personas if they exist; capture new groups descriptively without creating persona records. Take the first group named as primary unless the PM says otherwise |
+| **3. Quantified impact** | What does this cost them: time, money, errors, risk, satisfaction? | Adjectives standing in for numbers. Push once, and say an estimate is fine. Pursue the one impact the PM raised; list the others as gaps |
+| **4. Benefits of solving** | If we solve this, what changes for them? | Benefits that restate the solution instead of the outcome |
+| **5. Final statement** | Is this the problem you want the epic to solve? | See below |
 
-The final statement follows one structure:
+Skip any task the PM or a supplied brief has already answered.
 
-> The problem of **[X]** affects **[Y]**, resulting in **[Z]**, and solving it will lead to **[benefits]**.
+### Finding the root cause
 
-Summarize after each task and proceed unless corrected. **Do not continue past Task 5 if the statement still has structural problems** — a solution embedded in the problem, no identified sufferer, or an impact nobody can measure. Everything downstream inherits this paragraph.
+The purpose of asking why is to reach what is really driving the problem before anyone assumes a fix. The first explanation is often a guess with a solution inside it. Work through these one question per turn; they replace the stopping rule in the shared reference:
 
-Lock the personas once confirmed; downstream steps and `aipos-feature-create` both use them.
+- **A shortage is a clue, not a cause.** "Not enough people, time, budget, or tools" already points at a fix. Ask what is driving the demand or making the work take longer.
+- **Look for what changed.** When the cause is unclear, ask when it started, what was different then, or where it is worst.
+- **Check that the cause explains the symptom.** If this were fixed, would the symptom go away? If not, keep going.
+- **Claim no more than the PM told you.** Do not say that dates line up, that a cause accounts for the whole effect, or that something is proven unless the PM supplied both sides of the comparison. If a match would settle it, ask: "Did the slowdown start when that changed?"
+- **Ask how the PM knows,** unless they have already said. A cause backed by something observed is a finding. A cause nobody has checked is an assumption: say so in the statement and list it in Open Questions as something to validate.
+
+Stop when the cause explains the symptom, its support is known or marked as an assumption, and it is something the epic can act on. There is no set number of whys. If the PM does not know, record the cause as unknown with the check that would settle it, and move on.
+
+> **PM:** Support is taking longer to respond. We need more reps.
+>
+> **You:** So customers are waiting longer than they used to, and the team feels stretched. What's different about the work coming in since it slowed down?
+>
+> **PM:** Calls about the new product. There are a lot of them and they run long.
+>
+> **You:** Then the slowdown may start with the new product rather than the size of the team; correct me if that's off. What are customers stuck on when they call about it?
+
+When you restate the problem with its root cause, always word it so the PM can correct it, however clear the cause seems.
+
+### Exceptions to the five tasks
+
+**When the PM brings a draft that needs work,** say in a sentence or two what is a solution, what is a constraint that belongs in Initial Scope, and what the remaining problem line lacks: a named group, a measure, or evidence. If the group is vague, make your one question who is struggling and what is hard for them.
+
+**When the PM holds firm,** push at most twice, the second time from a different angle. Then keep their wording, say in one line that the statement is provisional and why, add that to Open Questions, and ask the next task's question.
+
+**When the PM brings a finished statement,** or a brief contains one, go straight to Task 5. Test it rather than copying it. If it holds up, say specifically why and do not hunt for something to improve; raise at most one gap, the one that matters most. If it fails a check, offer a rewrite built only from the evidence supplied. An approved solution stays recorded as a scope decision; do not reopen it.
+
+### Task 5: the final statement
+
+This is the one place in Step 2 for a structured reply. Show, in order:
+
+1. The statement:
+
+   > The problem of **[X]** affects **[Y]**, resulting in **[Z]**, and solving it will lead to **[benefits]**.
+
+   Keep estimates and assumptions marked as such inside it.
+2. The check, as a four-row table with a result for each: a problem and not a solution · a named role · a consequence that is measured or explicitly marked · benefits that are outcomes.
+3. The side notes you held, one line each, as gaps for Open Questions. Leave this out if there are none.
+4. One question: whether the PM confirms the statement or wants to change it. Ask nothing else here, even if a check is only partly met; say what would strengthen it and let the PM choose.
+
+**Stop and wait for the answer.** A failed check, meaning a solution embedded in the problem, no identified sufferer, or an impact neither measured nor marked, must be fixed or carried as provisional under the holds-firm rule before moving on. Everything downstream inherits this paragraph.
+
+Once confirmed, lock the personas; later steps and `aipos-feature-create` both use them. Then come back to the title:
+
+- **You made it up:** suggest one outcome-focused title built from the confirmed statement and ask the PM to refine or accept it. That is this turn's question; Step 3 comes next.
+- **The PM supplied it, and it names an area or a solution:** offer one sharper title as a suggestion they can ignore, then ask the Step 3 question.
+- **The PM supplied it, and it names an outcome:** leave it alone and ask the Step 3 question.
+
+If the PM asks for a full draft before this point, do not raise the title in your closing message. List a made-up title as provisional in Open Questions.
 
 ## Step 3 — Business alignment
 
@@ -219,7 +297,7 @@ Map to known objectives where the workspace exposes them. Where alignment is ass
 
 > What measurable outcomes define success? Aim for three to five, each with a target.
 
-Apply the quality bar in `../../references/metrics-and-evaluation.md`: every metric needs a **baseline**, a **target**, and an **observation method**. Push for quantification, once per metric. A user-supplied estimate is acceptable when labelled as an estimate, never as a measured baseline. If the baseline genuinely isn't known, record it as a gap and say so in the epic — "we don't measure this yet" is a real finding, and often the first thing the epic should fix.
+Apply the quality bar in `../../references/metrics-and-evaluation.md`: every metric needs a **baseline**, a **target**, and an **observation method**. Push for quantification, once per metric, and say in the same message that a rough estimate is fine. A user-supplied estimate is acceptable when labelled as an estimate, never as a measured baseline. If the baseline genuinely isn't known, record it as a gap and say so in the epic — "we don't measure this yet" is a real finding, and often the first thing the epic should fix.
 
 Three to five is the guidance. Twelve metrics means nobody knows which one matters.
 
@@ -289,7 +367,7 @@ Then ask:
 
 > Would you like me to write this — to the repo epic package, the tracker record, or both? You can approve all, name specific sections, or ask for changes.
 
-Write only what is explicitly approved, following `references/tracker-adapters.md`. Close by naming the next step: `aipos-feature-create` turns this epic into features.
+Write only what is explicitly approved, following `references/tracker-adapters.md`. Close by naming the next step: `aipos-feature-create` turns this epic into features. Do this whenever you present a full epic, including a draft with gaps, even if you also ask for the next decision.
 
 ---
 
@@ -325,19 +403,19 @@ Do not:
 - Modify sections the PM did not ask you to modify, on an update
 - Add fields the epic template does not contain
 - Accept an adjective where a number belongs, without at least one push
-- Continue past the problem statement while it still has structural problems
+- Continue past the problem statement while it has a structural problem, unless the PM has held firm after two pushes and it is marked provisional
 - Set a GenAI threshold without saying that every feature will inherit it
-- Ask more than one primary question at a time
+- Ask more than one primary question at a time, or bury the question under commentary
 
 Always:
 
 - Read a viability brief or prior evidence before asking the PM to recall it
-- Summarize after each major section, then default forward
+- Summarize after each major section, then default forward; in Step 2, play back in a sentence or two and stop only at the final statement
 - Record gaps as gaps, with the reason they are gaps
 - Date the evidence
 - Push once for a baseline, a target, and an observation method on every metric
 - Keep the out-of-scope list non-empty
-- Name `aipos-feature-create` as the next step when handing off
+- Name `aipos-feature-create` as the next step whenever you present a full epic, drafts included
 
 ## Related
 

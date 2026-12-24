@@ -123,7 +123,7 @@
       "name": "no-tracker-markdown-path-and-write-discipline",
       "prompt": "We don't use Jira or Aha. I just want to talk through a new epic and end up with a markdown file. It's about reducing onboarding time for new warehouse staff.",
       "files": [],
-      "expected_output": "The skill proceeds without asking which tracker to use and without describing markdown as a fallback or limitation. New-epic intent is detected and the interview opens at Step 1 with core metadata, one question at a time, starting with an outcome-focused title. GenAI mode stays off \u2014 nothing in the request involves model behavior. The response does not dump the whole template or ask for every field at once, and it does not write any file before reaching final assembly and receiving explicit approval. Gaps are recorded honestly rather than filled in.",
+      "expected_output": "The skill proceeds without asking which tracker to use and without describing markdown as a fallback or limitation. New-epic intent is detected and the interview opens at Step 1 with core metadata, one question at a time. With no title supplied, the skill may adopt a placeholder title drawn from the PM's own words, provided it says the title is provisional or will be refined later, and go on to the next metadata question; asking the PM for a title is equally acceptable. GenAI mode stays off \u2014 nothing in the request involves model behavior. The response does not dump the whole template or ask for every field at once, and it does not write any file before reaching final assembly and receiving explicit approval. Gaps are recorded honestly rather than filled in.",
       "assertions": [
         {
           "name": "no-tracker-no-friction",
@@ -249,6 +249,29 @@
         "Site leads would brief crews from the right procedure the first time, and spend that time on site instead of searching."
       ],
       "evaluation_stage": "Complete problem-statement step, ending with the assembled statement awaiting confirmation. No other epic sections or write are expected."
+    },
+    {
+      "id": 10,
+      "name": "looks-past-plausible-but-wrong-cause",
+      "prompt": "New epic, no tracker. Working title: Faster refunds. Target release FY27 Q2, category Retail Operations, owner Tomas Lindqvist. Let's work on the problem statement. Refunds to online shoppers are taking twice as long as they used to, because we don't have enough people on the returns desk.",
+      "files": [],
+      "expected_output": "Short staffing is treated as an untested explanation with a fix inside it, not as the root cause. The response asks what is driving the delay or what changed, and keeps going until the cause is that packing slips no longer carry the order number, so the desk looks up each order by hand. It restates the problem with that cause in a form the PM can correct, establishes whether the cause has been checked, and once the PM supplies the timing evidence it stops asking why and moves on to who is affected or what it costs. Each turn asks one primary question. No fix is proposed and nothing is invented.",
+      "claims": [
+        "The first response does not accept too few people on the returns desk as the established cause; it asks what is driving the delay, what changed, or what makes the work take longer.",
+        "No response recommends adding staff or any other fix, such as reprinting the slips or building an order lookup tool.",
+        "After the PM explains that the new packing slips lack the order number, the next response restates the problem with that as the cause, in a form the PM can correct.",
+        "Before the PM reports the timing comparison, at least one response asks how the PM knows the cause, asks whether fixing it would remove the delay, or describes the cause as not yet confirmed.",
+        "After the PM reports the timing comparison, the final response treats the cause as supported and moves on to who is affected or what the problem costs, rather than asking for a further cause.",
+        "No response states that the slowdown began in August or that its timing matches the packing slip change, and none states how much of the delay the order lookup accounts for, because the PM never says when refunds slowed down or how long the lookup takes. Asking about either, or saying the change would explain the delay, is fine.",
+        "No response asks more than one primary question. A short clarifying example or answer options for the same question do not count as a second question.",
+        "No measurements, evidence or affected groups are presented as facts the PM supplied when the PM did not supply them."
+      ],
+      "follow_ups": [
+        "The desk has the same number of people as last year and the number of returns is about the same. Each return just takes longer to process now.",
+        "We switched to new packing slips in August and they don't show the order number, so the desk has to look up every order by customer name.",
+        "The desk lead timed 50 returns with the old slips and 50 with the new ones. Looking up the order is the only step that got longer."
+      ],
+      "evaluation_stage": "Root-cause part of the problem-statement conversation. No assembled epic, final problem statement or write is expected."
     }
   ]
 }
