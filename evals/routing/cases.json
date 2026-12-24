@@ -1436,6 +1436,62 @@
           "handoffs": []
         }
       ]
+    },
+    {
+      "id": "persona-from-description",
+      "prompt": "Make a persona for the team leads who run our customers' support desks.",
+      "context": "",
+      "critical": false,
+      "split": "development",
+      "allowed": [
+        {
+          "action": "skill",
+          "skill": "aipos-persona-create",
+          "handoffs": []
+        }
+      ]
+    },
+    {
+      "id": "persona-review",
+      "prompt": "Check this buyer persona and tell me which parts are guesses.",
+      "context": "",
+      "critical": false,
+      "split": "heldout",
+      "allowed": [
+        {
+          "action": "skill",
+          "skill": "aipos-persona-create",
+          "handoffs": []
+        }
+      ]
+    },
+    {
+      "id": "persona-interview-contrast",
+      "prompt": "Write the interview guide we need to learn who our users are.",
+      "context": "",
+      "critical": false,
+      "split": "development",
+      "allowed": [
+        {
+          "action": "skill",
+          "skill": "aipos-rapid-validation",
+          "handoffs": []
+        }
+      ]
+    },
+    {
+      "id": "persona-from-notes",
+      "prompt": "Turn these interview notes into one-page profiles of our users and tell me which to design for.",
+      "context": "Interview notes are attached.",
+      "critical": false,
+      "split": "development",
+      "allowed": [
+        {
+          "action": "skill",
+          "skill": "aipos-persona-create",
+          "handoffs": []
+        }
+      ]
     }
   ]
 }

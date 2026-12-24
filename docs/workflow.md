@@ -1,6 +1,6 @@
 # The AIPOS skill workflow
 
-The pillars describe a product lifecycle. All nineteen skills live in the `aipos`
+The pillars describe a product lifecycle. All twenty-one skills live in the `aipos`
 plugin so a handoff does not require another installation. Start at the action the
 user requests and the state of the available artifacts.
 
@@ -73,6 +73,7 @@ or business outcomes.
 | Create an epic or initiative brief | `aipos-epic-create` | Optional planning artifact; can hand off decomposition to feature-create |
 | Author new acceptance criteria or materialize an approved baseline | `aipos-feature-create` | Canonical Rules, scenarios, and feature package; new drafts go to refine, approved baselines retain their behavior unchanged |
 | Review existing specifications | `aipos-feature-refine` | 3 Amigos findings, evidence gaps, proposed edits; routes reviewed repo packages to readiness |
+| Describe who the customer is, as one-page personas | `aipos-persona-create` | A persona set of one to four, each statement marked as evidence, inference or assumption; confirmed by an accountable person; the primary role feeds epic-create, feature-create, workflow-create and prototype briefs |
 | Define what one agent may do, what needs approval, and when it escalates | `aipos-agent-contract` | One contract per agent in the shared schema (`references/agent-contract.md`); TBDs owned, never invented; read now by feature-create (eval cases) and workflow-create (agent actors), and by dialogue-flow and risk-review once those planned skills exist |
 | Describe a journey's actors, transitions, and handoffs | `aipos-workflow-create` | `workflow.json` references existing behavior; hands view generation to map-render |
 | Choose the smallest usable release | `aipos-feature-slice` | Proposed behavior selection with prerequisites; returns to commitment preparation for approval |
@@ -178,4 +179,4 @@ yet due, and 100 is not permission to implement.
 
 Changes to committed behavior go through refine's proposed change package and
 reapproval path. Human product decisions and application implementation are
-outside these nineteen skills.
+outside these twenty-one skills.

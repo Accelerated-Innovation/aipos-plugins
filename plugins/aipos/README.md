@@ -1,6 +1,6 @@
 # AIPOS
 
-Nineteen focused skills supporting product strategy, Continuous Discovery (P1), Rapid Validation (P2),
+Twenty-one focused skills supporting product strategy, Continuous Discovery (P1), Rapid Validation (P2),
 and Accelerated Development (P3) in one installation: `aipos@aipos`.
 
 ## Skill catalog
@@ -15,6 +15,7 @@ Pillars describe lifecycle use. They do not create separate copies of a skill.
 | [aipos-signal-intake](skills/aipos-signal-intake/SKILL.md) | Step 1 coverage: every signal source with connection, records in graph, last ingestion and window volume, each with its own basis, plus drafted connector requests | Graph reads over MCP and supplied inventories; read-only, never starts ingestion; freshness stays unknown without an engine ingestion-status read |
 | [aipos-problem-clustering](skills/aipos-problem-clustering/SKILL.md) | Step 2 cluster review: compare candidate problems on their evidence, suggest merges and splits that cite it, prepare corrections as pending hand-offs | Graph reads over MCP or supplied captures; masked quotes only (at most five redacted excerpts); never applies a correction; optional offline Cluster Review board (`references/panel-contract.md`) |
 | [aipos-opportunity-package](skills/aipos-opportunity-package/SKILL.md) | Package a graph problem into the four-part Structured Opportunity for gate 1 | Live Product Definition Graph reads over MCP or a supplied graph-style record; read-only, packages only, never writes |
+| [aipos-persona-create](skills/aipos-persona-create/SKILL.md) | Create or review one-page personas (user, buyer, customer, internal user) from a description, research or a graph problem | Every statement marked evidence, inference or assumption; optional offline page to edit and save as PDF; never saves to the graph |
 | [aipos-agent-contract](skills/aipos-agent-contract/SKILL.md) | Write or review one agent's contract: inputs, tools with side effects and confirmation status, outputs, guardrails, escalation and human checkpoints | Notes, a workflow or a feature brief; TBDs owned, never invented; schema in `references/agent-contract.md`, bundled stdlib completeness checker |
 | [aipos-exploration-planning](skills/aipos-exploration-planning/SKILL.md) | P1: evidence review, research gaps, exploration decision drafts | Requires live graph reads; does not record authoritative decisions |
 | [aipos-solution-framing](skills/aipos-solution-framing/SKILL.md) | P2: a one-page Solution Framing canvas, live in a workshop or with a PM, rendered as an image | Facts from the graph, decisions from the PM; recommends to a named owner, never decides |

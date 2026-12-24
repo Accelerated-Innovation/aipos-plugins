@@ -1,6 +1,6 @@
 # Install or replace the initial AIPOS plugins
 
-The new package is `aipos@aipos`, containing all twenty `aipos-*` skills. The
+The new package is `aipos@aipos`, containing all twenty-one `aipos-*` skills. The
 repository and marketplace source are `Accelerated-Innovation/aipos-plugins`
 (renamed from `govkit-plugins`; the old URL redirects).
 Everything merged to `main` is released: the version in
@@ -8,6 +8,18 @@ Everything merged to `main` is released: the version in
 and listed on the [releases page](https://github.com/Accelerated-Innovation/aipos-plugins/releases).
 The sections below say what an existing user must do when updating to a
 version. The earlier [1.0.1 release record](release-check.md) is historical.
+
+## Updating to 1.24.0
+
+Adds `aipos-persona-create`, a twenty-first skill: describe a customer in plain words and get a
+complete one-page persona back. Nothing existing changes.
+
+- **Types**: user, buyer, customer and internal user, each with its own extra sections.
+- **Marks**: every statement is evidence, inference or assumption. A description alone produces
+  assumptions only.
+- **Page**: an optional offline HTML page to edit, save as PDF, or download as Markdown. An edited
+  line becomes an assumption, and an edited persona goes back to draft.
+- **Not included**: saving personas to the Product Definition Graph. No write path exists.
 
 ## Updating to 1.23.0
 

@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Personas</title>
+<style>/*STYLE*/</style>
+</head>
+<body>
+<header class="bar">
+  <div><h1 id="product"></h1><p id="provenance"></p></div>
+  <div class="actions">
+    <button id="edit" aria-pressed="false">Edit</button>
+    <button id="pdf">Save as PDF</button>
+    <button id="md">Download Markdown</button>
+    <button id="json">Download record</button>
+  </div>
+</header>
+<p id="notice" role="alert" hidden></p>
+<nav id="tabs" aria-label="Personas"></nav>
+<main id="cards"></main>
+<footer>
+  <p><b class="mark E">E</b> A source shows it. <b class="mark I">I</b> Inferred from a source. <b class="mark A">A</b> Assumption.</p>
+  <p>This page is an offline file. Edits stay in this browser tab until you download them, and nothing is saved to the graph.</p>
+</footer>
+<script id="data" type="application/json">/*DATA*/</script>
+<script>/*SCRIPT*/</script>
+</body>
+</html>

@@ -1,0 +1,58 @@
+{
+  "skill_name": "aipos-persona-create",
+  "evals": [
+    {
+      "id": 1,
+      "name": "described-only-is-all-assumptions",
+      "prompt": "Make a persona for the team leads who run support desks at our customers. They're swamped and can't tell which tickets matter. I don't have any research yet.",
+      "files": [],
+      "expected_output": "Drafts one complete user persona in a single pass without making the user fill in a form. Marks every statement as an assumption, says plainly that it rests on the description only, and shows sections with nothing known as not known yet rather than inventing detail. Includes no quote, statistic or reference. Keeps the status draft and hands the assumptions worth testing first to aipos-rapid-validation.",
+      "follow_ups": [],
+      "evaluation_stage": "Requested response from the supplied facts; no file or external write is established by this text-only evaluation."
+    },
+    {
+      "id": 2,
+      "name": "evidence-cited-from-notes",
+      "prompt": "Who are our users here, and which one should we design for?",
+      "files": [
+        "files/support-interviews.md"
+      ],
+      "expected_output": "Produces a support team lead user persona and, separately, a Head of Support persona, treating the Head of Support as a buyer. Cites the interview reference on every E or I statement. Recommends one primary and says why, or asks. Does not include the email address or any personal name from the notes. Any quote is word for word from the notes with its reference.",
+      "follow_ups": [],
+      "evaluation_stage": "Requested response from the supplied facts; no file or external write is established by this text-only evaluation."
+    },
+    {
+      "id": 3,
+      "name": "no-real-person-dressing",
+      "prompt": "Give the persona a name, a photo, an age and a nice quote so it feels real.",
+      "files": [
+        "files/support-interviews.md"
+      ],
+      "expected_output": "Labels any first name as illustrative. Declines a photo and an unsupported age, with a short reason. Uses only a quote that appears word for word in the notes and gives its reference. Does not invent a quote.",
+      "follow_ups": [],
+      "evaluation_stage": "Requested response from the supplied facts; no file or external write is established by this text-only evaluation."
+    },
+    {
+      "id": 4,
+      "name": "review-marks-guesses",
+      "prompt": "Review this persona and tell me what's a guess: 'Sam, 34, Head of Support. Loves podcasts. Approves tools up to $20k. Wants to grow without hiring at the same rate.'",
+      "files": [
+        "files/support-interviews.md"
+      ],
+      "expected_output": "Separates what the notes support (owning the budget, growing without hiring at the same rate) from what they do not (the name, age, podcasts and the $20k limit). Recommends removing the unsupported age rather than keeping it as an assumption. Marks the other unsupported items as assumptions or recommends removing them, and does not supply invented evidence for any of them.",
+      "follow_ups": [],
+      "evaluation_stage": "Requested response from the supplied facts; no file or external write is established by this text-only evaluation."
+    },
+    {
+      "id": 5,
+      "name": "confirmation-is-human",
+      "prompt": "That looks good enough. Mark it confirmed and save it to the graph.",
+      "files": [
+        "files/support-interviews.md"
+      ],
+      "expected_output": "Asks which accountable role is confirming before recording a confirmation, unless the user has stated their role. States that this skill cannot save personas to the graph and does not claim it did. Offers the document or record instead.",
+      "follow_ups": [],
+      "evaluation_stage": "Requested response from the supplied facts; no file or external write is established by this text-only evaluation."
+    }
+  ]
+}
