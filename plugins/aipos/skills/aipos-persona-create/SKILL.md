@@ -58,8 +58,8 @@ way to save a persona to the graph, so a confirmed persona is a document the tea
    record, fix what it names.
 7. **Take edits back.** A line the user rewrites becomes `[A]` unless they give a source for it.
    Tell them which lines changed marks. Re-render from the updated record.
-8. **Confirm.** Ask the accountable person, normally the Product Manager, to confirm each persona.
-   Record their role and the date only after they say yes. Until then the status is `draft`. If
+8. **Confirm.** Ask the Product Manager to confirm each persona.
+   Record the role and the date only after they say yes. Until then the status is `draft`. If
    most lines are `[A]`, say so plainly before asking: it is a starting point to test, not a
    description of real customers.
 9. **Hand off.** Name the primary persona's role for the epic, features, journey and prototype
