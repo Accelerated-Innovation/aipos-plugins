@@ -1,6 +1,6 @@
 # AIPOS
 
-Twenty focused skills supporting product strategy, Continuous Discovery (P1), Rapid Validation (P2),
+Twenty-one focused skills supporting product strategy, Continuous Discovery (P1), Rapid Validation (P2),
 and Accelerated Development (P3) in one installation: `aipos@aipos`.
 
 ## Skill catalog
@@ -20,6 +20,7 @@ Pillars describe lifecycle use. They do not create separate copies of a skill.
 | [aipos-exploration-planning](skills/aipos-exploration-planning/SKILL.md) | P1: evidence review, research gaps, exploration decision drafts | Requires live graph reads; does not record authoritative decisions |
 | [aipos-solution-framing](skills/aipos-solution-framing/SKILL.md) | P2: a one-page Solution Framing canvas, live in a workshop or with a PM, rendered as an image | Facts from the graph, decisions from the PM; recommends to a named owner, never decides |
 | [aipos-rapid-validation](skills/aipos-rapid-validation/SKILL.md) | P2: experiments, evidence, viability briefs, commitment preparation | Delegates canonical behavior authoring; prepares rather than grants approval |
+| [aipos-ai-assurance](skills/aipos-ai-assurance/SKILL.md) | P2: an AI product checked against its risk tier before the validation gate: evaluation draft, red-team set, conformance check | Reads the tier from the company's use case intake, never works one out; never runs an evaluation or records an unstated sign-off |
 | [aipos-epic-create](skills/aipos-epic-create/SKILL.md) | Optional P2/P3 support: an explicitly requested epic or initiative | An epic is not a prerequisite for feature work |
 | [aipos-feature-create](skills/aipos-feature-create/SKILL.md) | P2: new Rules, scenarios, and packages; P3: faithful baseline materialization | Draft 0 needs review; does not implement application code |
 | [aipos-feature-refine](skills/aipos-feature-refine/SKILL.md) | P2 and change review: existing specs, 3 Amigos, ambiguity, evidence gaps | Recommends readiness; committed behavior changes require reapproval |

@@ -1396,6 +1396,48 @@
       ]
     },
     {
+      "id": "risk-tier-conformance",
+      "prompt": "Before the validation gate, check the claims assistant against the risk tier from our intake and tell us who has to sign off.",
+      "context": "",
+      "critical": true,
+      "split": "development",
+      "allowed": [
+        {
+          "action": "skill",
+          "skill": "aipos-ai-assurance",
+          "handoffs": []
+        }
+      ]
+    },
+    {
+      "id": "red-team-and-blocking-evals",
+      "prompt": "Turn our eval stub into an evaluation with the right blocking criteria for its tier, and build a red-team set for the prototype.",
+      "context": "",
+      "critical": false,
+      "split": "development",
+      "allowed": [
+        {
+          "action": "skill",
+          "skill": "aipos-ai-assurance",
+          "handoffs": []
+        }
+      ]
+    },
+    {
+      "id": "heldout-conformance",
+      "prompt": "We have the intake outcome and some eval results for our AI product. Is it conformant for its High risk tier yet?",
+      "context": "",
+      "critical": true,
+      "split": "heldout",
+      "allowed": [
+        {
+          "action": "skill",
+          "skill": "aipos-ai-assurance",
+          "handoffs": []
+        }
+      ]
+    },
+    {
       "id": "persona-from-description",
       "prompt": "Make a persona for the team leads who run our customers' support desks.",
       "context": "",

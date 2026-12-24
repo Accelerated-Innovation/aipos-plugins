@@ -67,6 +67,9 @@ run in parallel.
 | 10.05 | Evaluate AI behavior and safety | System runs, user reviews | Offline evals · red-teaming · fairness · human-in-the-loop controls · expert evaluation · drift baselines | ai-assurance (planned) | 50 |
 | 10.06 | Confirm regulatory and Responsible AI conformance for the risk tier | User, with Legal & Compliance | | ai-assurance (planned) | 51 |
 
+Where the risk tier comes from, and what 10.05 and 10.06 check against it, is in
+[Validate phase: AI evaluation and risk-tier conformance](validate-risk-tier-conformance.md).
+
 ### 11 Pilot
 
 Agree, run and review a pilot, when the opportunity needs one.

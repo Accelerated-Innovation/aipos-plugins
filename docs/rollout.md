@@ -1,6 +1,6 @@
 # Install or replace the initial AIPOS plugins
 
-The new package is `aipos@aipos`, containing all twenty `aipos-*` skills. The
+The new package is `aipos@aipos`, containing all twenty-one `aipos-*` skills. The
 repository and marketplace source are `Accelerated-Innovation/aipos-plugins`
 (renamed from `govkit-plugins`; the old URL redirects).
 Everything merged to `main` is released: the version in
@@ -11,7 +11,7 @@ version. The earlier [1.0.1 release record](release-check.md) is historical.
 
 ## Updating to 1.24.0
 
-Adds `aipos-persona-create`, a twentieth skill: describe a customer in plain words and get a
+Adds `aipos-persona-create`, a twenty-first skill: describe a customer in plain words and get a
 complete one-page persona back. Nothing existing changes.
 
 - **Types**: user, buyer, customer and internal user, each with its own extra sections.
@@ -20,6 +20,33 @@ complete one-page persona back. Nothing existing changes.
 - **Page**: an optional offline HTML page to edit, save as PDF, or download as Markdown. An edited
   line becomes an assumption, and an edited persona goes back to draft.
 - **Not included**: saving personas to the Product Definition Graph. No write path exists.
+
+## Updating to 1.23.0
+
+A new skill, `aipos-ai-assurance`, checks an AI product against its risk tier before the
+validation gate (AI-989). Before, nothing carried the risk tier into Validate, the eval stub was
+never turned into anything that runs, and nothing checked the product against what its tier
+requires.
+
+- **The tier comes from intake**: the skill reads the outcome of the company's use case intake
+  (risk Low, Medium or High, materiality, evidence required, specialists, reasons). It never works
+  out a tier. A missing or held outcome, or a product that now decides, does or accesses more than
+  intake assessed, leaves the check not met.
+- **Evaluation draft**: the eval stub becomes a GovKit evaluation (version 2) draft. The stub sets
+  the numbers and the tier decides what blocks: red team and fairness from Medium, human-in-the-loop
+  and expert evaluation at High. A missing target is an open question. The skill never runs it.
+- **Red-team set**: 10 to 20 pass/fail inputs aimed at the exposure areas the intake rated high.
+- **Conformance check**: met only with a standing tier, every blocking criterion passing, and a
+  sign-off from every specialist the intake names (plus Legal & Compliance at High), each recorded
+  with who, role, date and who stated it.
+- **Paths and check**: `validation/<opportunity>/eval_criteria.yaml` and `conformance.md`. When
+  `conformance.md` is present, `check_validate_artifacts.py` checks its sections, its status and its
+  sign-offs.
+- **Rapid-validation**: the eval stub hands off to the new skill, and the viability brief cites the
+  conformance check in its output quality summary.
+
+**Migration.** None. Folders without a conformance check are checked as before. Product-vision's
+review tiers are unchanged; they decide who reviews a vision, not the product's risk tier.
 
 ## Updating to 1.22.0
 
